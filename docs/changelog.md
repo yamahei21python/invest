@@ -1,5 +1,50 @@
 # invest — 開発履歴
 
+## Phase 7.0〜7.4（米国株対応 + GHA日次取得）
+
+### Phase 7.0: `--market us/jp` 切替基盤
+- `main.py`: `--market` 引数追加（fetch-data / daily / backtest / download-data）。デフォルト `jp`
+- `cli/helpers.py`: `_market_to_universe_path()`, `_market_to_symbol_suffix()`, `_market_to_index_symbol()` 追加
+- `cli/commands.py`: market別に suffix, universe_path, index_symbol を切替
+- `cli/data_prep.py`: `join_ohlcv_with_fundamentals()`, `prepare_daily_data()` に `suffix` 引数追加
+
+### Phase 7.1: Finvizスクレイパー
+- `data/finviz.py` 新規: `FinvizScraper` クラス。kabutan.py と同じI/F
+  - `get_new_high_stocks()`, `get_new_low_stocks()`, `get_stocks(mode)` → `source` 列付き
+  - URL: `s=ta_newhigh/ta_newlow`, `f=sh_type_o`（ETF除外）, `o=-marketcap`
+  - 20銘柄/ページ。`r=1, 21, 41...` ページネーション
+- テスト: `tests/test_data/test_finviz.py`（17テスト、HTML fixture）
+
+### Phase 7.2: yfinance米国fundamentals
+- `data/yahoo.py`: `get_fundamentals_from_info(symbol)` 追加 — `Ticker.info` → sector, marketCap, earnings
+- `data/yahoo.py`: `get_fundamentals_batch_from_info(symbols)` 追加 — 複数銘柄一括
+- `data/universe.py`:
+  - `update_from_source(mode, market)` — market別ディスパッチ（jp→kabutan, us→finviz）
+  - `_update_from_finviz(mode)` — Finvizリストからuniverse更新
+  - `_add_new_codes_finviz()` — Finvizデータからfundamentals保存（API追加呼び出しなし）
+  - `_parse_market_cap(cap_str)` — `"4872.64B"` → `4.87264e12` 変換
+- `cli/universe.py`: `_update_universe(store, config, mode, market)` 追加。後方互換エイリアス `_update_universe_from_kabutan`
+- テスト: +13テスト（yahoo fundamentals 10, universe market 8）
+
+### Phase 7.3: 米国版戦略
+- `strategies/us_new_high.py` 新規: `@register("us_new_high")` — new_high.pyと同じロジック
+- `config/strategies/us_new_high.yaml`: `market_cap_min: 10B`, `index: ^GSPC`, `max_vix: 30`
+- `config/strategies/us_new_low.yaml`: 安値版設定
+- テスト: +5テスト（登録確認, generate_signals, should_trade）
+
+### Phase 7.4: GHA workflow拡張
+- `.github/workflows/fetch-data.yml`: 2ジョブ構成に変更
+  - `fetch-jp`: 平日16:30 JST（cron `30 7 * * 1-5`）
+  - `fetch-us`: 平日 06:00 JST（cron `0 21 * * 1-5`）
+  - `workflow_dispatch` に `market` 入力追加（jp/us/both）
+  - JP/US並列実行。各ジョブでuniverse.csv commit + Release upload
+
+### その他
+- `.gitignore`: `*.html`, `*.txt`, `*.zy`, `scripts/` 追加
+- `pyproject.toml`: `lxml` 依存追加（yfinance earnings_dates用）
+- テスト: 326→362（+36テスト）
+- GitHub: `yamahei21python/invest` private repo にpush済
+
 ## Phase 6.5b（バックテスト基盤構築）
 - **pipeline rolling_max バグ**: `rolling_max(252)` に `.over("symbol")` なし → 全銘柄跨いで計算。修正済。
 - **vectorbt size default**: `size=None` → 全資金1ポジ → 僅か3トレード。`size=0.2 (percent)` で24トレードに改善。

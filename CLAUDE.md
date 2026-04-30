@@ -6,16 +6,17 @@
 ## ディレクトリ構造（Fat Strategy パターン）
 ```
 invest/
+├── .github/workflows/ # fetch-data.yml（JP + US 日次取得）
 ├── cli/              # commands.py, config.py, data_prep.py, helpers.py, universe.py
-├── config/           # settings.yaml, strategies/*.yaml, rules.md, universe.csv
+├── config/           # settings.yaml, strategies/*.yaml, rules.md, universe.csv, universe_us.csv
 ├── core/             # interfaces.py, models.py, registry.py, config.py, exit_rules.py
-├── data/             # kabutan.py, yahoo.py, vi.py, pipeline.py, calendar.py, store.py, universe.py
-├── strategies/       # new_high.py, new_low.py, _template.py
+├── data/             # kabutan.py, finviz.py, yahoo.py, vi.py, pipeline.py, calendar.py, store.py, universe.py
+├── strategies/       # new_high.py, us_new_high.py
 ├── backtest/         # engine.py, analyzer.py, optimizer.py, report.py
 ├── portfolio/        # database.py, position.py, tracker.py
 ├── notifier/         # base.py, discord.py
 ├── main.py           # CLI エントリーポイント（cli/ に委譲）
-└── tests/            # 326 tests
+└── tests/            # 362 tests
 ```
 
 ## 開発規約
@@ -39,10 +40,20 @@ cp config/strategies/new_high.yaml config/strategies/my_strategy.yaml
 ## データ基盤
 - **Polars** メイン。vectorbt渡し直前にのみ `.to_pandas()`。
 - **DataStore**: 中央Parquetストア。API→不足分追記。BT時: `get_ohlcv_batch()` 1回読込。
+- **`--market jp/us`** で日本/米国切替（デフォルト `jp`、後方互換）
+
+### 日本版（market=jp）
 - **kabutan**: 52週高値/安値リスト→universe.csv追記。OHLCV不取得。
   - プライム市場限定。ページネーション巡回。ETF除外。
-- **yfinance**: 全銘柄OHLCV + 指標計算。`Close` 列使用（v1.2+ 自動調整済み）。
-  - **backfill**: キャッシュにstart以前データない場合、不足分のみAPI取得（7日buffer内はcache hit）。
+- **yfinance**: 全銘柄OHLCV + 指標計算。symbol: `{code}.T`
+- **vi.py**: 日経VI（日次/月次）
+
+### 米国版（market=us）
+- **Finviz**: 52週高値/安値リスト→universe_us.csv追記。`s=ta_newhigh/ta_newlow`
+  - ETF除外: `f=sh_type_o`。1ページ20銘柄。MarketCap降順。
+- **yfinance**: 全銘柄OHLCV + fundamentals（`Ticker.info` → sector, marketCap, earnings）
+  - symbol: ドットなし（`AAPL`, `MSFT`）
+- **指数**: `^GSPC`（S&P 500）, `^VIX`（CBOE VIX）— vi.py不要
 
 ### universe.csv スキーマ
 ```
@@ -55,7 +66,7 @@ code,name,sector,source,added_at
 - **OHLCV**: `Date`(Date), `symbol`(String), `Open/High/Low/Close/Volume`(Float64)
 - **add_features()**: `high_252`(rolling_max(252).over("symbol").shift(1)), `vol_ma20`, `is_new_high`
 - **generate_signals()参照**: `market_cap`, `next_earnings_date`, `sector`
-- **get_market_data()**: `Close`(日経平均), `VI_Close`, `HV20`
+- **get_market_data()**: `Close`（日経平均 or S&P 500）, `VI_Close`, `HV20`
 - **fundamentals.parquet**: `symbol, sector, market_cap, next_earnings_date, fetched_at`
 
 ### ルックアヘッド防止
@@ -73,11 +84,16 @@ Python 3.12 / uv / Polars / yfinance / vectorbt / plotly / SQLite / Parquet / Di
 ```bash
 python main.py fetch-data --type all|universe|index|vi|kabutan
 python main.py fetch-data --type kabutan --kabutan-mode high|low|all
+python main.py fetch-data --market us --type kabutan --kabutan-mode all
 python main.py daily --strategy new_high               # --strategy省略時 --kabutan-modeから自動決定
 python main.py daily --kabutan-mode low                    # new_low戦略で実行
+python main.py daily --market us --strategy us_new_high
 python main.py backtest --kabutan-mode high --start 2020-01-01 --end 2025-06-01
+python main.py backtest --market us --strategy us_new_high --start 2020-01-01
 python main.py optimize --param entry.volume_multiplier --range 1.0-3.0
 python main.py portfolio status
+python main.py download-data                       # GitHub Release からParquet DL
+python main.py download-data --market us
 python main.py strategies|weekly-review|notify test
 ```
 
