@@ -1,0 +1,125 @@
+name: Fetch Daily Data
+
+on:
+  schedule:
+    - cron: '30 7 * * 1-5'   # 平日 16:30 JST（日本版）
+    - cron: '0 21 * * 1-5'   # 平日 06:00 JST翌日 = 米国 17:00 ET前日（米国版）
+  workflow_dispatch:
+    inputs:
+      market:
+        description: 'jp / us / both'
+        required: false
+        default: 'both'
+        type: choice
+        options: [jp, us, both]
+      kabutan-mode:
+        description: 'high / low / all'
+        required: false
+        default: 'all'
+        type: choice
+        options: [high, low, all]
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  fetch-jp:
+    if: ${{ github.event.inputs.market == 'jp' || github.event.inputs.market == 'both' || github.event.inputs.market == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - run: uv sync
+
+      # 前回データ復元
+      - name: Restore previous JP data
+        continue-on-error: true
+        run: |
+          mkdir -p data/store
+          gh release download data-latest \
+            --pattern '*.parquet' --dir data/store --clobber \
+            || echo "No previous release (first run)"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # 日本版データ取得
+      - name: Fetch JP data
+        run: |
+          MODE=${{ github.event.inputs.kabutan-mode || 'all' }}
+          uv run python main.py fetch-data --type kabutan --kabutan-mode "$MODE"
+
+      # universe.csv commit
+      - name: Commit universe changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add config/universe.csv
+          git diff --cached --quiet || \
+            git commit -m "chore: update universe.csv [skip ci]" && git push
+
+      # Release更新
+      - name: Upload JP data release
+        run: |
+          gh release delete data-latest --yes --cleanup-tag || true
+          gh release create data-latest \
+            data/store/yahoo_ohlcv.parquet \
+            data/store/yahoo_index.parquet \
+            data/store/vi_daily.parquet \
+            data/store/vi_monthly.parquet \
+            data/store/kabutan_fundamentals.parquet \
+            --title "Data $(date +%Y-%m-%d)" \
+            --notes "Automated daily data fetch (JP)"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  fetch-us:
+    if: ${{ github.event.inputs.market == 'us' || github.event.inputs.market == 'both' || github.event.inputs.market == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - run: uv sync
+
+      # 前回データ復元
+      - name: Restore previous US data
+        continue-on-error: true
+        run: |
+          mkdir -p data/store
+          gh release download data-latest \
+            --pattern '*.parquet' --dir data/store --clobber \
+            || echo "No previous release (first run)"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # 米国版データ取得（Finviz + OHLCV）
+      - name: Fetch US data
+        run: |
+          MODE=${{ github.event.inputs.kabutan-mode || 'all' }}
+          uv run python main.py fetch-data --market us --type kabutan --kabutan-mode "$MODE"
+          uv run python main.py fetch-data --market us --type index --start 2020-01-01
+
+      # universe_us.csv commit
+      - name: Commit US universe changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add config/universe_us.csv
+          git diff --cached --quiet || \
+            git commit -m "chore: update universe_us.csv [skip ci]" && git push
+
+      # Release更新（US版Parquet）
+      - name: Upload US data release
+        run: |
+          # data-latest に既存JP版Parquetがあれば残す
+          gh release download data-latest \
+            --pattern '*.parquet' --dir data/store --clobber || true
+          gh release delete data-latest --yes --cleanup-tag || true
+          gh release create data-latest \
+            data/store/*.parquet \
+            --title "Data $(date +%Y-%m-%d)" \
+            --notes "Automated daily data fetch (JP + US)"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

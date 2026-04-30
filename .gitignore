@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Data / Cache
+data/cache/
+*.parquet
+
+# Database
+*.db
+*.db-wal
+*.db-shm
+
+# Tools
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Environment
+.env
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated
+backtest/reports/
+reports/
+
+# Scraping artifacts
+*.html
+!templates/*.html
+!backtest/templates/*.html.j2
+
+# Research artifacts
+*.txt
+!requirements.txt
+
+# Zed editor artifacts
+*.zy
+
+# Scripts (local only)
+scripts/

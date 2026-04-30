@@ -1,0 +1,29 @@
+global:
+  db_path: "./portfolio/invest.db"
+  store_dir: "./data/store"
+  default_strategy: "new_high"
+
+data:
+  primary: "kabutan"
+  secondary: "yfinance"
+  request_interval: 1.5
+  store_format: "parquet"
+  default_period_days: 504
+  max_universe_size: 500
+  retry:
+    stop_after_attempt: 5
+    wait_exponential_min: 2
+    wait_exponential_max: 30
+
+backtest:
+  initial_capital: 1000000
+  commission_pct: 0.001
+  slippage_pct: 0.0005
+  universe: "./config/universe.csv"
+
+notifier:
+  discord:
+    enabled: false
+    webhook_url: ""
+  console:
+    enabled: true
