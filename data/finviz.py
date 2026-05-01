@@ -9,6 +9,7 @@ import polars as pl
 from bs4 import BeautifulSoup
 
 from data._http import create_session, fetch_with_retry
+from data._scraper import merge_high_low_stocks
 from data.store import DataStore
 
 logger = logging.getLogger(__name__)
@@ -90,24 +91,7 @@ class FinvizScraper:
             if not df.is_empty():
                 return df.with_columns(pl.lit("low").alias("source"))
             return df
-        # all: high優先で重複排除
-        high = self.get_new_high_stocks()
-        low = self.get_new_low_stocks()
-        if high.is_empty():
-            df = low
-        elif low.is_empty():
-            df = high
-        else:
-            df = pl.concat([high, low]).unique(subset=["code"], keep="first")
-        if df.is_empty():
-            return df
-        high_codes = set(high["code"].to_list()) if not high.is_empty() else set()
-        return df.with_columns(
-            pl.when(pl.col("code").is_in(high_codes))
-            .then(pl.lit("high"))
-            .otherwise(pl.lit("low"))
-            .alias("source")
-        )
+        return merge_high_low_stocks(self.get_new_high_stocks(), self.get_new_low_stocks())
 
     def _fetch_stocks(self, signal: str) -> pl.DataFrame:
         """Finvizページネーション巡回。

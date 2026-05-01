@@ -136,8 +136,22 @@ class UniverseManager:
         universe = self._update_existing(universe, fetched_codes, today_str, stocks)
 
         # 未登録コード追加
+        def _kabutan_fund(code: str, row: Any, today: datetime.date) -> pl.DataFrame | None:
+            fund = ks.get_fundamentals(code)
+            sector = fund.get("sector") or "不明"
+            new_rows_ref = pl.DataFrame([{"symbol": code, "sector": sector}])
+            # sectorをstocks行に反映
+            return pl.DataFrame([{
+                "symbol": code,
+                "sector": sector,
+                "market_cap": fund.get("market_cap"),
+                "next_earnings_date": fund.get("next_earnings_date"),
+                "fetched_at": today,
+            }])
+
         added_count = self._add_new_codes(
-            universe, stocks, existing_codes, fetched_codes, today_str, today, ks
+            stocks, existing_codes, fetched_codes, today_str, today,
+            fundamentals_fn=_kabutan_fund,
         )
         # 追加後のuniverseを再取得（_add_new_codes内でconcat済みのためload）
         universe = self.load()
@@ -202,30 +216,33 @@ class UniverseManager:
 
     def _add_new_codes(
         self,
-        universe: pl.DataFrame,
         stocks: pl.DataFrame,
         existing_codes: set[str],
         fetched_codes: set[str],
         today_str: str,
         today: datetime.date,
-        ks: Any,
+        fundamentals_fn: Any = None,
     ) -> int:
         """未登録コードを新規追加 + fundamentals保存。
 
+        N+1 saveを避けるため、バッチでDataFrame構築後に1回save。
+
         Args:
-            universe: 現在のuniverse DataFrame（変更は保存される）
             stocks: API取得の銘柄DataFrame
             existing_codes: 既存コード集合
             fetched_codes: APIから取得したコード集合
             today_str: 本日のISO日付文字列
             today: 本日のdate
-            ks: KabutanScraper インスタンス
+            fundamentals_fn: (code, row) -> fund_df のコールバック。
+                省略時は fundamentals を保存しない。
 
         Returns:
             追加した銘柄数
         """
         new_codes = fetched_codes - existing_codes
-        added_count = 0
+        if not new_codes:
+            return 0
+
         source_map: dict[str, str] = {}
         if "source" in stocks.columns:
             source_map = dict(
@@ -235,43 +252,43 @@ class UniverseManager:
                 )
             )
 
+        new_rows: list[pl.DataFrame] = []
+        fund_dfs: list[pl.DataFrame] = []
+
         for code in sorted(new_codes):
             row_data = stocks.filter(pl.col("code") == code)
             if row_data.is_empty():
                 continue
             row = row_data.row(0, named=True)
-            fund = ks.get_fundamentals(code)
-            sector = fund.get("sector") or "不明"
             row_source = source_map.get(code, "high")
-            new_row = pl.DataFrame(
-                {
-                    "code": [code],
-                    "name": [row["name"]],
-                    "sector": [sector],
-                    "source": [row_source],
-                    "added_at": [today_str],
-                }
-            )
-            # 現在のuniverseを読込 → concat → 保存
+
+            # sector: stocks にあれば優先、無ければコールバック
+            sector = str(row.get("sector", "")) or ""
+            new_rows.append(pl.DataFrame({
+                "code": [code],
+                "name": [row["name"]],
+                "sector": sector,
+                "source": [row_source],
+                "added_at": [today_str],
+            }))
+
+            if fundamentals_fn is not None:
+                fund_df = fundamentals_fn(code, row, today)
+                if fund_df is not None:
+                    fund_dfs.append(fund_df)
+
+        if new_rows:
             current = self.load()
-            universe = pl.concat([current, new_row], how="vertical")
+            universe = pl.concat([current] + new_rows, how="vertical")
             self.save(universe)
-            added_count += 1
-            fund_df = pl.DataFrame(
-                [
-                    {
-                        "symbol": code,
-                        "sector": sector,
-                        "market_cap": fund.get("market_cap"),
-                        "next_earnings_date": fund.get("next_earnings_date"),
-                        "fetched_at": today,
-                    }
-                ]
-            )
+
+        for fund_df in fund_dfs:
             self._store.save_fundamentals(fund_df)
+
+        if new_codes and fundamentals_fn is not None:
             time.sleep(self._data_cfg.get("request_interval", 1.5))
 
-        return added_count
+        return len(new_rows)
 
     # ------------------------------------------------------------------
     # trim_to_max
@@ -336,9 +353,21 @@ class UniverseManager:
         # 既存コード更新
         universe = self._update_existing(universe, fetched_codes, today_str, stocks)
 
-        # 未登録コード追加（fundamentals = Finvizスクレイプ値 + yfinance補完）
-        added_count = self._add_new_codes_finviz(
-            universe, stocks, existing_codes, fetched_codes, today_str, today
+        # 未登録コード追加（fundamentals = Finvizスクレイプ値）
+        def _finviz_fund(code: str, row: Any, today: datetime.date) -> pl.DataFrame | None:
+            sector = str(row.get("sector", "Unknown")) or "Unknown"
+            market_cap = self._parse_market_cap(str(row.get("market_cap", "")))
+            return pl.DataFrame([{
+                "symbol": code,
+                "sector": sector,
+                "market_cap": market_cap,
+                "next_earnings_date": None,
+                "fetched_at": today,
+            }])
+
+        added_count = self._add_new_codes(
+            stocks, existing_codes, fetched_codes, today_str, today,
+            fundamentals_fn=_finviz_fund,
         )
         universe = self.load()
 
@@ -354,64 +383,6 @@ class UniverseManager:
             added=added_count,
             removed=removed_count,
         )
-
-    def _add_new_codes_finviz(
-        self,
-        universe: pl.DataFrame,
-        stocks: pl.DataFrame,
-        existing_codes: set[str],
-        fetched_codes: set[str],
-        today_str: str,
-        today: datetime.date,
-    ) -> int:
-        """Finviz由来の未登録コードを追加。fundamentalsはFinvizデータから抽出。
-
-        Finvizスクレイプ結果に sector, market_cap が含まれるため、
-        kabutan と違って追加API呼び出しが不要。
-        """
-        new_codes = fetched_codes - existing_codes
-        added_count = 0
-        source_map: dict[str, str] = {}
-        if "source" in stocks.columns:
-            source_map = dict(
-                zip(
-                    stocks["code"].cast(str).to_list(),
-                    stocks["source"].to_list(),
-                )
-            )
-
-        for code in sorted(new_codes):
-            row_data = stocks.filter(pl.col("code") == code)
-            if row_data.is_empty():
-                continue
-            row = row_data.row(0, named=True)
-            sector = str(row.get("sector", "Unknown")) or "Unknown"
-            row_source = source_map.get(code, "high")
-            new_row = pl.DataFrame({
-                "code": [code],
-                "name": [row["name"]],
-                "sector": [sector],
-                "source": [row_source],
-                "added_at": [today_str],
-            })
-            current = self.load()
-            universe = pl.concat([current, new_row], how="vertical")
-            self.save(universe)
-            added_count += 1
-
-            # market_cap は文字列（"4872.64B"等）→ 数値変換
-            market_cap = self._parse_market_cap(str(row.get("market_cap", "")))
-            fund_df = pl.DataFrame([{
-                "symbol": code,
-                "sector": sector,
-                "market_cap": market_cap,
-                "next_earnings_date": None,
-                "fetched_at": today,
-            }])
-            self._store.save_fundamentals(fund_df)
-            time.sleep(self._data_cfg.get("request_interval", 1.5))
-
-        return added_count
 
     @staticmethod
     def _parse_market_cap(cap_str: str) -> float | None:

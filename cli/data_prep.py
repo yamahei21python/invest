@@ -4,13 +4,45 @@ cmd_daily / cmd_backtest の共通ロジックを純粋関数として抽出。
 """
 from __future__ import annotations
 
-from typing import Any
-
 import logging
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
 
 import polars as pl
 
 logger = logging.getLogger(__name__)
+
+
+@dataclass
+class StrategyContext:
+    """戦略実行の共通コンテキスト。
+
+    Attributes:
+        strategy_name: 戦略名。
+        strategy_config: 戦略設定dict。
+        strategy: 戦略インスタンス。
+        global_config: 全体設定dict。
+        store_dir: DataStore パス。
+        market: "jp" / "us"。
+        suffix: yfinance symbol suffix。
+        universe: sourceフィルタ済みのuniverse DataFrame。
+        symbols: yfinance symbol リスト。
+        codes: 銘柄コードリスト。
+        name_map: code → name のdict。
+    """
+
+    strategy_name: str
+    strategy_config: dict
+    strategy: Any
+    global_config: dict
+    store_dir: str
+    market: str
+    suffix: str
+    universe: pl.DataFrame
+    symbols: list[str]
+    codes: list[str]
+    name_map: dict[str, str]
 
 
 def filter_universe_by_source(

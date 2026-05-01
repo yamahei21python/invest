@@ -10,6 +10,7 @@ import polars as pl
 from bs4 import BeautifulSoup
 
 from data._http import create_session, fetch_with_retry
+from data._scraper import merge_high_low_stocks
 from data.store import DataStore
 
 logger = logging.getLogger(__name__)
@@ -126,25 +127,7 @@ class KabutanScraper:
             if not df.is_empty():
                 return df.with_columns(pl.lit("low").alias("source"))
             return df
-        # all: high優先で重複排除
-        high = self.get_new_high_stocks()
-        low = self.get_new_low_stocks()
-        if high.is_empty():
-            df = low
-        elif low.is_empty():
-            df = high
-        else:
-            df = pl.concat([high, low]).unique(subset=["code"], keep="first")
-        if df.is_empty():
-            return df
-        # source判定: highに含まれる→high, それ以外→low
-        high_codes = set(high["code"].to_list()) if not high.is_empty() else set()
-        return df.with_columns(
-            pl.when(pl.col("code").is_in(high_codes))
-            .then(pl.lit("high"))
-            .otherwise(pl.lit("low"))
-            .alias("source")
-        )
+        return merge_high_low_stocks(self.get_new_high_stocks(), self.get_new_low_stocks())
 
     def get_year_high_stocks(self, page: int = 1) -> tuple[pl.DataFrame, bool]:
         """年初来高値更新銘柄一覧（ページネーション対応）。

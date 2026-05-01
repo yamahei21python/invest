@@ -1,12 +1,16 @@
 """scripts/test_finviz_gha.py — GHA環境でFinviz疎通確認用。
 
 使用法:
-    python scripts/test_finviz_gha.py
+    uv run python scripts/test_finviz_gha.py
 """
 from __future__ import annotations
 
 import logging
+import os
 import sys
+
+# プロジェクトルートを sys.path に追加
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 logging.basicConfig(
     level=logging.INFO,
