@@ -3,7 +3,7 @@ name: Fetch Daily Data
 on:
   schedule:
     - cron: '30 7 * * 1-5'   # 平日 16:30 JST（日本版）
-    - cron: '0 21 * * 1-5'   # 平日 06:00 JST翌日 = 米国 17:00 ET前日（米国版）
+    - cron: '0 21 * * 1-5'   # 平日 06:00 JST翌日 = 米国前日17:00 ET（米国版）
   workflow_dispatch:
     inputs:
       market:
@@ -55,6 +55,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main || true
           git add config/universe.csv
           git diff --cached --quiet || \
             git commit -m "chore: update universe.csv [skip ci]" && git push
@@ -75,6 +76,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   fetch-us:
+    needs: fetch-jp
     if: ${{ github.event.inputs.market == 'us' || github.event.inputs.market == 'both' || github.event.inputs.market == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -106,6 +108,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main || true
           git add config/universe_us.csv
           git diff --cached --quiet || \
             git commit -m "chore: update universe_us.csv [skip ci]" && git push
