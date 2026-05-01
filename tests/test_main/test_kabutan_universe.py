@@ -299,19 +299,28 @@ class TestEnsureExistingFundamentals:
 
 class TestResolveUniversePath:
     def test_default_path(self) -> None:
-        from main import _resolve_universe_path
+        from cli.universe import _resolve_universe_path
         path = _resolve_universe_path({})
         assert path == "config/universe.csv"
 
     def test_backtest_path(self) -> None:
-        from main import _resolve_universe_path
+        from cli.universe import _resolve_universe_path
         path = _resolve_universe_path({"backtest": {"universe": "/tmp/test.csv"}})
         assert path == "/tmp/test.csv"
 
     def test_global_path_overrides(self) -> None:
-        from main import _resolve_universe_path
+        from cli.universe import _resolve_universe_path
         path = _resolve_universe_path({
             "global": {"universe_path": "/global/test.csv"},
             "backtest": {"universe": "/bt/test.csv"},
         })
         assert path == "/global/test.csv"
+
+    def test_market_us_ignores_config(self) -> None:
+        """market=us → configパス無視で config/universe_us.csv。"""
+        from cli.universe import _resolve_universe_path
+        path = _resolve_universe_path(
+            {"backtest": {"universe": "/tmp/jp.csv"}},
+            market="us",
+        )
+        assert path == "config/universe_us.csv"

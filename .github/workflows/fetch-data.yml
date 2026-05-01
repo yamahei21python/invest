@@ -48,7 +48,7 @@ jobs:
       - name: Fetch JP data
         run: |
           MODE=${{ github.event.inputs.kabutan-mode || 'all' }}
-          uv run python main.py fetch-data --type all --kabutan-mode "$MODE"
+          uv run python main.py fetch-data --market jp --type all --kabutan-mode "$MODE"
 
       # universe.csv commit
       - name: Commit universe changes

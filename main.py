@@ -18,28 +18,10 @@
 from __future__ import annotations
 
 import argparse
-import datetime
 import sys
-from pathlib import Path
-
-import polars as pl
-import yaml
 
 # === 実装本体は cli/ に分割 ===
 from cli.config import load_global_config, load_strategy_config, parse_range
-from cli.helpers import (
-    _kabutan_mode_label,
-    _kabutan_mode_to_strategy,
-    _today_str,
-    _market_to_universe_path,
-    _market_to_symbol_suffix,
-    _market_to_index_symbol,
-)
-from cli.universe import (
-    _ensure_existing_fundamentals,
-    _resolve_universe_path,
-    _update_universe_from_kabutan,
-)
 from cli.commands import (
     cmd_daily,
     cmd_fetch_data,
@@ -51,44 +33,14 @@ from cli.commands import (
     cmd_notify,
     cmd_download_data,
 )
-from core.registry import get_strategy
 from strategies import load_all
 
 # === 後方互換 re-export（テスト用）===
 __all__ = [
-    # モジュール（テストが mock するため必須）
-    "argparse",
-    "datetime",
-    "sys",
-    "Path",
-    "pl",
-    "yaml",
-    # config
+    "cli",
     "load_global_config",
     "load_strategy_config",
     "parse_range",
-    # helpers
-    "_today_str",
-    "_kabutan_mode_to_strategy",
-    "_kabutan_mode_label",
-    "_market_to_universe_path",
-    "_market_to_symbol_suffix",
-    "_market_to_index_symbol",
-    # universe
-    "_resolve_universe_path",
-    "_ensure_existing_fundamentals",
-    "_update_universe_from_kabutan",
-    # commands
-    "cmd_fetch_data",
-    "cmd_download_data",
-    "cmd_daily",
-    "cmd_backtest",
-    "cmd_optimize",
-    "cmd_strategies",
-    "cmd_weekly_review",
-    "cmd_portfolio",
-    "cmd_notify",
-    "cmd_download_data",
 ]
 
 

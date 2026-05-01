@@ -45,54 +45,41 @@ class _NewHighStrategyBase(Strategy):
 
     def generate_signals(self, df: pl.DataFrame) -> pl.DataFrame:
         """エントリーシグナル生成（ベクター演算）"""
+        vol = pl.col("Volume").fill_null(0)
+        vol_ma = pl.col("vol_ma20").fill_null(0.0) * self.cfg.entry.volume_multiplier
+        high_252 = pl.col("high_252").fill_null(1.0)
+
+        cond_new_high = pl.col("is_new_high").fill_null(False) & (high_252 > 0.0)
+        cond_volume = (vol > vol_ma) & (vol > 0)
+        cond_bullish = (
+            pl.when(self.cfg.entry.require_bullish)
+            .then(pl.col("Close") - pl.col("Open"))
+            .otherwise(pl.lit(1.0))
+            > 0
+        )
+        cond_breakout_dist = (
+            ((pl.col("Close") - high_252).fill_null(0.0) / high_252 * 100.0).abs()
+            <= self.cfg.entry.max_distance_from_breakout_pct
+        )
+        cond_market_cap = (
+            pl.col("market_cap").fill_null(999_999_999_999)
+            >= self.cfg.screener.market_cap_min
+        )
+        cond_earnings = (
+            pl.col("next_earnings_date").is_null()
+            | (
+                pl.col("next_earnings_date")
+                .fill_null(datetime.date(2099, 1, 1))
+                .sub(pl.col("Date"))
+                .dt.total_days()
+                >= self.cfg.entry.earnings_buffer_days
+            )
+        )
+
         return df.with_columns(
             pl.when(
-                pl.col("is_new_high").fill_null(False)
-                & (
-                    pl.col("high_252").fill_null(0.0)
-                    > 0.0
-                )
-                & (
-                    pl.col("Volume").fill_null(0)
-                    > (
-                        pl.col("vol_ma20").fill_null(0.0)
-                        * self.cfg.entry.volume_multiplier
-                    )
-                )
-                & (pl.col("Volume").fill_null(0) > 0)
-                & (
-                    pl.when(self.cfg.entry.require_bullish)
-                    .then(
-                        pl.col("Close")
-                        - pl.col("Open")
-                    )
-                    .otherwise(pl.lit(1.0))
-                    > 0
-                )
-                & (
-                    (
-                        (
-                            pl.col("Close") - pl.col("high_252")
-                        ).fill_null(0.0)
-                        / pl.col("high_252").fill_null(1.0)
-                        * 100.0
-                    ).abs()
-                    <= self.cfg.entry.max_distance_from_breakout_pct
-                )
-                & (
-                    pl.col("market_cap").fill_null(999_999_999_999)
-                    >= self.cfg.screener.market_cap_min
-                )
-                & (
-                    pl.col("next_earnings_date").is_null()
-                    | (
-                        pl.col("next_earnings_date")
-                        .fill_null(datetime.date(2099, 1, 1))
-                        .sub(pl.col("Date"))
-                        .dt.total_days()
-                        >= self.cfg.entry.earnings_buffer_days
-                    )
-                )
+                cond_new_high & cond_volume & cond_bullish
+                & cond_breakout_dist & cond_market_cap & cond_earnings
             )
             .then(True)
             .otherwise(False)

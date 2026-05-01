@@ -114,7 +114,7 @@ class TestCmdDaily:
         mock_path.return_value.exists.return_value = True
         mock_path.return_value.read_text.return_value = "content"
 
-        from main import load_strategy_config
+        from cli.config import load_strategy_config
         name, config = load_strategy_config("new_high")
         assert name == "new_high"
         assert config == {"key": "val"}
@@ -122,43 +122,43 @@ class TestCmdDaily:
     @patch("cli.config.Path")
     def test_load_strategy_config_not_found(self, mock_path):
         mock_path.return_value.exists.return_value = False
-        from main import load_strategy_config
+        from cli.config import load_strategy_config
         with pytest.raises(FileNotFoundError):
             load_strategy_config("nonexistent")
 
 
 class TestParseRange:
     def test_basic_range(self):
-        from main import parse_range
+        from cli.config import parse_range
         result = parse_range("1.0-3.0", 0.5)
         assert result == [1.0, 1.5, 2.0, 2.5, 3.0]
 
     def test_default_step(self):
-        from main import parse_range
+        from cli.config import parse_range
         result = parse_range("0.0-10.0", None)
         assert len(result) == 11  # default step = (10-0)/10 = 1.0
 
     def test_invalid_format(self):
-        from main import parse_range
+        from cli.config import parse_range
         with pytest.raises(ValueError):
             parse_range("invalid", 0.5)
 
 
 class TestKabutanModeToStrategy:
     def test_high(self):
-        from main import _kabutan_mode_to_strategy
+        from cli.helpers import _kabutan_mode_to_strategy
         assert _kabutan_mode_to_strategy("high") == "new_high"
 
     def test_low(self):
-        from main import _kabutan_mode_to_strategy
+        from cli.helpers import _kabutan_mode_to_strategy
         assert _kabutan_mode_to_strategy("low") == "new_low"
 
     def test_all(self):
-        from main import _kabutan_mode_to_strategy
+        from cli.helpers import _kabutan_mode_to_strategy
         assert _kabutan_mode_to_strategy("all") == "new_high"
 
     def test_kabutan_mode_label(self):
-        from main import _kabutan_mode_label
+        from cli.helpers import _kabutan_mode_label
         assert _kabutan_mode_label("high") == "52週高値"
         assert _kabutan_mode_label("low") == "52週安値"
         assert _kabutan_mode_label("all") == "52週高値+安値"
