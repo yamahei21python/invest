@@ -183,7 +183,7 @@ class EarningsRule(ExitRule):
     """
 
     def check(self, pos: Position, context: dict) -> ExitSignal | None:
-        """決算跨ぎ判定。
+        """決算跨ぎ判定。決算前日かつ含み益<10%→全決済。
 
         Args:
             pos: 保有ポジション。
@@ -201,7 +201,8 @@ class EarningsRule(ExitRule):
         buffer: int = context.get("earnings_buffer_days", 7)
         diff_days = (pos.next_earnings_date - current_date).days
 
-        if 0 <= diff_days <= buffer:
+        # 決算前日（diff_days == 1）のみ発動
+        if diff_days == 1:
             pnl_pct = (close_price - pos.entry_price) / pos.entry_price * 100.0
             if pnl_pct < self.cfg.time_stop_min_gain_pct:
                 return ExitSignal(

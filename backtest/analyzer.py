@@ -31,13 +31,126 @@ class BacktestAnalyzer:
     """バックテスト結果から統計指標を抽出"""
 
     def analyze(self, result: BacktestResult) -> AnalysisReport:
-        """vbt.Portfolio から統計指標を抽出。
+        """バックテスト結果から統計指標を抽出.
+
+        portfolio=None（EventSimulator）の場合は trades + equity_curve から直接計算。
+        portfolio あり（legacy vectorbt）の場合は従来ロジック。
 
         Args:
-            result: BacktestResult（portfolio 必須）
+            result: BacktestResult
 
         Returns:
             AnalysisReport: 各種統計指標
+        """
+        if result.portfolio is None:
+            return self._analyze_from_trades(result)
+
+        return self._analyze_vbt(result)
+
+    def _analyze_from_trades(self, result: BacktestResult) -> AnalysisReport:
+        """trades + equity_curve から統計指標を直接計算（vectorbt 非依存）.
+
+        Args:
+            result: BacktestResult（portfolio=None）
+
+        Returns:
+            AnalysisReport
+        """
+        eq = result.equity_curve
+        trades_df = result.trades
+
+        # データなし
+        if eq is None or len(eq) == 0:
+            return self._empty_report()
+
+        # total_return
+        total_return = float(eq.iloc[-1] / eq.iloc[0] - 1) * 100 if eq.iloc[0] > 0 else 0.0
+
+        # max_drawdown
+        peak = eq.cummax()
+        dd = (eq - peak) / peak * 100
+        max_dd = float(dd.min()) if len(dd) > 0 else 0.0
+
+        # sharpe
+        daily_ret = eq.pct_change().dropna()
+        sharpe = 0.0
+        if len(daily_ret) > 1 and daily_ret.std() > 0:
+            sharpe = float(daily_ret.mean() / daily_ret.std() * np.sqrt(252))
+
+        # sortino
+        sortino = 0.0
+        if len(daily_ret) > 1:
+            downside = daily_ret[daily_ret < 0]
+            if len(downside) > 0 and downside.std() > 0:
+                sortino = float(daily_ret.mean() / downside.std() * np.sqrt(252))
+
+        # CAGR
+        cagr = 0.0
+        if len(eq) > 1:
+            days = (eq.index[-1] - eq.index[0]).days
+            if days > 0:
+                years = days / 365.25
+                total_mult = eq.iloc[-1] / eq.iloc[0] if eq.iloc[0] > 0 else 1.0
+                if total_mult > 0 and years > 0:
+                    cagr = (total_mult ** (1 / years) - 1) * 100
+
+        # trades analysis
+        if trades_df is None or trades_df.empty:
+            return AnalysisReport(
+                total_return=total_return, cagr=cagr, max_drawdown=max_dd,
+                sharpe_ratio=sharpe, sortino_ratio=sortino, win_rate=0.0,
+                profit_factor=0.0, payoff_ratio=0.0, total_trades=0,
+                avg_holding_days=0.0, avg_win=0.0, avg_loss=0.0,
+            )
+
+        pnl = trades_df["pnl"].values if "pnl" in trades_df.columns else np.array([])
+        total_trades = len(trades_df)
+
+        winning = pnl[pnl > 0] if len(pnl) > 0 else np.array([])
+        losing = pnl[pnl <= 0] if len(pnl) > 0 else np.array([])
+
+        n_win = len(winning)
+        win_rate = n_win / total_trades * 100 if total_trades > 0 else 0.0
+
+        gross_win = float(winning.sum()) if len(winning) > 0 else 0.0
+        gross_loss = float(abs(losing.sum())) if len(losing) > 0 else 0.0
+        profit_factor = gross_win / gross_loss if gross_loss > 0 else 0.0
+
+        avg_win = float(np.mean(winning)) if len(winning) > 0 else 0.0
+        avg_loss = float(abs(np.mean(losing))) if len(losing) > 0 else 0.0
+        payoff_ratio = avg_win / avg_loss if avg_loss > 0 else 0.0
+
+        # avg holding days
+        avg_holding_days = 0.0
+        if "entry_date" in trades_df.columns and "exit_date" in trades_df.columns:
+            entry = pd.to_datetime(trades_df["entry_date"])
+            exit = pd.to_datetime(trades_df["exit_date"])
+            holdings = (exit - entry).dt.days
+            avg_holding_days = float(holdings.mean()) if len(holdings) > 0 else 0.0
+
+        return AnalysisReport(
+            total_return=total_return,
+            cagr=cagr,
+            max_drawdown=max_dd,
+            sharpe_ratio=sharpe,
+            sortino_ratio=sortino,
+            win_rate=win_rate,
+            profit_factor=profit_factor,
+            payoff_ratio=payoff_ratio,
+            total_trades=total_trades,
+            avg_holding_days=avg_holding_days,
+            avg_win=avg_win,
+            avg_loss=avg_loss,
+        )
+
+    def _analyze_vbt(self, result: BacktestResult) -> AnalysisReport:
+        """vectorbt Portfolio から統計指標を抽出（後方互換）.
+
+        Args:
+            result: BacktestResult（portfolio が None でない）
+
+        Returns:
+            AnalysisReport
         """
         if result.portfolio is None:
             return AnalysisReport(
@@ -245,3 +358,13 @@ class BacktestAnalyzer:
             pass
 
         return stats
+
+    @staticmethod
+    def _empty_report() -> AnalysisReport:
+        """空の AnalysisReport を返す。"""
+        return AnalysisReport(
+            total_return=0.0, cagr=0.0, max_drawdown=0.0,
+            sharpe_ratio=0.0, sortino_ratio=0.0, win_rate=0.0,
+            profit_factor=0.0, payoff_ratio=0.0, total_trades=0,
+            avg_holding_days=0.0, avg_win=0.0, avg_loss=0.0,
+        )

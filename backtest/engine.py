@@ -28,8 +28,8 @@ class BacktestResult:
 class BacktestEngine:
     """バックテスト実行エンジン
 
-    Strategy + DataPipeline を受け取り、vectorbt でバックテストを実行する。
-    シグナル生成→pivot→vectorbt の流れを一元管理。
+    デフォルト: EventSimulator（自前イベント駆動）を使用。
+    use_simulator=False で従来の vectorbt from_signals を使用（後方互換）。
     """
 
     def __init__(
@@ -37,6 +37,8 @@ class BacktestEngine:
         strategy: Strategy,
         config: dict,
         pipeline: DataPipeline,
+        *,
+        use_simulator: bool = True,
     ) -> None:
         """初期化。
 
@@ -44,13 +46,41 @@ class BacktestEngine:
             strategy: 戦略インスタンス
             config: 全体設定（backtestセクション含む）
             pipeline: DataPipeline（指標計算用）
+            use_simulator: True=EventSimulator, False=vectorbt
         """
         self.strategy = strategy
         self.config = config
         self.pipeline = pipeline
         self._strat_cfg = StrategyConfig.from_dict(strategy.config)
+        self._use_simulator = use_simulator
 
     def run(
+        self,
+        data: dict[str, pl.DataFrame],
+        start: str,
+        end: str,
+        market_index_df: pl.DataFrame | None = None,
+    ) -> BacktestResult:
+        """バックテスト実行。
+
+        Args:
+            data: {symbol: OHLCV DataFrame} の dict
+            start: 開始日（YYYY-MM-DD）
+            end: 終了日（YYYY-MM-DD）
+            market_index_df: 日経平均/S&P500 OHLCV（should_trade用）
+
+        Returns:
+            BacktestResult: ポートフォリオ・取引・エクイティカーブ
+        """
+        if self._use_simulator:
+            from backtest.simulator import EventSimulator
+
+            sim = EventSimulator(self.strategy, self.pipeline, self.config)
+            return sim.run(data, market_index_df, start, end)
+
+        return self._run_vectorbt(data, start, end)
+
+    def _run_vectorbt(
         self,
         data: dict[str, pl.DataFrame],
         start: str,

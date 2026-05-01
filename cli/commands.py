@@ -348,10 +348,14 @@ def cmd_backtest(args: argparse.Namespace) -> None:
     data = split_per_symbol(df_joined)
     logger.info("[backtest] Data symbols: %s", len(data))
 
-    logger.info("[backtest] Running...")
-    result = engine.run(data, args.start, args.end)
+    # 市場指数データ（should_trade 用）
+    index_sym = _market_to_index_symbol(ctx.market)
+    market_index_df = store.get_ohlcv_batch("yahoo_index", [index_sym], args.start, args.end)
 
-    if result.portfolio is None:
+    logger.info("[backtest] Running...")
+    result = engine.run(data, args.start, args.end, market_index_df=market_index_df)
+
+    if result.portfolio is None and (result.trades is None or result.trades.empty):
         logger.info("[backtest] No trades generated (no data available)")
         return
 

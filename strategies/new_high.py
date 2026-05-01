@@ -61,6 +61,12 @@ class _NewHighStrategyBase(Strategy):
             ((pl.col("Close") - high_252).fill_null(0.0) / high_252 * 100.0).abs()
             <= self.cfg.entry.max_distance_from_breakout_pct
         )
+        # price_change_min_pct: 当日値動き（前日Close比）
+        prev_close = pl.col("Close").shift(1).over("symbol")
+        cond_price_change = (
+            (pl.col("Close") - prev_close).fill_null(0.0) / prev_close.fill_null(1.0)
+            >= self.cfg.entry.price_change_min_pct / 100.0
+        )
         cond_market_cap = (
             pl.col("market_cap").fill_null(999_999_999_999)
             >= self.cfg.screener.market_cap_min
@@ -78,7 +84,7 @@ class _NewHighStrategyBase(Strategy):
 
         return df.with_columns(
             pl.when(
-                cond_new_high & cond_volume & cond_bullish
+                cond_new_high & cond_volume & cond_bullish & cond_price_change
                 & cond_breakout_dist & cond_market_cap & cond_earnings
             )
             .then(True)
@@ -103,6 +109,8 @@ class _NewHighStrategyBase(Strategy):
             if df.is_empty():
                 continue
 
+            # Date降順ソートで最新日を先頭に保証
+            df = df.sort("Date", descending=True)
             today = df.row(0, named=True)
             context: dict = {
                 "open": today["Open"],

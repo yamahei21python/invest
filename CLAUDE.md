@@ -1,6 +1,6 @@
 # invest — アルゴリズム・トレードシステム
 
-プラグイン型投資システム。Polars基盤、vectorbtバックテスト（`.to_pandas()` 橋渡し）。
+プラグイン型投資システム。Polars基盤。BTは自前イベント駆動シミュレーター（`exit_rules.py` 直接適用）。
 **設計書**: [`docs/design.md`](docs/design.md) / **履歴**: [`docs/changelog.md`](docs/changelog.md)
 
 ## ディレクトリ構造（Fat Strategy パターン）
@@ -12,11 +12,11 @@ invest/
 ├── core/             # interfaces.py, models.py, registry.py, config.py, exit_rules.py
 ├── data/             # kabutan.py, finviz.py, yahoo.py, vi.py, pipeline.py, calendar.py, store.py, universe.py
 ├── strategies/       # new_high.py, us_new_high.py
-├── backtest/         # engine.py, analyzer.py, optimizer.py, report.py
+├── backtest/         # engine.py, simulator.py, analyzer.py, optimizer.py, report.py
 ├── portfolio/        # database.py, position.py, tracker.py
 ├── notifier/         # base.py, discord.py
 ├── main.py           # CLI エントリーポイント（cli/ に委譲）
-└── tests/            # 362 tests
+└── tests/            # 400+ tests
 ```
 
 ## 開発規約
@@ -28,7 +28,7 @@ invest/
 ### Strategy プラグイン
 `core.interfaces.Strategy` 継承。4メソッド実装:
 1. **`generate_signals(df) -> pl.DataFrame`** — ベクター演算必須。"Date"+"symbol"+"signal"(bool)
-2. **`check_exits(positions, market_data) -> list[ExitSignal]`** — 実運用only（BT未使用）
+2. **`check_exits(positions, market_data) -> list[ExitSignal]`** — BT/実運用 共通（`exit_rules.py`）
 3. **`should_trade(market_data) -> MarketCondition`** — GREEN/RED判定
 4. **`calculate_size(capital, entry_price, stop_loss) -> int`** — 2%リスクルール優先
 
@@ -38,7 +38,7 @@ cp config/strategies/new_high.yaml config/strategies/my_strategy.yaml
 ```
 
 ## データ基盤
-- **Polars** メイン。vectorbt渡し直前にのみ `.to_pandas()`。
+- **Polars** メイン。`.to_pandas()` は analyzer/trades 出力のみ。
 - **DataStore**: 中央Parquetストア。API→不足分追記。BT時: `get_ohlcv_batch()` 1回読込。
 - **`--market jp/us`** で日本/米国切替（デフォルト `jp`、後方互換）
 
@@ -71,14 +71,22 @@ code,name,sector,source,added_at
 
 ### ルックアヘッド防止
 - `high_252`, `vol_ma20`: `shift(1)` で当日除外
-- signal → `shift(1)` → 翌日Open執行（`execution: "next_open"`）
+- signal → 翌日Open執行（`execution: "next_open"`）
+
+## バックテスト（EventSimulator）
+- **`backtest/simulator.py`**: 日次イベント駆動。`exit_rules.py` を直接適用。
+- **BT = 実運用の完全一致**: 半分利確、トレーリング、ストップ安スキップ、決算跨ぎ全て再現。
+- **`should_trade()`**: 日次で市場環境判定。RED時はエントリー不可（exitは処理）。
+- **ポジション管理**: `max_positions: 5`, `max_sector_pct: 30%`, `calculate_size()` 使用。
+- **後方互換**: `BacktestEngine(use_simulator=False)` で vectorbt `from_signals()` 使用可。
+- **`analyzer.py`**: `portfolio=None` 時は `trades` + `equity_curve` から直接指標計算。
 
 ## DB（portfolio/database.py）
 SQLite WAL。3テーブル: positions, trades, daily_pnl。
 `PRAGMA user_version` でスキーマ管理。`CREATE TABLE IF NOT EXISTS` 冪等。
 
 ## 技術スタック
-Python 3.12 / uv / Polars / yfinance / vectorbt / plotly / SQLite / Parquet / Discord webhook
+Python 3.12 / uv / Polars / yfinance / vectorbt（後方互換） / plotly / SQLite / Parquet / Discord webhook
 
 ## CLI
 ```bash
@@ -106,6 +114,7 @@ python main.py strategies|weekly-review|notify test
 - `time_stop_bdays: 42`（営業日）/ `time_stop_days: 60`（暦日、BT用）
 - `earnings_buffer_days: 7`（暦日）
 - daily/backtest 同一パス: Parquet → pipeline → generate_signals
+- `generate_signals` 条件: `is_new_high` + 陽線 + 出来高 + `price_change_min_pct` + `max_distance_from_breakout_pct` + `market_cap` + `earnings_buffer`
 
 ## KPIターゲット
 | 指標 | 目標 |

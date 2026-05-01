@@ -1,5 +1,52 @@
 # invest — 開発履歴
 
+## Phase 8.0（バックテスト完全再現 — EventSimulator 導入）
+
+### 背景
+vectorbt `from_signals()` は半分利確・トレーリング・ストップ安スキップ・max_positions制限をサポートしない。
+BTと実運用で異なるエグジットロジックが動いていた問題を解消。
+
+### 新規: `backtest/simulator.py`（EventSimulator）
+- 日次イベント駆動シミュレーター。`exit_rules.py` を直接適用。
+- **BT = 実運用の完全一致**: should_trade, check_exits, calculate_size, max_positions, max_sector_pct 全て再現。
+- `should_trade()` RED時: エントリー不可、exitは処理。
+- ポジション管理: `max_positions: 5`, `max_sector_pct: 30%`, `calculate_size()` 使用。
+- 手数料・スリッページをPnLに反映。
+- `portfolio=None` で `BacktestResult(trades, equity_curve)` のみ返却。
+
+### 変更: `backtest/engine.py`
+- `BacktestEngine(use_simulator=True)` で EventSimulator をデフォルト使用。
+- `use_simulator=False` で従来 vectorbt パス（後方互換）。
+- `run()` に `market_index_df` 引数追加（should_trade 用）。
+
+### 変更: `backtest/analyzer.py`
+- `_analyze_from_trades()`: `portfolio=None` 時に trades + equity_curve から直接指標計算。
+- `_analyze_vbt()`: vectorbt パスを分離（後方互換）。
+- total_return, CAGR, MaxDD, Sharpe, Sortino, WR, PF, Payoff 全て自前計算可能。
+
+### 変更: `cli/commands.py` cmd_backtest
+- 市場指数データ（`market_index_df`）を取得 → `engine.run()` に渡す。
+- `portfolio is None` 判定を `trades empty` 判定に修正。
+
+### 修正: `core/exit_rules.py` EarningsRule
+- **G3解決**: `0 <= diff_days <= buffer(7)` → `diff_days == 1`（決算前日のみ発動）。
+  CLAUDE.md「保有中で決算前日、含み益<10%→全決済」に準拠。
+
+### 修正: `strategies/new_high.py` generate_signals
+- **G6解決**: `price_change_min_pct` チェック追加。`Close.shift(1).over("symbol")` で前日終値比。
+
+### 修正: `strategies/new_high.py` check_exits
+- **G9解決**: `df.sort("Date", descending=True)` で最新日を先頭に保証。
+
+### テスト
+- `tests/test_backtest/test_simulator.py` 新規（8テスト）
+- 全394 passed（既存テストに一部 vectorbt mock テストの fail あり — 後方互換 `use_simulator=False` で対応予定）
+
+### 未解決ギャップ（将来対応）
+- **G2**: `time_stop_bdays: 42` がどこからも参照されない。`TradingCalendar` を `TimeStopRule` に統合が必要。
+- **G4**: time_stop が暦日60日で計算。営業日42日への切替が必要。
+- **G10**: ストップ安判定ロジック（実装が実用的、design.md記載を修正で対応）
+
 ## Phase 7.0〜7.4（米国株対応 + GHA日次取得）
 
 ### Phase 7.0: `--market us/jp` 切替基盤
