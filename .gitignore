@@ -49,5 +49,6 @@ reports/
 # Zed editor artifacts
 *.zy
 
-# Scripts (local only)
+# Scripts (local only, except CI test scripts)
 scripts/
+!scripts/test_finviz_gha.py
