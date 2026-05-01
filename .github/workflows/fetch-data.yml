@@ -44,18 +44,20 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # 日本版データ取得
+      # 日本版データ取得（kabutan + universe + OHLCV + index + VI）
       - name: Fetch JP data
         run: |
           MODE=${{ github.event.inputs.kabutan-mode || 'all' }}
-          uv run python main.py fetch-data --type kabutan --kabutan-mode "$MODE"
+          uv run python main.py fetch-data --type all --kabutan-mode "$MODE"
 
       # universe.csv commit
       - name: Commit universe changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          git stash || true
           git pull --rebase origin main || true
+          git stash pop || true
           git add config/universe.csv
           git diff --cached --quiet || \
             git commit -m "chore: update universe.csv [skip ci]" && git push
@@ -65,11 +67,7 @@ jobs:
         run: |
           gh release delete data-latest --yes --cleanup-tag || true
           gh release create data-latest \
-            data/store/yahoo_ohlcv.parquet \
-            data/store/yahoo_index.parquet \
-            data/store/vi_daily.parquet \
-            data/store/vi_monthly.parquet \
-            data/store/kabutan_fundamentals.parquet \
+            data/store/*.parquet \
             --title "Data $(date +%Y-%m-%d)" \
             --notes "Automated daily data fetch (JP)"
         env:
@@ -77,7 +75,7 @@ jobs:
 
   fetch-us:
     needs: fetch-jp
-    if: ${{ github.event.inputs.market == 'us' || github.event.inputs.market == 'both' || github.event.inputs.market == '' }}
+    if: ${{ always() && (github.event.inputs.market == 'us' || github.event.inputs.market == 'both' || github.event.inputs.market == '') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -96,7 +94,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # 米国版データ取得（Finviz + OHLCV）
+      # 米国版データ取得（Finviz + OHLCV + index）
       - name: Fetch US data
         run: |
           MODE=${{ github.event.inputs.kabutan-mode || 'all' }}
@@ -108,7 +106,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          git stash || true
           git pull --rebase origin main || true
+          git stash pop || true
           git add config/universe_us.csv
           git diff --cached --quiet || \
             git commit -m "chore: update universe_us.csv [skip ci]" && git push
