@@ -81,12 +81,14 @@ def _update_universe(
         mode: "high" / "low" / "all"
         market: "jp" / "us"
     """
-    # config に明示的パスがあれば優先、なければmarket別デフォルト
-    universe_path = (
-        config.get("global", {}).get("universe_path")
-        or config.get("backtest", {}).get("universe")
-        or _market_to_universe_path(market)
-    )
+    if market == "us":
+        universe_path = _market_to_universe_path("us")
+    else:
+        universe_path = (
+            config.get("global", {}).get("universe_path")
+            or config.get("backtest", {}).get("universe")
+            or _market_to_universe_path("jp")
+        )
     manager = UniverseManager(store, config, universe_path=universe_path)
     result = manager.update_from_source(mode, market)
 
