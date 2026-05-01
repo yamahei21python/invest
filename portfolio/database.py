@@ -215,26 +215,19 @@ class PortfolioDB:
             "half_taken", "stop_loss_hit", "quantity",
             "next_earnings_date",
         }
+        bool_fields = {"half_taken", "stop_loss_hit"}
         updates: list[str] = []
         values: list[Any] = []
 
         for key, val in fields.items():
             if key not in allowed:
                 continue
-            if key == "half_taken":
-                updates.append(f"{key} = ?")
-                values.append(1 if val else 0)
-            elif key == "stop_loss_hit":
-                updates.append(f"{key} = ?")
+            updates.append(f"{key} = ?")
+            if key in bool_fields:
                 values.append(1 if val else 0)
             elif key == "next_earnings_date":
-                updates.append(f"{key} = ?")
                 values.append(val.isoformat() if val else None)
-            elif key == "quantity":
-                updates.append(f"{key} = ?")
-                values.append(val)
             else:
-                updates.append(f"{key} = ?")
                 values.append(val)
 
         if updates:

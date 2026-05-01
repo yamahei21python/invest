@@ -279,8 +279,10 @@ class KabutanScraper:
             if "兆" in cap_str:
                 cap_str = cap_str.replace("兆", "")
                 if "億" in cap_str:
-                    cap_str = cap_str.replace("億", "")
-                    market_cap = float(cap_str) * 10000 + float(cap_str) * 0
+                    parts = cap_str.split("億")
+                    trillion_val = float(parts[0]) if parts[0] else 0.0
+                    billion_val = float(parts[1]) if len(parts) > 1 and parts[1] else 0.0
+                    market_cap = trillion_val * 10000 + billion_val
                 else:
                     market_cap = float(cap_str) * 10000
             elif "億" in cap_str:

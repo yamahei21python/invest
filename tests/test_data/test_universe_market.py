@@ -54,3 +54,35 @@ class TestUpdateFromSource:
         result = manager.update_from_source("low", "us")
         mock_finviz.assert_called_once_with("low")
         assert result.added == 10
+
+
+class TestUpdateUniversePathResolution:
+    def test_jp_uses_config_path(self, tmp_path: str) -> None:
+        """market=jp → UniverseManager.update_from_source("high", "jp") 呼び出し。"""
+        from cli.universe import _update_universe
+        from unittest.mock import MagicMock, patch
+
+        config = {"backtest": {"universe": str(tmp_path / "test.csv")}, "data": {}}
+        store = DataStore(store_dir=str(tmp_path))
+
+        with patch("cli.universe.UniverseManager") as MockMgr:
+            mock_inst = MagicMock()
+            MockMgr.return_value = mock_inst
+            mock_inst.update_from_source.return_value = UpdateResult(added=1)
+            _update_universe(store, config, mode="high", market="jp")
+            mock_inst.update_from_source.assert_called_once_with("high", "jp")
+
+    def test_us_calls_with_market_us(self, tmp_path: str) -> None:
+        """market=us → UniverseManager.update_from_source("high", "us") 呼び出し。"""
+        from cli.universe import _update_universe
+        from unittest.mock import MagicMock, patch
+
+        config = {"data": {}}
+        store = DataStore(store_dir=str(tmp_path))
+
+        with patch("cli.universe.UniverseManager") as MockMgr:
+            mock_inst = MagicMock()
+            MockMgr.return_value = mock_inst
+            mock_inst.update_from_source.return_value = UpdateResult(added=1)
+            _update_universe(store, config, mode="high", market="us")
+            mock_inst.update_from_source.assert_called_once_with("high", "us")

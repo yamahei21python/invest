@@ -8,21 +8,24 @@ from typing import Any
 
 import polars as pl
 
-from cli.helpers import _kabutan_mode_label, _market_to_universe_path, _today_str
+from cli.helpers import _kabutan_mode_label, _today_str
 from data.universe import UniverseManager
 
 logger = logging.getLogger(__name__)
 
 
-def _resolve_universe_path(config: dict) -> str:
-    """universe.csv のパス解決（優先順: global.universe_path > backtest.universe > デフォルト）。
+def _resolve_universe_path(config: dict, market: str = "jp") -> str:
+    """universe.csv のパス解決。
 
     Args:
         config: settings.yaml の global_config dict
+        market: "jp" / "us"
 
     Returns:
-        universe.csv の絶対/相対パス
+        universe.csv のパス
     """
+    if market == "us":
+        return "config/universe_us.csv"
     return (
         config.get("global", {}).get("universe_path")
         or config.get("backtest", {}).get("universe")

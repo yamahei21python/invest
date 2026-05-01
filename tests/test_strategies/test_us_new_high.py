@@ -94,3 +94,52 @@ class TestUSNewHighShouldTrade:
             }
         )
         assert strategy.should_trade(market_data).value == "RED"
+
+
+class TestUSConfigValues:
+    def test_market_cap_min(self) -> None:
+        """screener.market_cap_min == 10B。"""
+        from cli.config import load_strategy_config
+
+        name, cfg = load_strategy_config("us_new_high")
+        assert cfg["screener"]["market_cap_min"] == 10_000_000_000
+
+    def test_index(self) -> None:
+        """market_filter.index == ^GSPC。"""
+        from cli.config import load_strategy_config
+
+        name, cfg = load_strategy_config("us_new_high")
+        assert cfg["market_filter"]["index"] == "^GSPC"
+
+    def test_max_vix(self) -> None:
+        """market_filter.max_vix == 30.0。"""
+        from cli.config import load_strategy_config
+
+        name, cfg = load_strategy_config("us_new_high")
+        assert cfg["market_filter"]["max_vix"] == 30.0
+
+    def test_signal_rejects_small_cap(self) -> None:
+        """market_cap < 10B → signal=False。"""
+        from cli.config import load_strategy_config
+
+        name, cfg = load_strategy_config("us_new_high")
+        strategy = get_strategy(name, cfg)
+        df = pl.DataFrame(
+            {
+                "Date": [datetime.date(2025, 1, 2)],
+                "symbol": ["TINY"],
+                "Open": [50.0],
+                "High": [52.0],
+                "Low": [49.0],
+                "Close": [51.0],
+                "Volume": [1000000.0],
+                "high_252": [48.0],
+                "vol_ma20": [300000.0],
+                "is_new_high": [True],
+                "market_cap": [5e9],  # 5B < 10B threshold
+                "next_earnings_date": [None],
+                "sector": ["Tech"],
+            }
+        )
+        result = strategy.generate_signals(df)
+        assert result["signal"][0] is False

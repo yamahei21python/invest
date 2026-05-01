@@ -308,3 +308,17 @@ class TestBuildUrl:
     def test_base_url(self, scraper: FinvizScraper) -> None:
         url = scraper._build_url("ta_newhigh", 1)
         assert url.startswith(FinvizScraper.BASE_URL)
+
+
+# ---------------------------------------------------------------------------
+# change_pct dtype テスト
+# ---------------------------------------------------------------------------
+
+
+class TestChangePctDtype:
+    def test_change_pct_is_string(self, store: DataStore, tmp_path: str) -> None:
+        """change_pct 列は文字列型であること（%記号保持）。"""
+        scraper = FinvizScraper(store, {})
+        resp = _make_response(FINVIZ_HTML_2ROWS)
+        df = scraper._parse_screener_table(resp.text)
+        assert df["change_pct"].dtype == pl.String

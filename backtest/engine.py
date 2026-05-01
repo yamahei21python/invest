@@ -10,6 +10,8 @@ import pandas as pd
 import polars as pl
 import vectorbt as vbt
 
+from core.config import StrategyConfig
+
 if TYPE_CHECKING:
     from core.interfaces import Strategy
     from data.pipeline import DataPipeline
@@ -46,6 +48,7 @@ class BacktestEngine:
         self.strategy = strategy
         self.config = config
         self.pipeline = pipeline
+        self._strat_cfg = StrategyConfig.from_dict(strategy.config)
 
     def run(
         self,
@@ -74,11 +77,9 @@ class BacktestEngine:
 
         # vectorbt 実行
         bt_config = self.config.get("backtest", {})
-        exit_config = self.strategy.config.get("exit", {})
-        stop_pct = exit_config.get("stop_loss_pct", 8.0) / 100.0
-        tp_pct = exit_config.get("take_profit_pct", 20.0) / 100.0
-        risk_config = self.strategy.config.get("risk", {})
-        max_pos_pct = risk_config.get("max_position_pct", 20.0) / 100.0
+        stop_pct = self._strat_cfg.exit.stop_loss_pct / 100.0
+        tp_pct = self._strat_cfg.exit.take_profit_pct / 100.0
+        max_pos_pct = self._strat_cfg.risk.max_position_pct / 100.0
 
         portfolio = vbt.Portfolio.from_signals(
             close=close_wide,
@@ -156,7 +157,7 @@ class BacktestEngine:
         # wide フォーマットに pivot
         wide_signals = self._pivot_signals(signals)
         # same_close 以外は shift(1) で next_open 執行
-        execution = self.strategy.config.get("entry", {}).get("execution", "next_open")
+        execution = self._strat_cfg.entry.execution
         if execution == "next_open":
             wide_signals = wide_signals.shift(1).fillna(False)
 
@@ -191,8 +192,7 @@ class BacktestEngine:
 
         # time_stop exit signals — entryからN日後にexit
         # vbtのsl/tpと競合させるため exits パラメータで渡す
-        exit_config = self.strategy.config.get("exit", {})
-        time_stop_days = exit_config.get("time_stop_days", 60)
+        time_stop_days = self._strat_cfg.exit.time_stop_days
         wide_exits = self._build_time_stop_exits(wide_signals, all_idx, common_cols, time_stop_days)
 
         return wide_signals, close_wide, open_wide, wide_exits

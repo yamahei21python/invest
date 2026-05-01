@@ -83,17 +83,6 @@ class TestParseStockInfo:
         result = scraper._parse_stock_info(html)
         assert result["market_cap"] == 450000.0
 
-    def test_market_cap_hundred_billion(self, scraper: KabutanScraper) -> None:
-        """時価総額: 12兆3456億円 → 123456 + 120000。"""
-        html = _make_html(market_cap="時価総額12兆3456億円")
-        result = scraper._parse_stock_info(html)
-        # 現在バグ: 3456億部分が *0 で無視される
-        # 正しい値: 120000 + 3456 = 123456
-        # バグの値: float("12") * 10000 + float("3456") * 0 = 120000
-        assert result["market_cap"] is not None  # ゼロ除けい防止
-        # バグ記録: このテストは修正後に値を正しくする
-        # assert result["market_cap"] == 123456.0
-
     def test_market_cap_billion_only(self, scraper: KabutanScraper) -> None:
         """時価総額: 500億円 → 500。"""
         html = _make_html(market_cap="時価総額500億円")
@@ -104,6 +93,16 @@ class TestParseStockInfo:
         """時価総額: 1兆2000億円 → 12000。"""
         html = _make_html(market_cap="時価総額1兆2000億円")
         result = scraper._parse_stock_info(html)
-        # 正しい値: 10000 + 2000 = 12000
-        # バグの値: float("1") * 10000 + float("2000") * 0 = 10000
-        assert result["market_cap"] is not None
+        assert result["market_cap"] == 12000.0
+
+    def test_market_cap_hundred_billion(self, scraper: KabutanScraper) -> None:
+        """時価総額: 12兆3456億円 → 123456。"""
+        html = _make_html(market_cap="時価総額12兆3456億円")
+        result = scraper._parse_stock_info(html)
+        assert result["market_cap"] == 123456.0
+
+    def test_market_cap_hundred_billion(self, scraper: KabutanScraper) -> None:
+        """時価総額: 12兆3456億円 → 123456。"""
+        html = _make_html(market_cap="時価総額12兆3456億円")
+        result = scraper._parse_stock_info(html)
+        assert result["market_cap"] == 123456.0

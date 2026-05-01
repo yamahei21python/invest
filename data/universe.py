@@ -101,25 +101,74 @@ class UniverseManager:
     # ------------------------------------------------------------------
 
     def update_from_kabutan(self, mode: str = "high") -> UpdateResult:
-        """kabutanリストから universe を更新。printなしの純粋ロジック。
+        """kabutanリストから universe を更新。
+
+        Args:
+            mode: "high" / "low" / "all"
+
+        Returns:
+            UpdateResult
+        """
+        from data.kabutan import KabutanScraper
+
+        ks = KabutanScraper(self._store, self._data_cfg)
+
+        def _kabutan_fund(code: str, row: Any, today: datetime.date) -> pl.DataFrame | None:
+            fund = ks.get_fundamentals(code)
+            sector = fund.get("sector") or "不明"
+            return pl.DataFrame([{
+                "symbol": code,
+                "sector": sector,
+                "market_cap": fund.get("market_cap"),
+                "next_earnings_date": fund.get("next_earnings_date"),
+                "fetched_at": today,
+            }])
+
+        return self._update_from_scraper(ks, mode, fundamentals_fn=_kabutan_fund)
+
+    def _update_from_finviz(self, mode: str = "high") -> UpdateResult:
+        """Finvizリストから universe を更新（米国株用）。"""
+        from data.finviz import FinvizScraper
+
+        fs = FinvizScraper(self._store, self._data_cfg)
+
+        def _finviz_fund(code: str, row: Any, today: datetime.date) -> pl.DataFrame | None:
+            sector = str(row.get("sector", "Unknown")) or "Unknown"
+            market_cap = self._parse_market_cap(str(row.get("market_cap", "")))
+            return pl.DataFrame([{
+                "symbol": code,
+                "sector": sector,
+                "market_cap": market_cap,
+                "next_earnings_date": None,
+                "fetched_at": today,
+            }])
+
+        return self._update_from_scraper(fs, mode, fundamentals_fn=_finviz_fund)
+
+    def _update_from_scraper(
+        self,
+        scraper: Any,
+        mode: str,
+        fundamentals_fn: Any = None,
+    ) -> UpdateResult:
+        """scraperから銘柄リストを取得し、universeを更新する共通フロー。
 
         処理フロー:
-            1. KabutanScraper で銘柄リスト取得
+            1. scraper.get_stocks() で銘柄リスト取得
             2. 既存universeの added_at/source 更新
             3. 未登録コードを新規追加 + fundamentals保存
             4. max_universe_size 超過分を added_at 昇順で削除
             5. CSV書出し
 
         Args:
+            scraper: get_stocks(mode) を持つスクレイパー
             mode: "high" / "low" / "all"
+            fundamentals_fn: (code, row, today) -> fund_df のコールバック
 
         Returns:
-            UpdateResult — 更新/追加/削除の各件数
+            UpdateResult
         """
-        from data.kabutan import KabutanScraper
-
-        ks = KabutanScraper(self._store, self._data_cfg)
-        stocks = ks.get_stocks(mode)
+        stocks = scraper.get_stocks(mode)
         if stocks.is_empty():
             return UpdateResult()
 
@@ -132,35 +181,17 @@ class UniverseManager:
         )
         fetched_codes = set(str(c) for c in stocks["code"].to_list())
 
-        # 既存コードの added_at/source 一括更新
         universe = self._update_existing(universe, fetched_codes, today_str, stocks)
-
-        # 未登録コード追加
-        def _kabutan_fund(code: str, row: Any, today: datetime.date) -> pl.DataFrame | None:
-            fund = ks.get_fundamentals(code)
-            sector = fund.get("sector") or "不明"
-            new_rows_ref = pl.DataFrame([{"symbol": code, "sector": sector}])
-            # sectorをstocks行に反映
-            return pl.DataFrame([{
-                "symbol": code,
-                "sector": sector,
-                "market_cap": fund.get("market_cap"),
-                "next_earnings_date": fund.get("next_earnings_date"),
-                "fetched_at": today,
-            }])
 
         added_count = self._add_new_codes(
             stocks, existing_codes, fetched_codes, today_str, today,
-            fundamentals_fn=_kabutan_fund,
+            fundamentals_fn=fundamentals_fn,
         )
-        # 追加後のuniverseを再取得（_add_new_codes内でconcat済みのためload）
         universe = self.load()
 
-        # 上限超過 → added_at 昇順で削除
         removed_count = self.trim_to_max(universe, self._data_cfg.get("max_universe_size", 500))
-        universe = self.load()  # trim後再読込
+        universe = self.load()
 
-        # CSV書出し
         self.save(universe)
 
         updated_count = len(fetched_codes & existing_codes)
