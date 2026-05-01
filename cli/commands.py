@@ -141,7 +141,12 @@ def cmd_fetch_data(args: argparse.Namespace) -> None:
             logger.info("  取得: %s 銘柄", len(stocks))
             for row in stocks.head(10).iter_rows(named=True):
                 pct = row.get("change_pct")
-                pct_str = f" {pct:+.1f}%" if pct is not None else ""
+                if isinstance(pct, (int, float)) and pct is not None:
+                    pct_str = f" {pct:+.1f}%"
+                elif pct is not None:
+                    pct_str = f" {pct}"
+                else:
+                    pct_str = ""
                 price = row.get("price", "")
                 market_label = row.get("market", "")
                 logger.info(
