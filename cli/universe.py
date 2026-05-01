@@ -8,7 +8,7 @@ from typing import Any
 
 import polars as pl
 
-from cli.helpers import _kabutan_mode_label, _today_str
+from cli.helpers import _kabutan_mode_label, _market_to_universe_path, _today_str
 from data.universe import UniverseManager
 
 logger = logging.getLogger(__name__)
@@ -81,7 +81,13 @@ def _update_universe(
         mode: "high" / "low" / "all"
         market: "jp" / "us"
     """
-    manager = UniverseManager(store, config)
+    # config に明示的パスがあれば優先、なければmarket別デフォルト
+    universe_path = (
+        config.get("global", {}).get("universe_path")
+        or config.get("backtest", {}).get("universe")
+        or _market_to_universe_path(market)
+    )
+    manager = UniverseManager(store, config, universe_path=universe_path)
     result = manager.update_from_source(mode, market)
 
     if not result:
@@ -89,8 +95,8 @@ def _update_universe(
         return
 
     logger.info(
-        "  universe.csv: %s更新 / %s追加 / %s削除",
-        result.updated, result.added, result.removed,
+        "  %s: %s更新 / %s追加 / %s削除",
+        universe_path, result.updated, result.added, result.removed,
     )
 
 
