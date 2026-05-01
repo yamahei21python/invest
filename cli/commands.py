@@ -61,8 +61,8 @@ def cmd_fetch_data(args: argparse.Namespace) -> None:
     market = getattr(args, "market", "jp")
     suffix = _market_to_symbol_suffix(market)
 
-    # --- 日経VI ---
-    if args.type in ("vi", "all"):
+    # --- 日経VI（JP only）---
+    if args.type in ("vi", "all") and market == "jp":
         logger.info("--- VI (日経ボラティリティ指数) ---")
         from data.vi import NikkeiVIFetcher
 
@@ -86,42 +86,67 @@ def cmd_fetch_data(args: argparse.Namespace) -> None:
         else:
             logger.info("  VI月次: 取得失敗")
 
-    # --- 日経平均 ---
+    # --- 指数データ ---
     if args.type in ("index", "all"):
-        logger.info("--- 日経平均 (^N225) ---")
         from data.yahoo import YahooFetcher
 
         yf = YahooFetcher(store, data_cfg)
 
-        n225 = yf.get_index_by_range("^N225", args.start, end)
-        if not n225.is_empty():
+        if market == "jp":
+            logger.info("--- 日経平均 (^N225) ---")
+            idx_data = yf.get_index_by_range("^N225", args.start, end)
+        else:
+            logger.info("--- S&P 500 (^GSPC) ---")
+            idx_data = yf.get_index_by_range("^GSPC", args.start, end)
+            # VIX
+            logger.info("--- CBOE VIX (^VIX) ---")
+            vix_data = yf.get_index_by_range("^VIX", args.start, end)
+            if not vix_data.is_empty():
+                logger.info(
+                    "  VIX: %s rows (%s ~ %s)",
+                    len(vix_data), vix_data["Date"].min(), vix_data["Date"].max(),
+                )
+            else:
+                logger.info("  VIX: 取得失敗")
+
+        if not idx_data.is_empty():
             logger.info(
                 "  OHLCV: %s rows (%s ~ %s)",
-                len(n225), n225["Date"].min(), n225["Date"].max(),
+                len(idx_data), idx_data["Date"].min(), idx_data["Date"].max(),
             )
         else:
             logger.info("  OHLCV: 取得失敗")
 
-    # --- kabutan 新高値リスト → universe 追記 + fundamentals保存 ---
+    # --- 52週高安リスト → universe 追記 + fundamentals保存 ---
     if args.type in ("kabutan", "all"):
         kabutan_mode = getattr(args, "kabutan_mode", "high")
-        logger.info(
-            "--- kabutan %s更新銘柄 (%s) ---",
-            _kabutan_mode_label(kabutan_mode), _today_str(),
-        )
-        from data.kabutan import KabutanScraper
 
-        ks = KabutanScraper(store, data_cfg)
+        if market == "us":
+            logger.info(
+                "--- Finviz 52週%s銘柄 (%s) [market=us] ---",
+                _kabutan_mode_label(kabutan_mode), _today_str(),
+            )
+            from data.finviz import FinvizScraper
+            scraper = FinvizScraper(store, data_cfg)
+        else:
+            logger.info(
+                "--- kabutan %s更新銘柄 (%s) [market=jp] ---",
+                _kabutan_mode_label(kabutan_mode), _today_str(),
+            )
+            from data.kabutan import KabutanScraper
+            scraper = KabutanScraper(store, data_cfg)
 
-        stocks = ks.get_stocks(kabutan_mode)
+        stocks = scraper.get_stocks(kabutan_mode)
         if not stocks.is_empty():
             logger.info("  取得: %s 銘柄", len(stocks))
             for row in stocks.head(10).iter_rows(named=True):
                 pct = row.get("change_pct")
                 pct_str = f" {pct:+.1f}%" if pct is not None else ""
+                price = row.get("price", "")
+                market_label = row.get("market", "")
                 logger.info(
-                    "  %s %s (%s) ¥%s%s",
-                    row["code"], row["name"], row["market"], row["price"], pct_str,
+                    "  %s %s (%s) %s%s",
+                    row["code"], row["name"], market_label, price, pct_str,
                 )
             if len(stocks) > 10:
                 logger.info("  ... 他 %s 銘柄", len(stocks) - 10)
@@ -200,76 +225,34 @@ def cmd_daily(args: argparse.Namespace) -> None:
     4. pipeline.add_features → 5. should_trade
     6. generate_signals → 7. 本日シグナル表示
     """
-    load_all()
-    kabutan_mode = getattr(args, "kabutan_mode", "high")
-    strategy_name_override = args.strategy or _kabutan_mode_to_strategy(kabutan_mode)
-    logger.info("[daily] Loading strategy: %s", strategy_name_override)
+    from cli.data_prep import load_strategy_context, prepare_daily_data
 
-    try:
-        strategy_name, strategy_config = load_strategy_config(strategy_name_override)
-    except FileNotFoundError as e:
-        logger.error("ERROR: %s", e)
-        sys.exit(1)
-
-    global_config = load_global_config()
-    store_dir = global_config.get("global", {}).get("store_dir", "data/store")
-    market = getattr(args, "market", "jp")
-    suffix = _market_to_symbol_suffix(market)
-
-    from data.store import DataStore
-
-    store = DataStore(store_dir)
+    ctx = load_strategy_context(args, label="[daily]")
+    if ctx is None:
+        return
 
     from data.pipeline import DataPipeline
+    from data.store import DataStore
 
+    store = DataStore(ctx.store_dir)
     pipeline = DataPipeline()
 
-    strategy = get_strategy(strategy_name, strategy_config)
-    logger.info("[daily] Strategy loaded: %s", strategy_name)
-
-    # 1. universe.csv 読込
-    universe_path = _market_to_universe_path(market)
-    if not Path(universe_path).exists():
-        logger.error(
-            "[daily] ERROR: %s not found. Run 'fetch-data --type universe' first.",
-            universe_path,
-        )
-        return
-    universe = pl.read_csv(
-        universe_path, schema_overrides={"code": pl.String, "added_at": pl.String}
-    )
-    if universe.is_empty():
-        logger.error("[daily] ERROR: universe.csv is empty.")
-        return
-
-    # source列フィルタ
-    universe = filter_universe_by_source(universe, strategy_name, kabutan_mode)
-    if universe.is_empty():
-        source_val = "high" if strategy_name == "new_high" else "low"
-        logger.warning("[daily] WARNING: source=%s の銘柄なし。", source_val)
-        return
-
-    symbols = [f"{row['code']}{suffix}" for row in universe.iter_rows(named=True)]
-    codes = [row["code"] for row in universe.iter_rows(named=True)]
-    name_map = {row["code"]: row["name"] for row in universe.iter_rows(named=True)}
-
     today = _today_str()
-    # 400営業日分（約2年）→ 余裕を持って252 + buffer
     start = (datetime.date.today() - datetime.timedelta(days=500)).isoformat()
 
     # 2. OHLCV 一括取得 + fundamentals join
-    df_joined = prepare_daily_data(store, symbols, codes, start, today, suffix=suffix)
+    df_joined = prepare_daily_data(
+        store, ctx.symbols, ctx.codes, start, today, suffix=ctx.suffix,
+    )
     if df_joined.is_empty():
-        logger.warning(
-            "[daily] WARNING: No OHLCV data. Run 'fetch-data --type universe' first."
-        )
+        logger.warning("[daily] WARNING: No OHLCV data.")
         return
 
     # 4. pipeline 指標計算
     df_feat = pipeline.add_features(df_joined)
 
     # 5. 市場環境データ
-    index_sym = _market_to_index_symbol(market)
+    index_sym = _market_to_index_symbol(ctx.market)
     n225 = store.get_ohlcv_batch("yahoo_index", [index_sym], start, today)
     if n225.is_empty():
         logger.warning("[daily] WARNING: 指数データなし (%s)", index_sym)
@@ -278,11 +261,11 @@ def cmd_daily(args: argparse.Namespace) -> None:
         market_data = pipeline.get_market_data(n225, start, today)
 
     # should_trade
-    condition = strategy.should_trade(market_data)
+    condition = ctx.strategy.should_trade(market_data)
     logger.info("[daily] Market condition: %s", condition.value)
 
     # 6. シグナル生成
-    df_signals = strategy.generate_signals(df_feat)
+    df_signals = ctx.strategy.generate_signals(df_feat)
 
     # 7. 本日シグナルフィルタ
     today_dt = datetime.date.fromisoformat(today)
@@ -296,14 +279,13 @@ def cmd_daily(args: argparse.Namespace) -> None:
         logger.info("[daily] 本日シグナル: %s 銘柄", len(today_signals))
         logger.info("-" * 60)
         for row in today_signals.iter_rows(named=True):
-            # 詳細情報を df_feat から取得
             detail = df_feat.filter(
                 (pl.col("Date") == today_dt) & (pl.col("symbol") == row["symbol"])
             )
             if not detail.is_empty():
                 r = detail.row(0, named=True)
                 sym_code = r.get("code", "")
-                name = name_map.get(sym_code, "")
+                name = ctx.name_map.get(sym_code, "")
                 close = r.get("Close", 0.0)
                 high_252 = r.get("high_252", 0.0)
                 vol_ratio = r.get("Volume", 0) / max(r.get("vol_ma20", 1), 1)
@@ -312,7 +294,7 @@ def cmd_daily(args: argparse.Namespace) -> None:
                     sym_code, name, close, high_252, vol_ratio,
                 )
             else:
-                sym = row["symbol"].replace(suffix, "")
+                sym = row["symbol"].replace(ctx.suffix, "")
                 logger.info("  %s", sym)
 
     logger.info("[daily] Done.")
@@ -320,77 +302,42 @@ def cmd_daily(args: argparse.Namespace) -> None:
 
 def cmd_backtest(args: argparse.Namespace) -> None:
     """バックテスト実行。"""
+    from cli.data_prep import join_ohlcv_with_fundamentals, load_strategy_context, split_per_symbol
+
+    ctx = load_strategy_context(args, label="[backtest]")
+    if ctx is None:
+        sys.exit(1)
+
+    logger.info(
+        "[backtest] Strategy: %s, Period: %s ~ %s",
+        ctx.strategy_name, args.start, args.end,
+    )
+    logger.info("[backtest] Universe: %s stocks", len(ctx.universe))
+
     from backtest.analyzer import BacktestAnalyzer
     from backtest.engine import BacktestEngine
     from data.pipeline import DataPipeline
     from data.store import DataStore
 
-    load_all()
-    kabutan_mode = getattr(args, "kabutan_mode", "high")
-    strategy_name_override = args.strategy or _kabutan_mode_to_strategy(kabutan_mode)
-    logger.info(
-        "[backtest] Strategy: %s, Period: %s ~ %s",
-        strategy_name_override, args.start, args.end,
-    )
-
-    try:
-        strategy_name, strategy_config = load_strategy_config(strategy_name_override)
-    except FileNotFoundError as e:
-        logger.error("ERROR: %s", e)
-        sys.exit(1)
-
-    global_config = load_global_config()
-    market = getattr(args, "market", "jp")
-    suffix = _market_to_symbol_suffix(market)
-
-    # universe.csv 読込
-    universe_path = _market_to_universe_path(market)
-    if not Path(universe_path).exists():
-        logger.error("ERROR: Universe file not found: %s", universe_path)
-        sys.exit(1)
-
-    universe = pl.read_csv(
-        universe_path, schema_overrides={"code": pl.String, "added_at": pl.String}
-    )
-    if universe.is_empty():
-        logger.error("ERROR: Universe file is empty: %s", universe_path)
-        sys.exit(1)
-
-    # source列フィルタ
-    universe = filter_universe_by_source(universe, strategy_name, kabutan_mode)
-    if universe.is_empty():
-        source_val = "high" if strategy_name == "new_high" else "low"
-        logger.error("ERROR: source=%s の銘柄なし。", source_val)
-        sys.exit(1)
-
-    logger.info("[backtest] Universe: %s stocks", len(universe))
-
-    strategy = get_strategy(strategy_name, strategy_config)
     pipeline = DataPipeline()
-    engine = BacktestEngine(strategy, global_config, pipeline)
+    engine = BacktestEngine(ctx.strategy, ctx.global_config, pipeline)
+    store = DataStore(ctx.store_dir)
 
-    # DataStore から実データ取得
-    store_dir = global_config.get("global", {}).get("store_dir", "data/store")
-    store = DataStore(store_dir)
-
-    # fundamentals 初回初期化（ダミー値: market_cap=1兆, next_earnings_date=null）
-    _ensure_existing_fundamentals(store, universe_path)
-
-    # universe codes → yahoo symbols
-    codes = universe["code"].to_list()
-    symbols = [f"{c}{suffix}" for c in codes]
+    _ensure_existing_fundamentals(store, _market_to_universe_path(ctx.market))
 
     # OHLCV 一括取得
-    df_ohlcv = store.get_ohlcv_batch("yahoo", symbols, args.start, args.end)
+    df_ohlcv = store.get_ohlcv_batch("yahoo", ctx.symbols, args.start, args.end)
     if df_ohlcv.is_empty():
         logger.error("[backtest] ERROR: No OHLCV data. Run fetch-data first.")
         return
 
     # fundamentals join
     codes_in_data = [
-        s.replace(suffix, "") for s in df_ohlcv["symbol"].unique().to_list()
+        s.replace(ctx.suffix, "") for s in df_ohlcv["symbol"].unique().to_list()
     ]
-    df_joined = join_ohlcv_with_fundamentals(df_ohlcv, codes_in_data, store, suffix=suffix)
+    df_joined = join_ohlcv_with_fundamentals(
+        df_ohlcv, codes_in_data, store, suffix=ctx.suffix,
+    )
 
     # per-symbol dict に分割
     data = split_per_symbol(df_joined)

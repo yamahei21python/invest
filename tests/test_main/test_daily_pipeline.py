@@ -15,54 +15,35 @@ class TestCmdDailyDataMissing:
         args = MagicMock()
         args.strategy = "new_high"
 
-        with patch("cli.commands.Path") as MockPath:
-            MockPath.return_value.exists.return_value = False
-            with patch("cli.commands.load_strategy_config") as mock_lsc:
-                mock_lsc.return_value = ("new_high", {
-                    "screener": {}, "entry": {}, "exit": {}, "risk": {}, "market_filter": {},
-                })
-                with patch("cli.commands.get_strategy"):
-                    with patch("cli.commands.load_global_config") as mock_gc:
-                        mock_gc.return_value = {"global": {}, "data": {}}
-                        m.cmd_daily(args)
+        with patch("cli.data_prep.load_strategy_context", return_value=None):
+            m.cmd_daily(args)
 
     def test_no_ohlcv_data(self, tmp_path: str) -> None:
         """DataStore空→warning"""
         import main as m
-        csv_path = str(tmp_path / "universe.csv")
-        pl.DataFrame({
-            "code": pl.Series(["7203"], dtype=pl.String),
-            "name": ["トヨタ"],
-            "sector": ["輸送用機器"],
-            "added_at": ["2026-01-01"],
-        }).write_csv(csv_path)
 
         store_dir = str(tmp_path / "store")
+        mock_strategy = MagicMock()
 
-        with patch("cli.commands.Path") as MockPath:
-            MockPath.return_value.exists.return_value = True
-            with patch("cli.commands.pl.read_csv") as mock_read:
-                mock_read.return_value = pl.read_csv(
-                    csv_path, schema_overrides={"code": pl.String, "added_at": pl.String}
-                )
-                with patch("data.store.DataStore") as MockStore:
-                    mock_store = MagicMock()
-                    MockStore.return_value = mock_store
-                    mock_store.get_ohlcv_batch.return_value = pl.DataFrame()
-                    mock_store.get_fundamentals_batch.return_value = pl.DataFrame()
-
-                    with patch("cli.commands.load_strategy_config") as mock_lsc:
-                        mock_lsc.return_value = ("new_high", {
-                            "screener": {}, "entry": {}, "exit": {}, "risk": {}, "market_filter": {},
-                        })
-                        with patch("cli.commands.get_strategy"):
-                            with patch("cli.commands.load_global_config") as mock_gc:
-                                mock_gc.return_value = {
-                                    "global": {"store_dir": store_dir},
-                                    "data": {},
-                                    "backtest": {"universe": csv_path},
-                                }
-                                m.cmd_daily(MagicMock(strategy="new_high"))
+        with patch("cli.data_prep.load_strategy_context") as mock_ctx:
+            mock_ctx.return_value = MagicMock(
+                strategy=mock_strategy,
+                strategy_name="new_high",
+                strategy_config={},
+                global_config={},
+                store_dir=store_dir,
+                market="jp",
+                suffix=".T",
+                symbols=["7203.T"],
+                codes=["7203"],
+                name_map={"7203": "トヨタ"},
+            )
+            with patch("data.store.DataStore") as MockStore:
+                mock_store = MagicMock()
+                MockStore.return_value = mock_store
+                mock_store.get_ohlcv_batch.return_value = pl.DataFrame()
+                mock_store.get_fundamentals_batch.return_value = pl.DataFrame()
+                m.cmd_daily(MagicMock(strategy="new_high"))
 
 
 class TestCmdDailyWithData:
@@ -96,78 +77,67 @@ class TestCmdDailyWithData:
         args = MagicMock()
         args.strategy = "new_high"
 
-        with patch("cli.commands.Path") as MockPath:
-            MockPath.return_value.exists.return_value = True
-            with patch("cli.commands.pl.read_csv") as mock_read:
-                universe = pl.DataFrame({
-                    "code": pl.Series(["7203"], dtype=pl.String),
-                    "name": ["トヨタ"],
-                    "sector": ["輸送用機器"],
-                    "added_at": ["2026-04-30"],
-                })
-                mock_read.return_value = universe
+        mock_strategy = MagicMock()
+        from core.models import MarketCondition
+        mock_strategy.should_trade.return_value = MarketCondition.GREEN
 
-                with patch("data.store.DataStore") as MockStore:
-                    mock_store = MagicMock()
-                    MockStore.return_value = mock_store
-                    mock_store.get_ohlcv_batch.side_effect = [df_ohlcv, df_n225]
-                    mock_store.get_fundamentals_batch.return_value = df_fund
+        def fake_signals(df):
+            return pl.DataFrame({
+                "Date": [yesterday, today],
+                "symbol": ["7203.T", "7203.T"],
+                "signal": [False, True],
+            })
+        mock_strategy.generate_signals.side_effect = fake_signals
 
-                    with patch("data.pipeline.DataPipeline") as MockPipeline:
-                        mock_pipeline = MagicMock()
-                        MockPipeline.return_value = mock_pipeline
+        with patch("cli.data_prep.load_strategy_context") as mock_ctx:
+            mock_ctx.return_value = MagicMock(
+                strategy=mock_strategy,
+                strategy_name="new_high",
+                strategy_config={
+                    "entry": {
+                        "volume_multiplier": 1.5,
+                        "require_bullish": True,
+                        "max_distance_from_breakout_pct": 5.0,
+                        "earnings_buffer_days": 7,
+                    },
+                    "screener": {"market_cap_min": 1_000_000_000},
+                },
+                global_config={},
+                store_dir="/tmp/store",
+                market="jp",
+                suffix=".T",
+                symbols=["7203.T"],
+                codes=["7203"],
+                name_map={"7203": "トヨタ"},
+            )
+            with patch("data.store.DataStore") as MockStore:
+                mock_store = MagicMock()
+                MockStore.return_value = mock_store
+                mock_store.get_ohlcv_batch.side_effect = [df_ohlcv, df_n225]
+                mock_store.get_fundamentals_batch.return_value = df_fund
 
-                        def fake_add_features(df):
-                            return df.with_columns([
-                                pl.lit(2600.0).alias("high_252"),
-                                pl.lit(1_500_000.0).alias("vol_ma20"),
-                                pl.col("Close") > 2600.0,
-                            ])
-                        mock_pipeline.add_features.side_effect = fake_add_features
+                with patch("data.pipeline.DataPipeline") as MockPipeline:
+                    mock_pipeline = MagicMock()
+                    MockPipeline.return_value = mock_pipeline
 
-                        def fake_market_data(n225, start, end):
-                            return pl.DataFrame({
-                                "Date": [today],
-                                "Close": [38200.0],
-                                "VI_Close": [20.0],
-                                "HV20": [15.0],
-                            })
-                        mock_pipeline.get_market_data.side_effect = fake_market_data
+                    def fake_add_features(df):
+                        return df.with_columns([
+                            pl.lit(2600.0).alias("high_252"),
+                            pl.lit(1_500_000.0).alias("vol_ma20"),
+                            pl.col("Close") > 2600.0,
+                        ])
+                    mock_pipeline.add_features.side_effect = fake_add_features
 
-                        with patch("cli.commands.load_strategy_config") as mock_lsc:
-                            mock_lsc.return_value = ("new_high", {
-                                "screener": {"market_cap_min": 1_000_000_000},
-                                "entry": {
-                                    "volume_multiplier": 1.5,
-                                    "require_bullish": True,
-                                    "max_distance_from_breakout_pct": 5.0,
-                                    "earnings_buffer_days": 7,
-                                },
-                                "exit": {},
-                                "risk": {},
-                                "market_filter": {},
-                            })
-                            with patch("cli.commands.get_strategy") as mock_get:
-                                mock_strategy = MagicMock()
-                                mock_get.return_value = mock_strategy
-                                from core.models import MarketCondition
-                                mock_strategy.should_trade.return_value = MarketCondition.GREEN
+                    def fake_market_data(n225, start, end):
+                        return pl.DataFrame({
+                            "Date": [today],
+                            "Close": [38200.0],
+                            "VI_Close": [20.0],
+                            "HV20": [15.0],
+                        })
+                    mock_pipeline.get_market_data.side_effect = fake_market_data
 
-                                def fake_signals(df):
-                                    return pl.DataFrame({
-                                        "Date": [yesterday, today],
-                                        "symbol": ["7203.T", "7203.T"],
-                                        "signal": [False, True],
-                                    })
-                                mock_strategy.generate_signals.side_effect = fake_signals
-
-                                with patch("cli.commands.load_global_config") as mock_gc:
-                                    mock_gc.return_value = {
-                                        "global": {"store_dir": "/tmp/store"},
-                                        "data": {},
-                                        "backtest": {"universe": "/tmp/universe.csv"},
-                                    }
-                                    m.cmd_daily(args)
+                    m.cmd_daily(args)
 
         assert mock_strategy.generate_signals.called
         assert mock_strategy.should_trade.called

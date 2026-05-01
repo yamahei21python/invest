@@ -138,3 +138,85 @@ def prepare_daily_data(
     if df_ohlcv.is_empty():
         return df_ohlcv
     return join_ohlcv_with_fundamentals(df_ohlcv, codes, store, suffix=suffix)
+
+
+def load_strategy_context(
+    args: Any,
+    *,
+    label: str = "",
+) -> StrategyContext | None:
+    """cmd_daily / cmd_backtest の共通初期化ロジック。
+
+    Args:
+        args: argparse.Namespace。
+        label: ログ用プレフィックス (``"[daily]"`` 等)。
+
+    Returns:
+        StrategyContext、または初期化失敗時は None。
+    """
+    import sys
+
+    from cli.config import load_global_config, load_strategy_config
+    from cli.helpers import (
+        _kabutan_mode_to_strategy,
+        _market_to_symbol_suffix,
+        _market_to_universe_path,
+    )
+    from core.registry import get_strategy
+    from strategies import load_all
+
+    load_all()
+    kabutan_mode = getattr(args, "kabutan_mode", "high")
+    strategy_name_override = args.strategy or _kabutan_mode_to_strategy(kabutan_mode)
+
+    try:
+        strategy_name, strategy_config = load_strategy_config(strategy_name_override)
+    except FileNotFoundError as e:
+        logger.error("ERROR: %s", e)
+        sys.exit(1)
+
+    global_config = load_global_config()
+    store_dir = global_config.get("global", {}).get("store_dir", "data/store")
+    market = getattr(args, "market", "jp")
+    suffix = _market_to_symbol_suffix(market)
+
+    strategy = get_strategy(strategy_name, strategy_config)
+    logger.info("%s Strategy loaded: %s", label, strategy_name)
+
+    # universe読込
+    universe_path = _market_to_universe_path(market)
+    if not Path(universe_path).exists():
+        logger.error("%s ERROR: %s not found.", label, universe_path)
+        return None
+
+    universe = pl.read_csv(
+        universe_path, schema_overrides={"code": pl.String, "added_at": pl.String}
+    )
+    if universe.is_empty():
+        logger.error("%s ERROR: universe file is empty.", label)
+        return None
+
+    universe = filter_universe_by_source(universe, strategy_name, kabutan_mode)
+    if universe.is_empty():
+        logger.warning("%s No matching symbols in universe.", label)
+        return None
+
+    codes = universe["code"].to_list()
+    symbols = [f"{c}{suffix}" for c in codes]
+    name_map = {
+        row["code"]: row["name"] for row in universe.iter_rows(named=True)
+    }
+
+    return StrategyContext(
+        strategy_name=strategy_name,
+        strategy_config=strategy_config,
+        strategy=strategy,
+        global_config=global_config,
+        store_dir=store_dir,
+        market=market,
+        suffix=suffix,
+        universe=universe,
+        symbols=symbols,
+        codes=codes,
+        name_map=name_map,
+    )

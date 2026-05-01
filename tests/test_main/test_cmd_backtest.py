@@ -17,18 +17,16 @@ class TestCmdBacktestDataMissing:
         args.start = "2024-01-01"
         args.end = "2024-06-30"
 
-        with patch("cli.commands.Path") as MockPath:
-            MockPath.return_value.exists.return_value = False
-            with patch("cli.commands.load_strategy_config") as mock_lsc:
-                mock_lsc.return_value = ("new_high", {"screener": {}, "entry": {}, "exit": {}, "risk": {}, "market_filter": {}})
-                with patch("cli.commands.load_global_config") as mock_gc:
-                    mock_gc.return_value = {
-                        "global": {"store_dir": "/tmp/store"},
-                        "data": {},
-                        "backtest": {"universe": "/nonexistent/universe.csv"},
-                    }
-                    with pytest.raises(SystemExit):
-                        m.cmd_backtest(args)
+        patches = [
+            patch("cli.data_prep.Path", return_value=MagicMock(exists=MagicMock(return_value=False))),
+            patch("cli.config.load_strategy_config", return_value=("new_high", {"screener": {}, "entry": {}, "exit": {}, "risk": {}, "market_filter": {}})),
+            patch("cli.config.load_global_config", return_value={"global": {"store_dir": "/tmp/store"}, "data": {}, "backtest": {"universe": "/nonexistent/universe.csv"}}),
+            patch("strategies.load_all"),
+            patch("core.registry.get_strategy"),
+        ]
+        with patches[0], patches[1], patches[2], patches[3], patches[4]:
+            with pytest.raises(SystemExit):
+                m.cmd_backtest(args)
 
     def test_empty_universe_file(self, tmp_path: str) -> None:
         """universe.csv 空 → sys.exit(1)"""
@@ -41,16 +39,18 @@ class TestCmdBacktestDataMissing:
         args.start = "2024-01-01"
         args.end = "2024-06-30"
 
-        with patch("cli.commands.Path") as MockPath:
-            MockPath.return_value.exists.return_value = True
-            with patch("cli.commands.pl.read_csv") as mock_read:
-                mock_read.return_value = pl.read_csv(csv_path, schema_overrides={"code": pl.String, "added_at": pl.String})
-                with patch("cli.commands.load_strategy_config") as mock_lsc:
-                    mock_lsc.return_value = ("new_high", {})
-                    with patch("cli.commands.load_global_config") as mock_gc:
-                        mock_gc.return_value = {"global": {"store_dir": "/tmp/store"}, "data": {}, "backtest": {"universe": csv_path}}
-                        with pytest.raises(SystemExit):
-                            m.cmd_backtest(args)
+        empty_df = pl.read_csv(csv_path, schema_overrides={"code": pl.String, "added_at": pl.String})
+        patches = [
+            patch("cli.data_prep.Path", return_value=MagicMock(exists=MagicMock(return_value=True))),
+            patch("cli.data_prep.pl.read_csv", return_value=empty_df),
+            patch("cli.config.load_strategy_config", return_value=("new_high", {})),
+            patch("cli.config.load_global_config", return_value={"global": {"store_dir": "/tmp/store"}, "data": {}, "backtest": {"universe": csv_path}}),
+            patch("strategies.load_all"),
+            patch("core.registry.get_strategy"),
+        ]
+        with patches[0], patches[1], patches[2], patches[3], patches[4], patches[5]:
+            with pytest.raises(SystemExit):
+                m.cmd_backtest(args)
 
     def test_empty_ohlcv_data(self, tmp_path: str) -> None:
         """DataStore OHLCV 空 → early return (engine.run 呼ばれない)"""
@@ -68,36 +68,34 @@ class TestCmdBacktestDataMissing:
         args.start = "2024-01-01"
         args.end = "2024-06-30"
 
-        with patch("cli.commands.Path") as MockPath:
-            MockPath.return_value.exists.return_value = True
-            with patch("cli.commands.pl.read_csv") as mock_read:
-                mock_read.return_value = _universe_data
-                with patch("data.store.DataStore") as MockStore:
-                    mock_store = MagicMock()
-                    MockStore.return_value = mock_store
-                    mock_store.get_ohlcv_batch.return_value = pl.DataFrame()
-                    mock_store.get_fundamentals_batch.return_value = pl.DataFrame()
+        with patch("cli.data_prep.load_strategy_context") as mock_ctx:
+            mock_strategy = MagicMock()
+            mock_ctx.return_value = MagicMock(
+                strategy=mock_strategy,
+                strategy_name="new_high",
+                strategy_config={"exit": {}},
+                global_config={"data": {}, "backtest": {}},
+                store_dir=str(tmp_path / "store"),
+                market="jp",
+                suffix=".T",
+                symbols=["7203.T"],
+                codes=["7203"],
+                name_map={"7203": "トヨタ"},
+            )
+            with patch("data.store.DataStore") as MockStore:
+                mock_store = MagicMock()
+                MockStore.return_value = mock_store
+                mock_store.get_ohlcv_batch.return_value = pl.DataFrame()
+                mock_store.get_fundamentals_batch.return_value = pl.DataFrame()
 
-                    with patch("cli.commands._ensure_existing_fundamentals"):
-                        with patch("cli.commands.load_strategy_config") as mock_lsc:
-                            mock_lsc.return_value = ("new_high", {"screener": {}, "entry": {}, "exit": {}, "risk": {}, "market_filter": {}})
-                            with patch("cli.commands.get_strategy") as mock_get:
-                                mock_strategy = MagicMock()
-                                mock_get.return_value = mock_strategy
-                                with patch("backtest.engine.BacktestEngine") as MockEngine:
-                                    mock_engine = MagicMock()
-                                    MockEngine.return_value = mock_engine
-                                    mock_result = MagicMock()
-                                    mock_result.portfolio = None
-                                    mock_engine.run.return_value = mock_result
-
-                                    with patch("cli.commands.load_global_config") as mock_gc:
-                                        mock_gc.return_value = {
-                                            "global": {"store_dir": str(tmp_path / "store")},
-                                            "data": {},
-                                            "backtest": {"universe": str(tmp_path / "universe.csv")},
-                                        }
-                                        m.cmd_backtest(args)
+                with patch("cli.commands._ensure_existing_fundamentals"):
+                    with patch("backtest.engine.BacktestEngine") as MockEngine:
+                        mock_engine = MagicMock()
+                        MockEngine.return_value = mock_engine
+                        mock_result = MagicMock()
+                        mock_result.portfolio = None
+                        mock_engine.run.return_value = mock_result
+                        m.cmd_backtest(args)
 
         mock_engine.run.assert_not_called()
 
@@ -118,8 +116,6 @@ class TestCmdBacktestWithData:
     def _run_backtest(self, tmp_path, df_ohlcv, df_fund, universe_df):
         """cmd_backtest 呼出の共通ヘルパー"""
         import main as m
-        csv_path = str(tmp_path / "universe.csv")
-        universe_df.write_csv(csv_path)
 
         args = MagicMock()
         args.strategy = "new_high"
@@ -127,8 +123,21 @@ class TestCmdBacktestWithData:
         args.end = "2024-06-30"
         args.output = None
 
-        with patch("cli.commands.Path") as MockPath:
-            MockPath.return_value.exists.return_value = True
+        mock_strategy = MagicMock()
+
+        with patch("cli.data_prep.load_strategy_context") as mock_ctx:
+            mock_ctx.return_value = MagicMock(
+                strategy=mock_strategy,
+                strategy_name="new_high",
+                strategy_config={"exit": {}},
+                global_config={"data": {}, "backtest": {}},
+                store_dir=str(tmp_path / "store"),
+                market="jp",
+                suffix=".T",
+                symbols=[f"{c}.T" for c in universe_df["code"].to_list()],
+                codes=universe_df["code"].to_list(),
+                name_map=dict(zip(universe_df["code"].to_list(), universe_df["name"].to_list())),
+            )
             with patch("data.store.DataStore") as MockStore:
                 mock_store = MagicMock()
                 MockStore.return_value = mock_store
@@ -136,34 +145,27 @@ class TestCmdBacktestWithData:
                 mock_store.get_fundamentals_batch.return_value = df_fund
 
                 with patch("cli.commands._ensure_existing_fundamentals"):
-                    with patch("cli.commands.load_strategy_config") as mock_lsc:
-                        mock_lsc.return_value = ("new_high", {"screener": {}, "entry": {}, "exit": {}, "risk": {}, "market_filter": {}})
-                        with patch("cli.commands.get_strategy") as mock_get:
-                            mock_strategy = MagicMock()
-                            mock_get.return_value = mock_strategy
-                            with patch("backtest.engine.BacktestEngine") as MockEngine:
-                                mock_engine = MagicMock()
-                                MockEngine.return_value = mock_engine
-                                mock_result = MagicMock()
-                                mock_result.portfolio = MagicMock()
-                                mock_engine.run.return_value = mock_result
+                    with patch("backtest.engine.BacktestEngine") as MockEngine:
+                        mock_engine = MagicMock()
+                        MockEngine.return_value = mock_engine
+                        mock_result = MagicMock()
+                        mock_result.portfolio = MagicMock()
+                        mock_engine.run.return_value = mock_result
 
-                                with patch("backtest.analyzer.BacktestAnalyzer") as MockAnalyzer:
-                                    mock_analyzer = MagicMock()
-                                    MockAnalyzer.return_value = mock_analyzer
-                                    mock_report = MagicMock()
-                                    mock_report.total_return = 5.0
-                                    mock_report.max_drawdown = -3.0
-                                    mock_report.sharpe_ratio = 1.2
-                                    mock_report.win_rate = 50.0
-                                    mock_report.profit_factor = 2.0
-                                    mock_report.total_trades = 10
-                                    mock_analyzer.analyze.return_value = mock_report
-                                    mock_analyzer.check_kpi.return_value = {"pf": True}
+                        with patch("backtest.analyzer.BacktestAnalyzer") as MockAnalyzer:
+                            mock_analyzer = MagicMock()
+                            MockAnalyzer.return_value = mock_analyzer
+                            mock_report = MagicMock()
+                            mock_report.total_return = 5.0
+                            mock_report.max_drawdown = -3.0
+                            mock_report.sharpe_ratio = 1.2
+                            mock_report.win_rate = 50.0
+                            mock_report.profit_factor = 2.0
+                            mock_report.total_trades = 10
+                            mock_analyzer.analyze.return_value = mock_report
+                            mock_analyzer.check_kpi.return_value = {"pf": True}
 
-                                    with patch("cli.commands.load_global_config") as mock_gc:
-                                        mock_gc.return_value = {"global": {"store_dir": str(tmp_path / "store")}, "data": {}, "backtest": {"universe": csv_path}}
-                                        m.cmd_backtest(args)
+                            m.cmd_backtest(args)
 
         return mock_engine, mock_analyzer
 
