@@ -8,7 +8,7 @@ from typing import Any
 
 import polars as pl
 
-from cli.helpers import _kabutan_mode_label, _today_str
+from cli.helpers import _kabutan_mode_label, _market_to_universe_path, _today_str
 from data.universe import UniverseManager
 
 logger = logging.getLogger(__name__)

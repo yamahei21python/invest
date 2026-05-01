@@ -276,18 +276,17 @@ class KabutanScraper:
         market_cap: float | None = None
         if cap_match:
             cap_str = cap_match.group(1).replace(",", "").replace("円", "")
-            if "兆" in cap_str:
-                cap_str = cap_str.replace("兆", "")
-                if "億" in cap_str:
-                    parts = cap_str.split("億")
-                    trillion_val = float(parts[0]) if parts[0] else 0.0
-                    billion_val = float(parts[1]) if len(parts) > 1 and parts[1] else 0.0
-                    market_cap = trillion_val * 10000 + billion_val
-                else:
-                    market_cap = float(cap_str) * 10000
+            if "兆" in cap_str and "億" in cap_str:
+                # "1兆2000億" → trillion=1, billion=2000
+                parts = cap_str.split("兆")
+                trillion_val = float(parts[0]) if parts[0] else 0.0
+                billion_str = parts[1].replace("億", "") if len(parts) > 1 else "0"
+                billion_val = float(billion_str) if billion_str else 0.0
+                market_cap = trillion_val * 10000 + billion_val
+            elif "兆" in cap_str:
+                market_cap = float(cap_str.replace("兆", "")) * 10000
             elif "億" in cap_str:
-                cap_str = cap_str.replace("億", "")
-                market_cap = float(cap_str)
+                market_cap = float(cap_str.replace("億", ""))
 
         per_match = re.search(r"PER\s*([\d.]+)倍", text)
         per = float(per_match.group(1)) if per_match else None

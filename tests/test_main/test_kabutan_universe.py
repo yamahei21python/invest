@@ -86,7 +86,7 @@ class TestGetNewCandidates:
 class TestUniverseUpdate:
     def test_add_new_code(self, tmp_path: str) -> None:
         """新規コードが追記される"""
-        import main as m
+        from cli.universe import _update_universe_from_kabutan
 
         csv_path = str(tmp_path / "universe.csv")
         existing = pl.DataFrame({
@@ -137,7 +137,7 @@ class TestUniverseUpdate:
                     "Close": [8000.0],
                 })
 
-                m._update_universe_from_kabutan(store, config)
+                _update_universe_from_kabutan(store, config)
 
         result = pl.read_csv(csv_path, schema_overrides={"code": pl.String, "added_at": pl.String})
         assert len(result) == 2
@@ -149,7 +149,7 @@ class TestUniverseUpdate:
 
     def test_max_universe_culling(self, tmp_path: str) -> None:
         """501行→500行に削減（古いadded_atの行が削除）"""
-        import main as m
+        from cli.universe import _update_universe_from_kabutan
 
         csv_path = str(tmp_path / "universe.csv")
         old_rows = pl.DataFrame({
@@ -201,7 +201,7 @@ class TestUniverseUpdate:
                 MockYF.return_value = mock_yf
                 mock_yf.get_ohlcv.return_value = pl.DataFrame()
 
-                m._update_universe_from_kabutan(store, config)
+                _update_universe_from_kabutan(store, config)
 
         result = pl.read_csv(csv_path, schema_overrides={"code": pl.String, "added_at": pl.String})
         assert len(result) == 500
@@ -209,7 +209,7 @@ class TestUniverseUpdate:
 
     def test_empty_high_list_skips(self, tmp_path: str) -> None:
         """新高値リスト空ならスキップ"""
-        import main as m
+        from cli.universe import _update_universe_from_kabutan
 
         csv_path = str(tmp_path / "universe.csv")
         pl.DataFrame({
@@ -230,7 +230,7 @@ class TestUniverseUpdate:
             MockKS.return_value = mock_ks
             mock_ks.get_stocks.return_value = pl.DataFrame()
 
-            m._update_universe_from_kabutan(store, config)
+            _update_universe_from_kabutan(store, config)
 
         result = pl.read_csv(csv_path, schema_overrides={"code": pl.String, "added_at": pl.String})
         assert len(result) == 1
@@ -243,7 +243,7 @@ class TestUniverseUpdate:
 class TestEnsureExistingFundamentals:
     def test_initializes_when_empty(self, tmp_path: str) -> None:
         """fundamentals未存在時、初期化実行される"""
-        import main as m
+        from cli.universe import _ensure_existing_fundamentals
         store_dir = str(tmp_path / "store")
         csv_path = str(tmp_path / "universe.csv")
         pl.DataFrame({
@@ -256,7 +256,7 @@ class TestEnsureExistingFundamentals:
         store = DataStore(store_dir)
         assert not store.has_fundamentals()
 
-        m._ensure_existing_fundamentals(store, csv_path)
+        _ensure_existing_fundamentals(store, csv_path)
 
         assert store.has_fundamentals()
         fund = store.get_fundamentals("7203")
@@ -266,7 +266,7 @@ class TestEnsureExistingFundamentals:
 
     def test_skips_when_exists(self, tmp_path: str) -> None:
         """既存fundamentals時、スキップ"""
-        import main as m
+        from cli.universe import _ensure_existing_fundamentals
         store_dir = str(tmp_path / "store")
         csv_path = str(tmp_path / "universe.csv")
         pl.DataFrame({
@@ -277,19 +277,19 @@ class TestEnsureExistingFundamentals:
         }).write_csv(csv_path)
 
         store = DataStore(store_dir)
-        m._ensure_existing_fundamentals(store, csv_path)
+        _ensure_existing_fundamentals(store, csv_path)
         assert store.has_fundamentals()
 
-        m._ensure_existing_fundamentals(store, csv_path)
+        _ensure_existing_fundamentals(store, csv_path)
         fund = store.get_fundamentals("7203")
         assert fund is not None
 
     def test_skips_when_no_universe(self, tmp_path: str) -> None:
         """universe.csv無いときはスキップ"""
-        import main as m
+        from cli.universe import _ensure_existing_fundamentals
         store_dir = str(tmp_path / "store")
         store = DataStore(store_dir)
-        m._ensure_existing_fundamentals(store, "/nonexistent/universe.csv")
+        _ensure_existing_fundamentals(store, "/nonexistent/universe.csv")
         assert not store.has_fundamentals()
 
 
