@@ -238,7 +238,7 @@ class TestFetchStocksPagination:
         """1ページ分 → 2行。"""
         resp = _make_response(FINVIZ_HTML_2ROWS)
 
-        with patch("data._http.fetch_with_retry", return_value=resp):
+        with patch("data.finviz.fetch_with_retry", return_value=resp):
             df = scraper._fetch_stocks("ta_newhigh")
 
         assert df.height == 2
@@ -258,7 +258,7 @@ class TestFetchStocksPagination:
             return None
 
         with (
-            patch("data._http.fetch_with_retry", side_effect=side_effect),
+            patch("data.finviz.fetch_with_retry", side_effect=side_effect),
             patch.object(scraper, "PAGE_SIZE", 2),
         ):
             df = scraper._fetch_stocks("ta_newhigh")
@@ -272,7 +272,7 @@ class TestFetchStocksPagination:
         """空レスポンス → 空DataFrame。"""
         resp = _make_response("<html></html>")
 
-        with patch("data._http.fetch_with_retry", return_value=resp):
+        with patch("data.finviz.fetch_with_retry", return_value=resp):
             df = scraper._fetch_stocks("ta_newhigh")
 
         assert df.is_empty()
@@ -281,7 +281,7 @@ class TestFetchStocksPagination:
         self, scraper: FinvizScraper,
     ) -> None:
         """fetch_with_retry が None → 空DataFrame。"""
-        with patch("data._http.fetch_with_retry", return_value=None):
+        with patch("data.finviz.fetch_with_retry", return_value=None):
             df = scraper._fetch_stocks("ta_newhigh")
 
         assert df.is_empty()
