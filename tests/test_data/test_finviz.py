@@ -238,7 +238,7 @@ class TestFetchStocksPagination:
         """1ページ分 → 2行。"""
         resp = _make_response(FINVIZ_HTML_2ROWS)
 
-        with patch.object(scraper, "_fetch_with_retry", return_value=resp):
+        with patch("data._http.fetch_with_retry", return_value=resp):
             df = scraper._fetch_stocks("ta_newhigh")
 
         assert df.height == 2
@@ -250,7 +250,7 @@ class TestFetchStocksPagination:
         resp = _make_response(FINVIZ_HTML_2ROWS)
         call_count = 0
 
-        def side_effect(url: str) -> MagicMock | None:
+        def side_effect(session: object, url: str, *, label: str = "", timeout: int = 30) -> MagicMock | None:
             nonlocal call_count
             call_count += 1
             if call_count <= 2:
@@ -258,7 +258,7 @@ class TestFetchStocksPagination:
             return None
 
         with (
-            patch.object(scraper, "_fetch_with_retry", side_effect=side_effect),
+            patch("data._http.fetch_with_retry", side_effect=side_effect),
             patch.object(scraper, "PAGE_SIZE", 2),
         ):
             df = scraper._fetch_stocks("ta_newhigh")
@@ -272,7 +272,7 @@ class TestFetchStocksPagination:
         """空レスポンス → 空DataFrame。"""
         resp = _make_response("<html></html>")
 
-        with patch.object(scraper, "_fetch_with_retry", return_value=resp):
+        with patch("data._http.fetch_with_retry", return_value=resp):
             df = scraper._fetch_stocks("ta_newhigh")
 
         assert df.is_empty()
@@ -280,8 +280,8 @@ class TestFetchStocksPagination:
     def test_none_response(
         self, scraper: FinvizScraper,
     ) -> None:
-        """_fetch_with_retry が None → 空DataFrame。"""
-        with patch.object(scraper, "_fetch_with_retry", return_value=None):
+        """fetch_with_retry が None → 空DataFrame。"""
+        with patch("data._http.fetch_with_retry", return_value=None):
             df = scraper._fetch_stocks("ta_newhigh")
 
         assert df.is_empty()

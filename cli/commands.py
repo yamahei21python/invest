@@ -554,37 +554,6 @@ def cmd_notify(args: argparse.Namespace) -> None:
 
 
 def cmd_download_data(args: argparse.Namespace) -> None:
-    """GitHub Release から最新Parquetデータをダウンロード."""
-    import subprocess
-    from pathlib import Path
-
-    import polars as pl
-
-    result = subprocess.run(
-        ["gh", "release", "view", "data-latest", "--json", "tagName"],
-        capture_output=True, text=True,
-    )
-    if result.returncode != 0:
-        logger.info("No data release found. Run fetch-data workflow first.")
-        return
-
-    data_dir = Path("data/store")
-    data_dir.mkdir(parents=True, exist_ok=True)
-    subprocess.run([
-        "gh", "release", "download", "data-latest",
-        "--pattern", "*.parquet", "--dir", str(data_dir), "--clobber",
-    ], check=True)
-
-    for f in sorted(data_dir.glob("*.parquet")):
-        df = pl.read_parquet(f)
-        date_range = ""
-        if "Date" in df.columns:
-            dates = df["Date"]
-            date_range = f" ({dates.min()} ~ {dates.max()})"
-        logger.info("  %s: %s rows%s", f.name, f"{len(df):,}", date_range)
-
-
-def cmd_download_data(args: argparse.Namespace) -> None:
     """GitHub Release から Parquet データをダウンロード。
 
     1. gh release view data-latest で存在確認

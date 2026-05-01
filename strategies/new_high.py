@@ -1,4 +1,7 @@
-"""新高値ブレイクアウト戦略"""
+"""新高値ブレイクアウト戦略（JP/US 共通）
+
+ロジックは完全同一。差分（market_cap_min, index, max_vix 等）はYAMLで吸収。
+"""
 from __future__ import annotations
 
 import datetime
@@ -26,9 +29,8 @@ from core.models import (
 from core.registry import register
 
 
-@register("new_high")
-class NewHighStrategy(Strategy):
-    """新高値ブレイクアウト戦略"""
+class _NewHighStrategyBase(Strategy):
+    """新高値ブレイクアウト戦略の共通ベースクラス."""
 
     def __init__(self, config: dict) -> None:
         self.config = config
@@ -182,5 +184,18 @@ class NewHighStrategy(Strategy):
         if qty < min_qty:
             return 0
         return qty
+
+
+@register("new_high")
+class NewHighStrategy(_NewHighStrategyBase):
+    """日本株新高値ブレイクアウト戦略（@register name: "new_high"）"""
+
+
+@register("us_new_high")
+class USNewHighStrategy(_NewHighStrategyBase):
+    """米国株新高値ブレイクアウト戦略（@register name: "us_new_high"）
+
+    ロジックは new_high と同一。差分は YAML (market_filter 等) のみ。
+    """
 
 

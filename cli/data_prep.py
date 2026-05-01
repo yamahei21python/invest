@@ -4,16 +4,13 @@ cmd_daily / cmd_backtest の共通ロジックを純粋関数として抽出。
 """
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 import logging
 
 import polars as pl
 
 logger = logging.getLogger(__name__)
-
-if TYPE_CHECKING:
-    pass
 
 
 def filter_universe_by_source(

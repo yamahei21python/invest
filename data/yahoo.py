@@ -38,6 +38,24 @@ class YahooFetcher:
         self.store = store
         self.config = config
 
+    @staticmethod
+    def _hist_to_pl(hist: pd.DataFrame, symbol: str) -> pl.DataFrame:
+        """yfinance hist DataFrame を Polars OHLCV DataFrame に変換。
+
+        Args:
+            hist: yfinance Ticker.history() の戻り値。
+            symbol: 銘柄コード。
+
+        Returns:
+            Date, symbol, Open, High, Low, Close, Volume 列の DataFrame。
+        """
+        pdf = hist.reset_index()
+        df = pl.from_pandas(pdf)
+        return df.with_columns([
+            pl.col("Date").cast(pl.Date),
+            pl.lit(symbol).alias("symbol"),
+        ]).select(["Date", "symbol", "Open", "High", "Low", "Close", "Volume"])
+
     def _needs_backfill(self, symbol: str, start_dt: datetime.date) -> bool:
         """指定期間のbackfill要否判定。
 
@@ -89,12 +107,7 @@ class YahooFetcher:
             ticker = yf.Ticker(symbol)
             hist = ticker.history(start=start, end=fetch_end, auto_adjust=True)
             if not hist.empty:
-                pdf = hist.reset_index()
-                df = pl.from_pandas(pdf)
-                df = df.with_columns([
-                    pl.col("Date").cast(pl.Date),
-                    pl.lit(symbol).alias("symbol"),
-                ]).select(["Date", "symbol", "Open", "High", "Low", "Close", "Volume"])
+                df = self._hist_to_pl(hist, symbol)
                 self.store.save("yahoo", df)
             result = self.store.get_ohlcv("yahoo", symbol, start, end)
             return result if result is not None else pl.DataFrame()
@@ -107,12 +120,7 @@ class YahooFetcher:
             logger.warning("yfinance returned empty data for %s", symbol)
             return pl.DataFrame()
 
-        pdf = hist.reset_index()
-        df = pl.from_pandas(pdf)
-        df = df.with_columns([
-            pl.col("Date").cast(pl.Date),
-            pl.lit(symbol).alias("symbol"),
-        ]).select(["Date", "symbol", "Open", "High", "Low", "Close", "Volume"])
+        df = self._hist_to_pl(hist, symbol)
 
         self.store.save("yahoo", df)
 
@@ -177,12 +185,7 @@ class YahooFetcher:
         if hist.empty:
             return pl.DataFrame()
 
-        pdf = hist.reset_index()
-        df = pl.from_pandas(pdf)
-        df = df.with_columns([
-            pl.col("Date").cast(pl.Date),
-            pl.lit(symbol).alias("symbol"),
-        ]).select(["Date", "symbol", "Open", "High", "Low", "Close", "Volume"])
+        df = self._hist_to_pl(hist, symbol)
 
         self.store.save("yahoo_index", df)
         return df
@@ -213,12 +216,7 @@ class YahooFetcher:
         if hist.empty:
             return pl.DataFrame()
 
-        pdf = hist.reset_index()
-        df = pl.from_pandas(pdf)
-        df = df.with_columns([
-            pl.col("Date").cast(pl.Date),
-            pl.lit(symbol).alias("symbol"),
-        ]).select(["Date", "symbol", "Open", "High", "Low", "Close", "Volume"])
+        df = self._hist_to_pl(hist, symbol)
 
         self.store.save("yahoo_index", df)
 

@@ -167,10 +167,6 @@ def cli() -> None:
     p_notify = sub.add_parser("notify", help="通知テスト")
     p_notify.add_argument("action", choices=["test"], help="通知アクション")
 
-    # download-data
-    if "download-data" not in sub.choices:
-        sub.add_parser("download-data", help="GitHub Release からParquetデータをダウンロード")
-
     args = parser.parse_args()
 
     # コマンドディスパッチ
@@ -184,7 +180,6 @@ def cli() -> None:
         "weekly-review": cmd_weekly_review,
         "portfolio": cmd_portfolio,
         "notify": cmd_notify,
-        "download-data": cmd_download_data,
     }
 
     handler = cmd_map.get(args.command)

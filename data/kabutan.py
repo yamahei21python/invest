@@ -7,10 +7,9 @@ import re
 from typing import Any
 
 import polars as pl
-import requests
 from bs4 import BeautifulSoup
-from tenacity import retry, stop_after_attempt, wait_exponential
 
+from data._http import create_session, fetch_with_retry
 from data.store import DataStore
 
 logger = logging.getLogger(__name__)
@@ -51,14 +50,7 @@ class KabutanScraper:
             config: 設定辞書（request_interval, retry 等）
         """
         self.store = store
-        self.session = requests.Session()
-        self.session.headers.update({
-            "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/120.0.0.0 Safari/537.36"
-            ),
-        })
+        self.session = create_session()
         self.interval: float = config.get("request_interval", 1.5)
         retry_cfg = config.get("retry", {})
         self.max_retries: int = retry_cfg.get("stop_after_attempt", 5)
@@ -79,7 +71,7 @@ class KabutanScraper:
         page = 1
         while True:
             url = f"{self.BASE_URL}{url_path}{params}&page={page}"
-            resp = self._fetch_with_retry(url)
+            resp = fetch_with_retry(self.session, url, label="kabutan")
             if resp is None:
                 break
             df = self._parse_ranking_table(resp.text)
@@ -164,7 +156,7 @@ class KabutanScraper:
             (DataFrame, has_next_page) のタプル
         """
         url = f"{self.BASE_URL}{self.YTD_HIGH_URL}&page={page}"
-        resp = self._fetch_with_retry(url)
+        resp = fetch_with_retry(self.session, url, label="kabutan")
         if resp is None:
             return pl.DataFrame(), False
         df = self._parse_ranking_table(resp.text)
@@ -250,7 +242,7 @@ class KabutanScraper:
             データ辞書
         """
         url = f"{self.BASE_URL}{self.STOCK_URL.format(symbol=symbol)}"
-        resp = self._fetch_with_retry(url)
+        resp = fetch_with_retry(self.session, url, label="kabutan")
         if resp is None:
             return {}
         return self._parse_stock_info(resp.text)
@@ -371,24 +363,4 @@ class KabutanScraper:
             return pl.DataFrame()
         return pl.DataFrame(records)
 
-    @retry(
-        stop=stop_after_attempt(5),
-        wait=wait_exponential(multiplier=1, min=2, max=30),
-        retry_error_callback=lambda _: None,
-    )
-    def _fetch_with_retry(self, url: str) -> requests.Response | None:
-        """tenacityで429/500系をリトライ。
 
-        Args:
-            url: リクエストURL
-
-        Returns:
-            Response、全失敗時は None
-        """
-        try:
-            resp = self.session.get(url, timeout=30)
-            resp.raise_for_status()
-            return resp
-        except requests.RequestException as e:
-            logger.warning("request failed: %s — %s", url, e)
-            raise
