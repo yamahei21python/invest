@@ -255,7 +255,7 @@ class EventSimulator:
                         direction=Direction.LONG,
                         stop_loss=stop_loss,
                         sector=sector,
-                        strategy_name=self.strategy.name,
+                        strategy_name=getattr(self.strategy, "name", "unknown"),
                     )
                     open_positions.append(pos)
 
@@ -270,30 +270,17 @@ class EventSimulator:
             equity_values.append(cash + pos_value)
 
         # --- 結果構築 ---
-        trades_df = (
-            pl.DataFrame(trades).sort("entry_date", "exit_date").to_pandas()
-            if trades
-            else pl.DataFrame(
-                schema={
-                    "symbol": pl.Utf8,
-                    "entry_date": pl.Date,
-                    "entry_price": pl.Float64,
-                    "exit_date": pl.Date,
-                    "exit_price": pl.Float64,
-                    "quantity": pl.Int64,
-                    "pnl": pl.Float64,
-                    "exit_reason": pl.Utf8,
-                },
-            ).to_pandas()
-        )
-        equity_series = (
-            pl.DataFrame({
-                "date": equity_dates,
-                "equity": equity_values,
-            })
-            .sort("date")
-            .to_pandas()
-            .set_index("date")["equity"]
+        if trades:
+            import pandas as pd
+            trades_df = pd.DataFrame(trades)
+            trades_df = trades_df.sort_values(["entry_date", "exit_date"]).reset_index(drop=True)
+        else:
+            import pandas as pd
+            trades_df = pd.DataFrame()
+        equity_series = pd.Series(
+            equity_values,
+            index=pd.to_datetime(equity_dates),
+            name="equity",
         )
         equity_series.index = equity_series.index.astype("datetime64[ns]")
         equity_series.name = "equity"

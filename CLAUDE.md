@@ -16,7 +16,7 @@ invest/
 ├── portfolio/        # database.py, position.py, tracker.py
 ├── notifier/         # base.py, discord.py
 ├── main.py           # CLI エントリーポイント（cli/ に委譲）
-└── tests/            # 400+ tests
+└── tests/            # 435 tests
 ```
 
 ## 開発規約

@@ -11,6 +11,7 @@ import polars as pl
 from core.config import StrategyConfig
 from core.exit_rules import (
     EarningsRule,
+    ExitContext,
     ExitRule,
     StopLossRule,
     TakeProfitRule,
@@ -62,9 +63,10 @@ class _NewHighStrategyBase(Strategy):
             <= self.cfg.entry.max_distance_from_breakout_pct
         )
         # price_change_min_pct: 当日値動き（前日Close比）
+        # 前日データなし(null)はスキップ（条件通過扱い）
         prev_close = pl.col("Close").shift(1).over("symbol")
-        cond_price_change = (
-            (pl.col("Close") - prev_close).fill_null(0.0) / prev_close.fill_null(1.0)
+        cond_price_change = prev_close.is_null() | (
+            (pl.col("Close") - prev_close) / prev_close
             >= self.cfg.entry.price_change_min_pct / 100.0
         )
         cond_market_cap = (
@@ -112,14 +114,14 @@ class _NewHighStrategyBase(Strategy):
             # Date降順ソートで最新日を先頭に保証
             df = df.sort("Date", descending=True)
             today = df.row(0, named=True)
-            context: dict = {
-                "open": today["Open"],
-                "high": today["High"],
-                "low": today["Low"],
-                "close": today["Close"],
-                "date": today["Date"],
-                "earnings_buffer_days": self.cfg.entry.earnings_buffer_days,
-            }
+            context = ExitContext(
+                open=today["Open"],
+                high=today["High"],
+                low=today["Low"],
+                close=today["Close"],
+                date=today["Date"],
+                earnings_buffer_days=self.cfg.entry.earnings_buffer_days,
+            )
 
             signal = run_exit_rules(self.exit_rules, pos, context)
             if signal is not None:

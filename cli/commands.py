@@ -38,18 +38,136 @@ from strategies import load_all
 logger = logging.getLogger(__name__)
 
 
+def _fetch_vi(store: DataStore, market: str) -> None:
+    """日経VI取得（JP only）。"""
+    if market != "jp":
+        return
+    logger.info("--- VI (日経ボラティリティ指数) ---")
+    from data.vi import NikkeiVIFetcher
+
+    vi = NikkeiVIFetcher(store)
+    for label, data in [("日次", vi.get_daily_vi()), ("月次", vi.get_monthly_vi())]:
+        if not data.is_empty():
+            logger.info("  VI%s: %s rows (%s ~ %s)", label, len(data), data["Date"].min(), data["Date"].max())
+        else:
+            logger.info("  VI%s: 取得失敗", label)
+
+
+def _fetch_index(store: DataStore, data_cfg: dict, market: str, start: str, end: str) -> None:
+    """指数データ取得（日経平均/SP500 + VIX）。"""
+    from data.yahoo import YahooFetcher
+    yf = YahooFetcher(store, data_cfg)
+
+    if market == "jp":
+        logger.info("--- 日経平均 (^N225) ---")
+        idx_data = yf.get_index_by_range("^N225", start, end)
+    else:
+        logger.info("--- S&P 500 (^GSPC) ---")
+        idx_data = yf.get_index_by_range("^GSPC", start, end)
+        logger.info("--- CBOE VIX (^VIX) ---")
+        vix = yf.get_index_by_range("^VIX", start, end)
+        if not vix.is_empty():
+            logger.info("  VIX: %s rows (%s ~ %s)", len(vix), vix["Date"].min(), vix["Date"].max())
+        else:
+            logger.info("  VIX: 取得失敗")
+
+    if not idx_data.is_empty():
+        logger.info("  OHLCV: %s rows (%s ~ %s)", len(idx_data), idx_data["Date"].min(), idx_data["Date"].max())
+    else:
+        logger.info("  OHLCV: 取得失敗")
+
+
+def _fetch_universe_stocks(store: DataStore, data_cfg: dict, global_config: dict, market: str, kabutan_mode: str) -> None:
+    """52週高安リスト取得 → universe追記（OHLCV取得は別）。"""
+    if market == "us":
+        logger.info("--- Finviz 52週%s銘柄 (%s) [market=us] ---", _kabutan_mode_label(kabutan_mode), _today_str())
+        from data.finviz import FinvizScraper
+        scraper = FinvizScraper(store, data_cfg)
+    else:
+        logger.info("--- kabutan %s更新銘柄 (%s) [market=jp] ---", _kabutan_mode_label(kabutan_mode), _today_str())
+        from data.kabutan import KabutanScraper
+        scraper = KabutanScraper(store, data_cfg)
+
+    stocks = scraper.get_stocks(kabutan_mode)
+    if not stocks.is_empty():
+        logger.info("  取得: %s 銘柄", len(stocks))
+        for row in stocks.head(10).iter_rows(named=True):
+            pct = row.get("change_pct")
+            if isinstance(pct, (int, float)) and pct is not None:
+                pct_str = f" {pct:+.1f}%"
+            elif pct is not None:
+                pct_str = f" {pct}"
+            else:
+                pct_str = ""
+            price = row.get("price", "")
+            market_label = row.get("market", "")
+            logger.info("  %s %s (%s) %s%s", row["code"], row["name"], market_label, price, pct_str)
+        if len(stocks) > 10:
+            logger.info("  ... 他 %s 銘柄", len(stocks) - 10)
+    else:
+        logger.info("  %s銘柄なし、または取得失敗", _kabutan_mode_label(kabutan_mode))
+    _update_universe(store, global_config, mode=kabutan_mode, market=market)
+
+
+def _fetch_universe_ohlcv(store: DataStore, data_cfg: dict, market: str, start: str, end: str, symbols_arg: str | None, suffix: str) -> None:
+    """ユニバース全銘柄のOHLCVをyfinanceから取得。"""
+    logger.info("--- ユニバース銘柄 OHLCV (yfinance) ---")
+
+    if symbols_arg:
+        symbols = [s.strip() for s in symbols_arg.split(",")]
+    else:
+        universe_path = _market_to_universe_path(market)
+        if not Path(universe_path).exists():
+            logger.error("  ERROR: universe file not found: %s", universe_path)
+            return
+        universe = pl.read_csv(universe_path, schema_overrides={"code": pl.String, "added_at": pl.String})
+        if universe.is_empty():
+            logger.error("  ERROR: universe file is empty")
+            return
+        symbols = [f"{row['code']}{suffix}" for row in universe.iter_rows(named=True)]
+
+    from data.yahoo import YahooFetcher
+    yf = YahooFetcher(store, data_cfg)
+
+    success = 0
+    api_count = 0
+    failed: list[str] = []
+    start_dt = datetime.date.fromisoformat(start)
+    for i, sym in enumerate(symbols):
+        logger.info("[%d/%d] %s...", i + 1, len(symbols), sym)
+        try:
+            needs_api = yf._needs_backfill(sym, start_dt)
+            df = yf.get_ohlcv(sym, start, end)
+            if df.is_empty():
+                logger.info("✗ empty")
+                failed.append(sym)
+            else:
+                if needs_api:
+                    api_count += 1
+                    logger.info("✓ API (%s rows)", len(df))
+                else:
+                    logger.info("✓ cache (%s rows)", len(df))
+                success += 1
+        except Exception as e:
+            logger.info("✗ %s", e)
+            failed.append(sym)
+        time.sleep(data_cfg.get("request_interval", 1.5))
+
+    logger.info("  結果: %d/%d 成功 (API: %d, cache: %d)", success, len(symbols), api_count, success - api_count)
+    if failed:
+        logger.info("  失敗: %s", failed)
+
+
 def cmd_fetch_data(args: argparse.Namespace) -> None:
     """実データ取得・キャッシュ。
 
     DataStore に Parquet 保存 → 次回以降はキャッシュヒットで高速。
+    内部は4つのサブ関数に委譲: _fetch_vi, _fetch_index, _fetch_universe_stocks, _fetch_universe_ohlcv.
     """
     global_config = load_global_config()
     store_dir = global_config.get("global", {}).get("store_dir", "data/store")
-
     from data.store import DataStore
-
     store = DataStore(store_dir)
-
     data_cfg = global_config.get("data", {})
     end = args.end or _today_str()
 
@@ -59,166 +177,17 @@ def cmd_fetch_data(args: argparse.Namespace) -> None:
     logger.info("=" * 50)
 
     market = getattr(args, "market", "jp")
-    suffix = _market_to_symbol_suffix(market)
 
-    # --- 日経VI（JP only）---
-    if args.type in ("vi", "all") and market == "jp":
-        logger.info("--- VI (日経ボラティリティ指数) ---")
-        from data.vi import NikkeiVIFetcher
-
-        vi = NikkeiVIFetcher(store)
-
-        daily = vi.get_daily_vi()
-        if not daily.is_empty():
-            logger.info(
-                "  VI日次: %s rows (%s ~ %s)",
-                len(daily), daily["Date"].min(), daily["Date"].max(),
-            )
-        else:
-            logger.info("  VI日次: 取得失敗")
-
-        monthly = vi.get_monthly_vi()
-        if not monthly.is_empty():
-            logger.info(
-                "  VI月次: %s rows (%s ~ %s)",
-                len(monthly), monthly["Date"].min(), monthly["Date"].max(),
-            )
-        else:
-            logger.info("  VI月次: 取得失敗")
-
-    # --- 指数データ ---
+    if args.type in ("vi", "all"):
+        _fetch_vi(store, market)
     if args.type in ("index", "all"):
-        from data.yahoo import YahooFetcher
-
-        yf = YahooFetcher(store, data_cfg)
-
-        if market == "jp":
-            logger.info("--- 日経平均 (^N225) ---")
-            idx_data = yf.get_index_by_range("^N225", args.start, end)
-        else:
-            logger.info("--- S&P 500 (^GSPC) ---")
-            idx_data = yf.get_index_by_range("^GSPC", args.start, end)
-            # VIX
-            logger.info("--- CBOE VIX (^VIX) ---")
-            vix_data = yf.get_index_by_range("^VIX", args.start, end)
-            if not vix_data.is_empty():
-                logger.info(
-                    "  VIX: %s rows (%s ~ %s)",
-                    len(vix_data), vix_data["Date"].min(), vix_data["Date"].max(),
-                )
-            else:
-                logger.info("  VIX: 取得失敗")
-
-        if not idx_data.is_empty():
-            logger.info(
-                "  OHLCV: %s rows (%s ~ %s)",
-                len(idx_data), idx_data["Date"].min(), idx_data["Date"].max(),
-            )
-        else:
-            logger.info("  OHLCV: 取得失敗")
-
-    # --- 52週高安リスト → universe 追記 + fundamentals保存 ---
+        _fetch_index(store, data_cfg, market, args.start, end)
     if args.type in ("kabutan", "all"):
         kabutan_mode = getattr(args, "kabutan_mode", "high")
-
-        if market == "us":
-            logger.info(
-                "--- Finviz 52週%s銘柄 (%s) [market=us] ---",
-                _kabutan_mode_label(kabutan_mode), _today_str(),
-            )
-            from data.finviz import FinvizScraper
-            scraper = FinvizScraper(store, data_cfg)
-        else:
-            logger.info(
-                "--- kabutan %s更新銘柄 (%s) [market=jp] ---",
-                _kabutan_mode_label(kabutan_mode), _today_str(),
-            )
-            from data.kabutan import KabutanScraper
-            scraper = KabutanScraper(store, data_cfg)
-
-        stocks = scraper.get_stocks(kabutan_mode)
-        if not stocks.is_empty():
-            logger.info("  取得: %s 銘柄", len(stocks))
-            for row in stocks.head(10).iter_rows(named=True):
-                pct = row.get("change_pct")
-                if isinstance(pct, (int, float)) and pct is not None:
-                    pct_str = f" {pct:+.1f}%"
-                elif pct is not None:
-                    pct_str = f" {pct}"
-                else:
-                    pct_str = ""
-                price = row.get("price", "")
-                market_label = row.get("market", "")
-                logger.info(
-                    "  %s %s (%s) %s%s",
-                    row["code"], row["name"], market_label, price, pct_str,
-                )
-            if len(stocks) > 10:
-                logger.info("  ... 他 %s 銘柄", len(stocks) - 10)
-        else:
-            logger.info(
-                "  %s銘柄なし、または取得失敗",
-                _kabutan_mode_label(kabutan_mode),
-            )
-
-        # universe 追記（リスト更新のみ、OHLCVは後でまとめて取得）
-        _update_universe(store, global_config, mode=kabutan_mode, market=market)
-
-    # --- ユニバース銘柄OHLCV ---
+        _fetch_universe_stocks(store, data_cfg, global_config, market, kabutan_mode)
     if args.type in ("universe", "kabutan", "all"):
-        logger.info("--- ユニバース銘柄 OHLCV (yfinance) ---")
-
-        if args.symbols:
-            symbols = [s.strip() for s in args.symbols.split(",")]
-        else:
-            universe_path = _market_to_universe_path(market)
-            if not Path(universe_path).exists():
-                logger.error("  ERROR: universe file not found: %s", universe_path)
-                return
-            # --type all 時は kabutan 追記後に再読込
-            universe = pl.read_csv(
-                universe_path,
-                schema_overrides={"code": pl.String, "added_at": pl.String},
-            )
-            if universe.is_empty():
-                logger.error("  ERROR: universe file is empty")
-                return
-            symbols = [f"{row['code']}{suffix}" for row in universe.iter_rows(named=True)]
-
-        from data.yahoo import YahooFetcher
-
-        yf = YahooFetcher(store, data_cfg)
-
-        success = 0
-        api_count = 0
-        failed: list[str] = []
-        start_dt = datetime.date.fromisoformat(args.start)
-        for i, sym in enumerate(symbols):
-            logger.info("[%d/%d] %s...", i + 1, len(symbols), sym)
-            try:
-                needs_api = yf._needs_backfill(sym, start_dt)
-                df = yf.get_ohlcv(sym, args.start, end)
-                if df.is_empty():
-                    logger.info("✗ empty")
-                    failed.append(sym)
-                else:
-                    if needs_api:
-                        api_count += 1
-                        logger.info("✓ API (%s rows)", len(df))
-                    else:
-                        logger.info("✓ cache (%s rows)", len(df))
-                    success += 1
-            except Exception as e:
-                logger.info("✗ %s", e)
-                failed.append(sym)
-            time.sleep(data_cfg.get("request_interval", 1.5))
-
-        logger.info(
-            "  結果: %d/%d 成功 (API: %d, cache: %d)",
-            success, len(symbols), api_count, success - api_count,
-        )
-        if failed:
-            logger.info("  失敗: %s", failed)
+        suffix = _market_to_symbol_suffix(market)
+        _fetch_universe_ohlcv(store, data_cfg, market, args.start, end, args.symbols, suffix)
 
     logger.info("[fetch-data] Done.")
 
@@ -330,8 +299,10 @@ def cmd_backtest(args: argparse.Namespace) -> None:
 
     _ensure_existing_fundamentals(store, _market_to_universe_path(ctx.market))
 
-    # OHLCV 一括取得
-    df_ohlcv = store.get_ohlcv_batch("yahoo", ctx.symbols, args.start, args.end)
+    # OHLCV 一括取得（high_252計算用に~500日バッファ）
+    bt_start = datetime.date.fromisoformat(args.start)
+    data_start = (bt_start - datetime.timedelta(days=500)).isoformat()
+    df_ohlcv = store.get_ohlcv_batch("yahoo", ctx.symbols, data_start, args.end)
     if df_ohlcv.is_empty():
         logger.error("[backtest] ERROR: No OHLCV data. Run fetch-data first.")
         return
@@ -348,9 +319,9 @@ def cmd_backtest(args: argparse.Namespace) -> None:
     data = split_per_symbol(df_joined)
     logger.info("[backtest] Data symbols: %s", len(data))
 
-    # 市場指数データ（should_trade 用）
+    # 市場指数データ（high_252計算用に~1年バッファ）
     index_sym = _market_to_index_symbol(ctx.market)
-    market_index_df = store.get_ohlcv_batch("yahoo_index", [index_sym], args.start, args.end)
+    market_index_df = store.get_ohlcv_batch("yahoo_index", [index_sym], data_start, args.end)
 
     logger.info("[backtest] Running...")
     result = engine.run(data, args.start, args.end, market_index_df=market_index_df)

@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import datetime
+from pathlib import Path
 
 import polars as pl
 import pytest
+import yaml
 
 from backtest.engine import BacktestEngine
 from data.pipeline import DataPipeline
@@ -201,6 +203,12 @@ class TestB7SignalShift:
 # ---------------------------------------------------------------------------
 # B8: config全パラメータ
 # ---------------------------------------------------------------------------
+@pytest.fixture(scope="session")
+def raw_new_high_config() -> dict:
+    """new_high戦略YAML設定 (実ファイル読込). overrideなし."""
+    return yaml.safe_load(Path("config/strategies/new_high.yaml").read_text())
+
+
 class TestB8ConfigParams:
     def test_screener_params(self, strat_config) -> None:
         s = NewHighStrategy(strat_config)
@@ -209,8 +217,8 @@ class TestB8ConfigParams:
         assert s.cfg.screener.volume_avg_period == 20
         assert s.cfg.screener.volume_multiplier == 1.5
 
-    def test_entry_params(self, strat_config) -> None:
-        s = NewHighStrategy(strat_config)
+    def test_entry_params(self, raw_new_high_config) -> None:
+        s = NewHighStrategy(raw_new_high_config)
         assert s.cfg.entry.price_change_min_pct == 3.0
         assert s.cfg.entry.volume_multiplier == 2.0
         assert s.cfg.entry.require_bullish is True

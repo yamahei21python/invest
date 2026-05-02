@@ -132,3 +132,127 @@ class TestBacktestAnalyzer:
         assert result["profit_factor"] is True
         assert result["max_drawdown"] is False  # -10 > -15 → not passed
         assert result["win_rate"] is True
+
+
+# ---------------------------------------------------------------------------
+# _analyze_from_trades (EventSimulator path)
+# ---------------------------------------------------------------------------
+
+class TestAnalyzeFromTrades:
+    """BacktestAnalyzer._analyze_from_trades: portfolio=None の場合"""
+
+    @pytest.fixture
+    def analyzer(self) -> BacktestAnalyzer:
+        return BacktestAnalyzer()
+
+    @staticmethod
+    def _eq(values: list[float], start: str = "2024-01-01") -> pd.Series:
+        """DatetimeIndex付き equity_curve を生成"""
+        idx = pd.date_range(start, periods=len(values), freq="D")
+        return pd.Series(values, index=idx, name="equity")
+
+    def test_empty_equity_curve(self, analyzer: BacktestAnalyzer) -> None:
+        """equity_curve=None → 全ゼロ"""
+        result = MagicMock()
+        result.portfolio = None
+        result.trades = None
+        result.equity_curve = None
+        report = analyzer.analyze(result)
+        assert report.total_return == 0.0
+        assert report.total_trades == 0
+
+    def test_empty_trades(self, analyzer: BacktestAnalyzer) -> None:
+        """trades空+equityあり → return/MDDのみ計算"""
+        eq = self._eq([1_000_000, 1_100_000, 1_050_000])
+        result = MagicMock()
+        result.portfolio = None
+        result.trades = pd.DataFrame()
+        result.equity_curve = eq
+        report = analyzer.analyze(result)
+        assert report.total_return == pytest.approx(5.0)
+        assert report.total_trades == 0
+        assert report.win_rate == 0.0
+
+    def test_single_winning_trade(self, analyzer: BacktestAnalyzer) -> None:
+        """1勝0敗 → WR=100%, PF=0 (gross_loss=0 の安全設計)"""
+        eq = self._eq([1_000_000, 1_100_000])
+        trades_df = pd.DataFrame({
+            "entry_date": [pd.Timestamp("2024-01-15")],
+            "exit_date": [pd.Timestamp("2024-02-15")],
+            "pnl": [50_000.0],
+        })
+        result = MagicMock()
+        result.portfolio = None
+        result.trades = trades_df
+        result.equity_curve = eq
+        report = analyzer.analyze(result)
+        assert report.total_trades == 1
+        assert report.win_rate == 100.0
+        assert report.avg_win == 50_000.0
+        assert report.avg_loss == 0.0
+        assert report.profit_factor == 0.0  # gross_loss=0 → 0
+
+    def test_mixed_trades(self, analyzer: BacktestAnalyzer) -> None:
+        """3勝2敗 → 正しいWR/PF/payoff"""
+        eq = self._eq([1_000_000, 1_050_000, 1_100_000, 1_080_000, 1_150_000])
+        trades_df = pd.DataFrame({
+            "entry_date": pd.to_datetime(["2024-01-15", "2024-01-20", "2024-02-01", "2024-02-10", "2024-03-01"]),
+            "exit_date": pd.to_datetime(["2024-02-15", "2024-02-20", "2024-03-01", "2024-03-10", "2024-04-01"]),
+            "pnl": [20_000.0, 10_000.0, 5_000.0, -8_000.0, -2_000.0],
+        })
+        result = MagicMock()
+        result.portfolio = None
+        result.trades = trades_df
+        result.equity_curve = eq
+        report = analyzer.analyze(result)
+        assert report.total_trades == 5
+        assert report.win_rate == 60.0  # 3/5
+        assert report.profit_factor == pytest.approx(35_000.0 / 10_000.0)  # 3.5
+        assert report.payoff_ratio == pytest.approx(
+            (20_000 + 10_000 + 5_000) / 3 / 5_000,
+        )
+
+    def test_all_losing_trades(self, analyzer: BacktestAnalyzer) -> None:
+        """全敗 → WR=0%, PF=0"""
+        trades_df = pd.DataFrame({
+            "entry_date": pd.to_datetime(["2024-01-15", "2024-02-01"]),
+            "exit_date": pd.to_datetime(["2024-01-30", "2024-02-15"]),
+            "pnl": [-5_000.0, -3_000.0],
+        })
+        eq = self._eq([1_000_000, 992_000])
+        result = MagicMock()
+        result.portfolio = None
+        result.trades = trades_df
+        result.equity_curve = eq
+        report = analyzer.analyze(result)
+        assert report.win_rate == 0.0
+        assert report.profit_factor == 0.0
+        assert report.avg_loss == 4_000.0  # (5000+3000)/2
+
+    def test_avg_holding_days(self, analyzer: BacktestAnalyzer) -> None:
+        """保有日数平均計算"""
+        trades_df = pd.DataFrame({
+            "entry_date": pd.to_datetime(["2024-01-15", "2024-02-01"]),
+            "exit_date": pd.to_datetime(["2024-01-25", "2024-02-10"]),
+            "pnl": [10_000.0, -5_000.0],
+        })
+        eq = self._eq([1_000_000, 1_005_000])
+        result = MagicMock()
+        result.portfolio = None
+        result.trades = trades_df
+        result.equity_curve = eq
+        report = analyzer.analyze(result)
+        assert report.avg_holding_days == 9.5  # (10 + 9) / 2
+
+    def test_no_entry_exit_columns(self, analyzer: BacktestAnalyzer) -> None:
+        """entry_date/exit_dateなし → avg_holding_days=0"""
+        trades_df = pd.DataFrame({
+            "pnl": [10_000.0, -5_000.0],
+        })
+        eq = self._eq([1_000_000, 1_005_000])
+        result = MagicMock()
+        result.portfolio = None
+        result.trades = trades_df
+        result.equity_curve = eq
+        report = analyzer.analyze(result)
+        assert report.avg_holding_days == 0.0

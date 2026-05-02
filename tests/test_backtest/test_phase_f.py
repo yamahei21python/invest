@@ -20,7 +20,7 @@ class TestF1EmptyData:
     """engine.run({}) → 全field None"""
 
     def test_empty_dict(self, mock_strategy, mock_pipeline, bt_config) -> None:
-        result = BacktestEngine(mock_strategy, bt_config, mock_pipeline).run(
+        result = BacktestEngine(mock_strategy, bt_config, mock_pipeline, use_simulator=False).run(
             {}, "2024-01-01", "2024-12-31",
         )
         assert result.portfolio is None
@@ -53,7 +53,7 @@ class TestF2AllFalseSignals:
             "Low": [99.0] * 10, "Close": [100.0] * 10,
             "Volume": [1_000_000] * 10,
         })}
-        result = BacktestEngine(s, bt_config, mock_pipeline).run(
+        result = BacktestEngine(s, bt_config, mock_pipeline, use_simulator=False).run(
             data, "2024-01-01", "2024-01-10",
         )
         # signal=Falseでもportfolioは生成されるが、tradesは空
@@ -87,7 +87,7 @@ class TestF3SingleSymbol:
             "Low": [99.0] * 10, "Close": [100.0] * 10,
             "Volume": [1_000_000] * 10,
         })}
-        result = BacktestEngine(mock_strategy, bt_config, mock_pipeline).run(
+        result = BacktestEngine(mock_strategy, bt_config, mock_pipeline, use_simulator=False).run(
             data, "2024-01-01", "2024-01-10",
         )
         assert result.portfolio is not None
@@ -169,7 +169,7 @@ class TestF5NoStopTrigger:
             "Low": [1000.0] * 20, "Close": [1000.0] * 20,
             "Volume": [1_000_000] * 20,
         })}
-        result = BacktestEngine(s, bt_config, mock_pipeline).run(
+        result = BacktestEngine(s, bt_config, mock_pipeline, use_simulator=False).run(
             data, "2024-01-01", "2024-01-20",
         )
         assert result.trades is not None

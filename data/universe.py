@@ -119,7 +119,7 @@ class UniverseManager:
             return pl.DataFrame([{
                 "symbol": code,
                 "sector": sector,
-                "market_cap": fund.get("market_cap"),
+                "market_cap": (fund.get("market_cap") or 0) * 100_000_000,
                 "next_earnings_date": fund.get("next_earnings_date"),
                 "fetched_at": today,
             }])
@@ -293,8 +293,15 @@ class UniverseManager:
             row = row_data.row(0, named=True)
             row_source = source_map.get(code, "high")
 
-            # sector: stocks にあれば優先、無ければコールバック
+            # sector: stocks列→無ければfundamentalsコールバックから補完
             sector = str(row.get("sector", "")) or ""
+            fund_df: pl.DataFrame | None = None
+            if fundamentals_fn is not None:
+                fund_df = fundamentals_fn(code, row, today)
+                if fund_df is not None:
+                    fund_dfs.append(fund_df)
+                    if not sector and "sector" in fund_df.columns:
+                        sector = str(fund_df["sector"].item()) or ""
             new_rows.append(pl.DataFrame({
                 "code": [code],
                 "name": [row["name"]],
@@ -302,11 +309,6 @@ class UniverseManager:
                 "source": [row_source],
                 "added_at": [today_str],
             }))
-
-            if fundamentals_fn is not None:
-                fund_df = fundamentals_fn(code, row, today)
-                if fund_df is not None:
-                    fund_dfs.append(fund_df)
 
         if new_rows:
             current = self.load()
@@ -359,61 +361,6 @@ class UniverseManager:
         if market == "us":
             return self._update_from_finviz(mode)
         return self.update_from_kabutan(mode)
-
-    def _update_from_finviz(self, mode: str = "high") -> UpdateResult:
-        """Finvizリストから universe を更新（米国株用）。
-
-        kabutan と同じフローだが、fundamentals取得に yfinance Ticker.info を使用。
-        """
-        from data.finviz import FinvizScraper
-
-        fs = FinvizScraper(self._store, self._data_cfg)
-        stocks = fs.get_stocks(mode)
-        if stocks.is_empty():
-            return UpdateResult()
-
-        today_str = datetime.date.today().isoformat()
-        today = datetime.date.today()
-
-        universe = self.load()
-        existing_codes = (
-            set(universe["code"].to_list()) if not universe.is_empty() else set()
-        )
-        fetched_codes = set(str(c) for c in stocks["code"].to_list())
-
-        # 既存コード更新
-        universe = self._update_existing(universe, fetched_codes, today_str, stocks)
-
-        # 未登録コード追加（fundamentals = Finvizスクレイプ値）
-        def _finviz_fund(code: str, row: Any, today: datetime.date) -> pl.DataFrame | None:
-            sector = str(row.get("sector", "Unknown")) or "Unknown"
-            market_cap = self._parse_market_cap(str(row.get("market_cap", "")))
-            return pl.DataFrame([{
-                "symbol": code,
-                "sector": sector,
-                "market_cap": market_cap,
-                "next_earnings_date": None,
-                "fetched_at": today,
-            }])
-
-        added_count = self._add_new_codes(
-            stocks, existing_codes, fetched_codes, today_str, today,
-            fundamentals_fn=_finviz_fund,
-        )
-        universe = self.load()
-
-        # 上限超過 → 削除
-        removed_count = self.trim_to_max(universe, self._data_cfg.get("max_universe_size", 500))
-        universe = self.load()
-
-        self.save(universe)
-
-        updated_count = len(fetched_codes & existing_codes)
-        return UpdateResult(
-            updated=updated_count,
-            added=added_count,
-            removed=removed_count,
-        )
 
     @staticmethod
     def _parse_market_cap(cap_str: str) -> float | None:

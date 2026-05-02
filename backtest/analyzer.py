@@ -94,39 +94,11 @@ class BacktestAnalyzer:
                 if total_mult > 0 and years > 0:
                     cagr = (total_mult ** (1 / years) - 1) * 100
 
-        # trades analysis
-        if trades_df is None or trades_df.empty:
-            return AnalysisReport(
-                total_return=total_return, cagr=cagr, max_drawdown=max_dd,
-                sharpe_ratio=sharpe, sortino_ratio=sortino, win_rate=0.0,
-                profit_factor=0.0, payoff_ratio=0.0, total_trades=0,
-                avg_holding_days=0.0, avg_win=0.0, avg_loss=0.0,
-            )
-
-        pnl = trades_df["pnl"].values if "pnl" in trades_df.columns else np.array([])
-        total_trades = len(trades_df)
-
-        winning = pnl[pnl > 0] if len(pnl) > 0 else np.array([])
-        losing = pnl[pnl <= 0] if len(pnl) > 0 else np.array([])
-
-        n_win = len(winning)
-        win_rate = n_win / total_trades * 100 if total_trades > 0 else 0.0
-
-        gross_win = float(winning.sum()) if len(winning) > 0 else 0.0
-        gross_loss = float(abs(losing.sum())) if len(losing) > 0 else 0.0
-        profit_factor = gross_win / gross_loss if gross_loss > 0 else 0.0
-
-        avg_win = float(np.mean(winning)) if len(winning) > 0 else 0.0
-        avg_loss = float(abs(np.mean(losing))) if len(losing) > 0 else 0.0
-        payoff_ratio = avg_win / avg_loss if avg_loss > 0 else 0.0
-
-        # avg holding days
-        avg_holding_days = 0.0
-        if "entry_date" in trades_df.columns and "exit_date" in trades_df.columns:
-            entry = pd.to_datetime(trades_df["entry_date"])
-            exit = pd.to_datetime(trades_df["exit_date"])
-            holdings = (exit - entry).dt.days
-            avg_holding_days = float(holdings.mean()) if len(holdings) > 0 else 0.0
+        # trades analysis (共通関数利用)
+        ts = self._compute_trade_stats(
+            trades_df, pnl_col="pnl",
+            entry_date_col="entry_date", exit_date_col="exit_date",
+        )
 
         return AnalysisReport(
             total_return=total_return,
@@ -134,13 +106,13 @@ class BacktestAnalyzer:
             max_drawdown=max_dd,
             sharpe_ratio=sharpe,
             sortino_ratio=sortino,
-            win_rate=win_rate,
-            profit_factor=profit_factor,
-            payoff_ratio=payoff_ratio,
-            total_trades=total_trades,
-            avg_holding_days=avg_holding_days,
-            avg_win=avg_win,
-            avg_loss=avg_loss,
+            win_rate=ts["win_rate"],
+            profit_factor=ts["profit_factor"],
+            payoff_ratio=ts["payoff_ratio"],
+            total_trades=ts["total_trades"],
+            avg_holding_days=ts["avg_holding_days"],
+            avg_win=ts["avg_win"],
+            avg_loss=ts["avg_loss"],
         )
 
     def _analyze_vbt(self, result: BacktestResult) -> AnalysisReport:
@@ -170,45 +142,13 @@ class BacktestAnalyzer:
         total_return = float(stats.get("Total Return [%]", 0.0))
         max_dd = float(stats.get("Max Drawdown [%]", 0.0))
         sharpe = float(stats.get("Sharpe Ratio", 0.0))
-        win_rate = float(stats.get("Win Rate [%]", 0.0))
-        profit_factor = float(stats.get("Profit Factor", 0.0))
 
-        # 取引分析 — WR/PF は trades_records から手計算（vbt statsはClosedのみ集計のため不正確）
+        # WR/PF は trades_records から手計算（vbt statsはClosedのみ集計のため不正確）
         trades_df = result.trades if result.trades is not None else pd.DataFrame()
-        if trades_df.empty:
-            return AnalysisReport(
-                total_return=total_return, cagr=0.0, max_drawdown=max_dd,
-                sharpe_ratio=sharpe, sortino_ratio=0.0, win_rate=0.0,
-                profit_factor=0.0, payoff_ratio=0.0, total_trades=0,
-                avg_holding_days=0.0, avg_win=0.0, avg_loss=0.0,
-            )
-
-        total_trades = len(trades_df)
-        pnl = trades_df["PnL"].values if "PnL" in trades_df.columns else np.array([])
-
-        winning = pnl[pnl > 0] if len(pnl) > 0 else np.array([])
-        losing = pnl[pnl <= 0] if len(pnl) > 0 else np.array([])
-
-        # WR/PF を全trades(Closed+Open)から計算
-        n_win = int(len(winning))
-        n_lose = int(len(losing))
-        win_rate = (n_win / total_trades * 100) if total_trades > 0 else 0.0
-
-        gross_win = float(winning.sum()) if len(winning) > 0 else 0.0
-        gross_loss = float(abs(losing.sum())) if len(losing) > 0 else 0.0
-        profit_factor = gross_win / gross_loss if gross_loss > 0 else 0.0
-
-        avg_win = float(np.mean(winning)) if len(winning) > 0 else 0.0
-        avg_loss = float(abs(np.mean(losing))) if len(losing) > 0 else 0.0
-        payoff_ratio = avg_win / avg_loss if avg_loss > 0 else 0.0
-
-        # 平均保有期間
-        avg_holding_days = 0.0
-        if "Entry Time" in trades_df.columns and "Exit Time" in trades_df.columns:
-            entry = pd.to_datetime(trades_df["Entry Time"])
-            exit = pd.to_datetime(trades_df["Exit Time"])
-            holdings = (exit - entry).dt.days
-            avg_holding_days = float(holdings.mean()) if len(holdings) > 0 else 0.0
+        ts = self._compute_trade_stats(
+            trades_df, pnl_col="PnL",
+            entry_date_col="Entry Time", exit_date_col="Exit Time",
+        )
 
         # CAGR（粗略計算）
         cagr = 0.0
@@ -235,14 +175,76 @@ class BacktestAnalyzer:
             max_drawdown=max_dd,
             sharpe_ratio=sharpe,
             sortino_ratio=sortino,
-            win_rate=win_rate,
-            profit_factor=profit_factor,
-            payoff_ratio=payoff_ratio,
-            total_trades=total_trades,
-            avg_holding_days=avg_holding_days,
-            avg_win=avg_win,
-            avg_loss=avg_loss,
+            win_rate=ts["win_rate"],
+            profit_factor=ts["profit_factor"],
+            payoff_ratio=ts["payoff_ratio"],
+            total_trades=ts["total_trades"],
+            avg_holding_days=ts["avg_holding_days"],
+            avg_win=ts["avg_win"],
+            avg_loss=ts["avg_loss"],
         )
+
+    @staticmethod
+    def _compute_trade_stats(
+        trades_df: pd.DataFrame,
+        pnl_col: str = "pnl",
+        entry_date_col: str = "entry_date",
+        exit_date_col: str = "exit_date",
+    ) -> dict[str, float | int]:
+        """取引DataFrameから統計指標を計算（純粋関数）。
+
+        共通ロジック: _analyze_from_trades と _analyze_vbt の重複を排除。
+
+        Args:
+            trades_df: 取引DataFrame。
+            pnl_col: PnL列名（"pnl" or "PnL"）。
+            entry_date_col: エントリー日列名。
+            exit_date_col: エグジット日列名。
+
+        Returns:
+            win_rate, profit_factor, payoff_ratio, total_trades,
+            avg_holding_days, avg_win, avg_loss のdict。
+        """
+        if trades_df is None or trades_df.empty:
+            return {
+                "total_trades": 0, "win_rate": 0.0, "profit_factor": 0.0,
+                "payoff_ratio": 0.0, "avg_holding_days": 0.0,
+                "avg_win": 0.0, "avg_loss": 0.0,
+            }
+
+        pnl = trades_df[pnl_col].values if pnl_col in trades_df.columns else np.array([])
+        total_trades = len(trades_df)
+
+        winning = pnl[pnl > 0] if len(pnl) > 0 else np.array([])
+        losing = pnl[pnl <= 0] if len(pnl) > 0 else np.array([])
+
+        n_win = len(winning)
+        win_rate = n_win / total_trades * 100 if total_trades > 0 else 0.0
+
+        gross_win = float(winning.sum()) if len(winning) > 0 else 0.0
+        gross_loss = float(abs(losing.sum())) if len(losing) > 0 else 0.0
+        profit_factor = gross_win / gross_loss if gross_loss > 0 else 0.0
+
+        avg_win = float(np.mean(winning)) if len(winning) > 0 else 0.0
+        avg_loss = float(abs(np.mean(losing))) if len(losing) > 0 else 0.0
+        payoff_ratio = avg_win / avg_loss if avg_loss > 0 else 0.0
+
+        avg_holding_days = 0.0
+        if entry_date_col in trades_df.columns and exit_date_col in trades_df.columns:
+            entry = pd.to_datetime(trades_df[entry_date_col])
+            exit = pd.to_datetime(trades_df[exit_date_col])
+            holdings = (exit - entry).dt.days
+            avg_holding_days = float(holdings.mean()) if len(holdings) > 0 else 0.0
+
+        return {
+            "total_trades": total_trades,
+            "win_rate": win_rate,
+            "profit_factor": profit_factor,
+            "payoff_ratio": payoff_ratio,
+            "avg_holding_days": avg_holding_days,
+            "avg_win": avg_win,
+            "avg_loss": avg_loss,
+        }
 
     def check_kpi(
         self, report: AnalysisReport, targets: dict[str, Any],

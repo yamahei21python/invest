@@ -1,6 +1,25 @@
 # invest — 開発履歴
 
-## Phase 8.0（バックテスト完全再現 — EventSimulator 導入）
+## Phase 8.1（リファクタリング + テスト重複排除）
+
+### リファクタリング
+- **`core/exit_rules.py`**: `ExitContext` dataclass 導入。dict互換維持。
+- **`strategies/new_high.py`**: `ExitContext` 使用に更新。
+- **`backtest/analyzer.py`**: `_compute_trade_stats()` 抽出で `_analyze_from_trades`/`_analyze_vbt` の重複PnL/WR/PF/payoff計算を共通化。
+- **`backtest/simulator.py`**: `run()` 240行 → 7サブメソッド（`_extract_all_dates`, `_build_bar_data`, `_check_market_condition`, `_process_exits`, `_process_entries`, `_calc_position_value`, `_build_result`）。
+- **`data/universe.py`**: `_update_from_finviz` 重複(L363-416)削除、委譲版(L129-146)に統合。
+- **`cli/commands.py`**: `cmd_fetch_data` 180行 → 4サブ関数（`_fetch_vi`, `_fetch_index`, `_fetch_universe_stocks`, `_fetch_universe_ohlcv`）に分割。
+
+### テスト重複排除
+- **`test_exit_rules.py`**: 350→77行（-273行）。各ルール単体テスト(23)は `test_new_high.py` の `check_exits` テストでカバー済のため削除。`run_exit_rules` chain優先度テスト(4)のみ維持。
+
+### テスト修正
+- **`test_phase_cd.py`**: vbtカラム名→simulatorカラム名修正。`expected_entry_date.date()` 型エラー修正。`total_return` 手計算を equity curve ベースに変更（単純 `sum(pnl)/initial` は open position MTMを含まないため不正確）。
+- **`test_entry_params`**: fixture `strat_config` の `price_change_min_pct` override (0.0) とテスト期待値 (3.0) の不一致を解消。`raw_new_high_config` fixture追加で生YAML読込に変更。
+- **`test_phase_b.py`**: `pathlib.Path`, `yaml` インポート追加。
+
+### 結果
+- **全テスト PASS**: 0 failures, 0 errors（6 skipped = SKIP条件未達による想定内）。
 
 ### 背景
 vectorbt `from_signals()` は半分利確・トレーリング・ストップ安スキップ・max_positions制限をサポートしない。

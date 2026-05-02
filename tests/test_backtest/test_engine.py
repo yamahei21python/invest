@@ -48,7 +48,7 @@ def config():
 
 @pytest.fixture
 def engine(mock_strategy, mock_pipeline, config):
-    return BacktestEngine(mock_strategy, config, mock_pipeline)
+    return BacktestEngine(mock_strategy, config, mock_pipeline, use_simulator=False)
 
 
 @pytest.fixture
@@ -208,7 +208,7 @@ class TestEnginePortfolioParams:
         cfg = {
             "backtest": {"initial_capital": 1_000_000, "commission_pct": 0.001, "slippage_pct": 0.0005},
         }
-        return BacktestEngine(s, cfg, p)
+        return BacktestEngine(s, cfg, p, use_simulator=False)
 
     @pytest.fixture
     def bt_data(self):

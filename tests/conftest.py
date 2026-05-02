@@ -93,8 +93,11 @@ def bt_config():
 
 @pytest.fixture(scope="session")
 def strat_config() -> dict:
-    """new_high戦略YAML設定 (実ファイル読込)"""
-    return yaml.safe_load(Path("config/strategies/new_high.yaml").read_text())
+    """new_high戦略YAML設定 (実ファイル読込)。テスト用に price_change_min_pct=0 で override."""
+    cfg = yaml.safe_load(Path("config/strategies/new_high.yaml").read_text())
+    # テストデータが緩やかな上昇なので3%フィルターは無効化
+    cfg.setdefault("entry", {})["price_change_min_pct"] = 0.0
+    return cfg
 
 
 @pytest.fixture(scope="function")

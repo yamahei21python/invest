@@ -219,7 +219,7 @@ class TestEngineRobustness:
 
     def test_trades_attribute_missing(self, mock_strategy, mock_pipeline, bt_config):
         """portfolio.trades.records_readable が不存在時に空DFでクラッシュしない"""
-        engine = BacktestEngine(mock_strategy, bt_config, mock_pipeline)
+        engine = BacktestEngine(mock_strategy, bt_config, mock_pipeline, use_simulator=False)
 
         # signal = True のデータで実行
         dates = pd.date_range("2024-01-01", periods=300, freq="D")
@@ -246,7 +246,7 @@ class TestEngineRobustness:
     def test_time_stop_days_zero(self, mock_strategy, mock_pipeline, bt_config):
         """time_stop_days=0: entry当日にexit → 0 trades"""
         mock_strategy.config["exit"]["time_stop_days"] = 0
-        engine = BacktestEngine(mock_strategy, bt_config, mock_pipeline)
+        engine = BacktestEngine(mock_strategy, bt_config, mock_pipeline, use_simulator=False)
 
         dates = pd.date_range("2024-01-01", periods=100, freq="D")
         ohlcv = pl.DataFrame({
@@ -270,7 +270,7 @@ class TestEngineRobustness:
     def test_time_stop_days_huge(self, mock_strategy, mock_pipeline, bt_config):
         """time_stop_days=99999: exit信号が範囲外 → SL/TPに任せる"""
         mock_strategy.config["exit"]["time_stop_days"] = 99999
-        engine = BacktestEngine(mock_strategy, bt_config, mock_pipeline)
+        engine = BacktestEngine(mock_strategy, bt_config, mock_pipeline, use_simulator=False)
 
         dates = pd.date_range("2024-01-01", periods=100, freq="D")
         ohlcv = pl.DataFrame({
@@ -293,7 +293,7 @@ class TestEngineRobustness:
 
     def test_empty_signals(self, mock_strategy, mock_pipeline, bt_config):
         """signal空 → portfolio=None"""
-        engine = BacktestEngine(mock_strategy, bt_config, mock_pipeline)
+        engine = BacktestEngine(mock_strategy, bt_config, mock_pipeline, use_simulator=False)
         mock_strategy.generate_signals.return_value = pl.DataFrame()
 
         result = engine.run({"TEST": pl.DataFrame()}, "2024-01-01", "2024-12-31")
@@ -676,7 +676,7 @@ class TestEngineSizeEdgeCases:
 
     def test_tiny_size_no_crash(self, mock_strategy, mock_pipeline, bt_config):
         """max_position_pct=0.001% → 極小ポジションでもクラッシュしない"""
-        engine = BacktestEngine(mock_strategy, bt_config, mock_pipeline)
+        engine = BacktestEngine(mock_strategy, bt_config, mock_pipeline, use_simulator=False)
 
         dates = pd.date_range("2024-01-01", periods=100, freq="D")
         ohlcv = pl.DataFrame({

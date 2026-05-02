@@ -99,6 +99,7 @@ def cli() -> None:
                        help="市場 (default: jp)")
     p_bt.add_argument("--start", default="2020-01-01")
     p_bt.add_argument("--end", default="2025-06-01")
+    p_bt.add_argument("--output", default=None, help="レポート出力パス")
 
     # optimize
     p_opt = sub.add_parser("optimize", help="パラメータ最適化")
