@@ -1,173 +1,73 @@
 code,name,sector,source,added_at
-TRAW,Traws Pharma Inc,Healthcare,low,2026-06-16
-TRMK,Trustmark Corp,Financial,high,2026-06-16
-UAL,United Airlines Holdings Inc,Industrials,high,2026-06-16
-ULCC,Frontier Group Holdings Inc,Industrials,high,2026-06-16
-UMBF,UMB Financial Corp,Financial,high,2026-06-16
-UNTY,Unity Bancorp Inc,Financial,high,2026-06-16
-VENU,Venu Holding Corp,Consumer Cyclical,low,2026-06-16
-WABC,Westamerica Bancorporation,Financial,high,2026-06-16
-WHLR,Wheeler Real Estate Investment Trust Inc,Real Estate,low,2026-06-16
-WSFS,WSFS Financial Corp,Financial,high,2026-06-16
-YETI,YETI Holdings Inc,Consumer Cyclical,high,2026-06-16
-FRD,Friedman Industries Inc,Basic Materials,high,2026-06-18
-SRCE,1st Source Corp,Financial,high,2026-06-17
-WB,Weibo Corp ADR,Communication Services,low,2026-06-18
-WBUY,Webuy Global Ltd,Consumer Cyclical,low,2026-06-18
-CMCM,Cheetah Mobile Inc ADR,Communication Services,low,2026-06-17
-PENN,PENN Entertainment Inc,Consumer Cyclical,high,2026-06-17
-TVRD,Tvardi Therapeutics Inc,Healthcare,low,2026-06-18
-ALOT,AstroNova Inc,Technology,high,2026-06-18
-FBRT,Franklin BSP Realty Trust Inc,Real Estate,low,2026-06-18
-FLXS,Flexsteel Industries Inc,Consumer Cyclical,high,2026-06-17
-GNPX,Genprex Inc,Healthcare,low,2026-06-18
-CXW,CoreCivic Inc,Industrials,high,2026-06-18
-FKWL,Franklin Wireless Corp,Technology,low,2026-06-17
-GRC,Gorman-Rupp Co,Industrials,high,2026-06-18
-NWPX,NWPX Infrastructure Inc,Basic Materials,high,2026-06-18
-RAL,Ralliant Corp,Technology,high,2026-06-18
-UCTT,Ultra Clean Hldgs Inc,Technology,high,2026-06-17
-GL,Globe Life Inc,Financial,high,2026-06-18
-AMSS,AMASS Brands Inc,Consumer Defensive,low,2026-06-18
-BGL,Blue Gold Ltd,Basic Materials,low,2026-06-18
-BTSG,BrightSpring Health Services Inc,Healthcare,high,2026-06-18
-C,Citigroup Inc,Financial,high,2026-06-18
-CENT,Central Garden & Pet Co,Consumer Defensive,high,2026-06-17
-CHEF,Chefs' Warehouse Inc,Consumer Defensive,high,2026-06-17
-CON,Concentra Group Holdings Parent Inc,Healthcare,high,2026-06-18
-DCO,Ducommun Inc,Industrials,high,2026-06-17
-ICHR,Ichor Holdings Ltd,Technology,high,2026-06-18
-MTRN,Materion Corp,Basic Materials,high,2026-06-18
-PEB,Pebblebrook Hotel Trust,Real Estate,high,2026-06-18
-PRSU,Pursuit Attractions and Hospitality Inc,Consumer Cyclical,high,2026-06-18
-SNEX,StoneX Group Inc,Financial,high,2026-06-17
-SUJA,Suja Life Inc,Consumer Defensive,low,2026-06-18
-WYY,Widepoint Corp,Technology,high,2026-06-18
-ADTX,Aditxt Inc,Healthcare,low,2026-06-17
-BDTX,Black Diamond Therapeutics Inc,Healthcare,low,2026-06-18
-ALNT,Allient Inc,Technology,high,2026-06-18
-AMOD,Alpha Modus Holdings Inc,Technology,low,2026-06-18
-AREN,Arena Group Holdings Inc,Communication Services,low,2026-06-17
-ATOS,Atossa Therapeutics Inc,Healthcare,low,2026-06-18
-BNS,Bank Of Nova Scotia,Financial,high,2026-06-18
-CARE,Carter Bankshares Inc,Financial,high,2026-06-18
-COCO,Vita Coco Company Inc,Consumer Defensive,high,2026-06-17
-COHU,Cohu Inc,Technology,high,2026-06-17
-CRM,Salesforce Inc,Technology,low,2026-06-18
-DVA,DaVita Inc,Healthcare,high,2026-06-18
-EROC,ERock Inc,Industrials,low,2026-06-18
-EXTR,Extreme Networks Inc,Technology,high,2026-06-17
-KLIC,Kulicke & Soffa Industries Inc,Technology,high,2026-06-17
-MKSI,MKS Inc,Technology,high,2026-06-18
-MWC,Micware Co Ltd ADR,Consumer Cyclical,low,2026-06-17
-NWGL,CL Workshop Group Ltd ADR,Basic Materials,low,2026-06-17
 ONFO,Onfolio Holdings Inc,Communication Services,low,2026-06-18
-PRM,Perimeter Solutions Inc,Basic Materials,high,2026-06-17
+PRM,Perimeter Solutions Inc,Basic Materials,high,2026-06-18
 RLJ,RLJ Lodging Trust,Real Estate,high,2026-06-18
-RSI,Rush Street Interactive Inc,Consumer Cyclical,high,2026-06-17
-SHPH,Shuttle Pharmaceuticals Holdings Inc,Healthcare,low,2026-06-17
 SN,SharkNinja Inc,Consumer Cyclical,high,2026-06-18
-SNDK,Sandisk Corp,Technology,high,2026-06-17
+SNDK,Sandisk Corp,Technology,high,2026-06-18
 SPHR,Sphere Entertainment Co,Communication Services,high,2026-06-18
 STT,State Street Corp,Financial,high,2026-06-18
 SYRE,Spyre Therapeutics Inc,Healthcare,high,2026-06-18
-TOON,Kartoon Studios Inc,Communication Services,high,2026-06-17
-VBIO,Valion Bio Inc,Healthcare,low,2026-06-17
-VTS,Vitesse Energy Inc,Energy,low,2026-06-17
 XHR,Xenia Hotels & Resorts Inc,Real Estate,high,2026-06-18
 YMT,Yimutian Inc ADR,Technology,low,2026-06-18
-BMHL,Bluemount Holdings Ltd,Financial,high,2026-06-17
 CNO,CNO Financial Group Inc,Financial,high,2026-06-18
-FTFT,Future FinTech Group Inc,Technology,low,2026-06-17
 LRCX,Lam Research Corp,Technology,high,2026-06-18
 TD,Toronto Dominion Bank,Financial,high,2026-06-18
 ACMR,ACM Research Inc,Technology,high,2026-06-18
-AIP,Arteris Inc,Technology,high,2026-06-17
-ALNY,Alnylam Pharmaceuticals Inc,Healthcare,low,2026-06-17
-AMKR,AMKOR Technology Inc,Technology,high,2026-06-17
+ALNY,Alnylam Pharmaceuticals Inc,Healthcare,low,2026-06-18
 ATLC,Atlanticus Holdings Corp,Financial,high,2026-06-18
-ATLN,Atlantic International Corp,Industrials,low,2026-06-17
 AVAT,Avalanche Treasury Corp,Financial,low,2026-06-18
-AZZ,AZZ Inc,Industrials,high,2026-06-17
+AZZ,AZZ Inc,Industrials,high,2026-06-18
 BBW,Build A Bear Workshop Inc,Consumer Cyclical,low,2026-06-18
-BHE,Benchmark Electronics Inc,Technology,high,2026-06-17
-BIYA,Baiya International Group Inc,Technology,low,2026-06-17
+BHE,Benchmark Electronics Inc,Technology,high,2026-06-18
+BIYA,Baiya International Group Inc,Technology,low,2026-06-18
 BMO,Bank of Montreal,Financial,high,2026-06-18
 CBAT,CBAK Energy Technology Inc,Industrials,low,2026-06-18
 CDNL,Cardinal Infrastructure Group Inc,Industrials,high,2026-06-18
-CENTA,Central Garden & Pet Co,Consumer Defensive,high,2026-06-17
 CPOP,Pop Culture Group Co Ltd,Communication Services,low,2026-06-18
-CVKD,Cadrenal Therapeutics Inc,Healthcare,low,2026-06-17
-DAVE,Dave Inc,Technology,high,2026-06-17
 ENVB,Enveric Biosciences Inc,Healthcare,low,2026-06-18
-FEMY,Femasys Inc,Healthcare,low,2026-06-17
-FRTT,Fort Technology Inc,Basic Materials,low,2026-06-17
-GNS,Genius Group Ltd,Consumer Defensive,low,2026-06-17
 IBKR,Interactive Brokers Group Inc,Financial,high,2026-06-18
-ICCM,Icecure Medical Ltd,Healthcare,low,2026-06-17
 IHG,Intercontinental Hotels Group ADR,Consumer Cyclical,high,2026-06-18
 IMNN,Imunon Inc,Healthcare,low,2026-06-18
-KLRA,Kailera Therapeutics Inc,Healthcare,low,2026-06-17
-KN,Knowles Corp,Technology,high,2026-06-17
-LIMN,Liminatus Pharma Inc,Healthcare,low,2026-06-17
-MCRI,Monarch Casino & Resort Inc,Consumer Cyclical,high,2026-06-17
-MGX,Metagenomi Therapeutics Inc,Healthcare,low,2026-06-17
 NOG,Northern Oil and Gas Inc,Energy,low,2026-06-18
-OSRH,OSR Holdings Inc,Healthcare,low,2026-06-17
-PACK,Ranpak Holdings Corp,Consumer Cyclical,high,2026-06-17
-PRLB,Proto Labs Inc,Industrials,high,2026-06-17
-PSIG,PS International Group Ltd,Industrials,high,2026-06-17
+PSIG,PS International Group Ltd,Industrials,high,2026-06-18
 PSQH,PSQ Holdings Inc,Technology,low,2026-06-18
-RCON,Recon Technology Ltd,Energy,low,2026-06-17
-REFR,Research Frontiers Inc,Technology,low,2026-06-17
+REFR,Research Frontiers Inc,Technology,low,2026-06-18
 RMIX,Suncrete Inc,Basic Materials,high,2026-06-18
-RPID,Rapid Micro Biosystems Inc,Healthcare,low,2026-06-17
-SJT,San Juan Basin Royalty Trust,Energy,low,2026-06-17
 SLRC,SLR Investment Corp,Financial,low,2026-06-18
 SNT,Senstar Technologies Corp,Industrials,low,2026-06-18
-SXI,Standex International Corp,Industrials,high,2026-06-17
 TVTX,Travere Therapeutics Inc,Healthcare,high,2026-06-18
 UXIN,Uxin Ltd ADR,Consumer Cyclical,low,2026-06-18
 VAC,Marriott Vacations Worldwide Corp,Consumer Cyclical,high,2026-06-18
-VEEA,Veea Inc,Technology,low,2026-06-17
 VIK,Viking Holdings Ltd,Consumer Cyclical,high,2026-06-18
 VIRT,Virtu Financial Inc,Financial,high,2026-06-18
 WSM,Williams-Sonoma Inc,Consumer Cyclical,high,2026-06-18
 ZCMD,Zhongchao Inc,Healthcare,low,2026-06-18
-ZNB,Zeta Network Group,Communication Services,low,2026-06-17
+ZNB,Zeta Network Group,Communication Services,low,2026-06-18
 AMAT,Applied Materials Inc,Technology,high,2026-06-18
-CCG,Cheche Group Inc,Communication Services,low,2026-06-17
 CNOB,ConnectOne Bancorp Inc,Financial,high,2026-06-18
 ENVA,Enova International Inc,Financial,high,2026-06-18
-FNGR,FingerMotion Inc,Communication Services,low,2026-06-17
-HUM,Humana Inc,Healthcare,high,2026-06-17
-NXTC,Nextcure Inc,Healthcare,low,2026-06-17
-PFSA,Profusa Inc,Healthcare,low,2026-06-17
+PFSA,Profusa Inc,Healthcare,low,2026-06-18
 TGTX,TG Therapeutics Inc,Healthcare,high,2026-06-18
 AAMI,Acadian Asset Management Inc,Financial,high,2026-06-18
 ACI,Albertsons Companies Inc,Consumer Defensive,low,2026-06-18
 ACR,ACRES Commercial Realty Corp,Real Estate,low,2026-06-18
-AIDX,20/20 Biolabs Inc,Healthcare,low,2026-06-17
 AIZ,Assurant Inc,Financial,high,2026-06-18
-ALGM,Allegro Microsystems Inc,Technology,high,2026-06-17
+ALGM,Allegro Microsystems Inc,Technology,high,2026-06-18
 BEN,Franklin Resources Inc,Financial,high,2026-06-18
 BGC,BGC Group Inc,Financial,high,2026-06-18
 BNY,Bank Of New York Mellon Corp,Financial,high,2026-06-18
 BTTC,Black Titan Corp,Technology,low,2026-06-18
 DH,Definitive Healthcare Corp,Healthcare,low,2026-06-18
 DOCN,DigitalOcean Holdings Inc,Technology,high,2026-06-18
-ELTX,Elicio Therapeutics Inc,Healthcare,low,2026-06-17
 ENLV,Enlivex Ltd,Healthcare,low,2026-06-18
 EROK,EagleRock Land LLC,Energy,low,2026-06-18
 ESI,Element Solutions Inc,Basic Materials,high,2026-06-18
-FBLG,FibroBiologics Inc,Healthcare,low,2026-06-17
-FLG,Flagstar Bank NA,Financial,high,2026-06-17
+FBLG,FibroBiologics Inc,Healthcare,low,2026-06-18
 FOX,Fox Corp,Communication Services,low,2026-06-18
 GEL,Genesis Energy LP,Energy,low,2026-06-18
 GPOR,Gulfport Energy Corp,Energy,low,2026-06-18
 H,Hyatt Hotels Corp,Consumer Cyclical,high,2026-06-18
 HLT,Hilton Worldwide Holdings Inc,Consumer Cyclical,high,2026-06-18
-HNGE,Hinge Health Inc,Healthcare,high,2026-06-17
 HQ,Horizon Quantum Holdings Ltd,Technology,high,2026-06-18
 INN,Summit Hotel Properties Inc,Real Estate,high,2026-06-18
 IPW,iPower Inc,Consumer Cyclical,low,2026-06-18
@@ -175,43 +75,37 @@ JAGX,Jaguar Health Inc,Healthcare,low,2026-06-18
 JBL,Jabil Inc,Technology,high,2026-06-18
 LDOS,Leidos Holdings Inc,Technology,low,2026-06-18
 LIND,Lindblad Expeditions Holdings Inc,Consumer Cyclical,high,2026-06-18
-LOKV,Live Oak Acquisition Corp V,Financial,low,2026-06-17
+LOKV,Live Oak Acquisition Corp V,Financial,high,2026-06-18
 LOPE,Grand Canyon Education Inc,Consumer Defensive,low,2026-06-18
-LXP,LXP Industrial Trust,Real Estate,high,2026-06-17
-MFC,Manulife Financial Corp,Financial,high,2026-06-17
-MH,McGraw Hill Inc,Consumer Defensive,low,2026-06-17
+MH,McGraw Hill Inc,Consumer Defensive,low,2026-06-18
 MSS,Maison Solutions Inc,Consumer Defensive,low,2026-06-18
 MTAL,Metals Acquisition Corp II,Financial,high,2026-06-18
-MU,Micron Technology Inc,Technology,high,2026-06-17
+MU,Micron Technology Inc,Technology,high,2026-06-18
 MUFG,Mitsubishi UFJ Financial Group Inc ADR,Financial,high,2026-06-18
 NCDL,Nuveen Churchill Direct Lending Corp,Financial,low,2026-06-18
-NFE,New Fortress Energy Inc,Energy,low,2026-06-17
+NFE,New Fortress Energy Inc,Energy,low,2026-06-18
 NFG,National Fuel Gas Co,Energy,low,2026-06-18
 NNDM,Nano Dimension Ltd ADR,Technology,low,2026-06-18
 NPO,Enpro Inc,Industrials,high,2026-06-18
 NUS,Nu Skin Enterprises Inc,Consumer Defensive,low,2026-06-18
-OGI,Organigram Global Inc,Healthcare,low,2026-06-17
-OPHC,Optimumbank Holdings Inc,Financial,high,2026-06-17
+OGI,Organigram Global Inc,Healthcare,low,2026-06-18
 OSW,OneSpaWorld Holdings Limited,Consumer Cyclical,high,2026-06-18
 OVBC,Ohio Valley Banc Corp,Financial,high,2026-06-18
 PPHC,Public Policy Holding Company Inc,Industrials,low,2026-06-18
 PROP,Prairie Operating Co,Energy,low,2026-06-18
-PTGX,Protagonist Therapeutics Inc,Healthcare,high,2026-06-17
+PTGX,Protagonist Therapeutics Inc,Healthcare,high,2026-06-18
 RBB,RBB Bancorp,Financial,high,2026-06-18
 ROG,Rogers Corp,Technology,high,2026-06-18
-ROK,Rockwell Automation Inc,Industrials,high,2026-06-17
-RUBI,Rubico Inc,Industrials,low,2026-06-17
+ROK,Rockwell Automation Inc,Industrials,high,2026-06-18
 RWAY,Runway Growth Finance Corp,Financial,low,2026-06-18
 SCYX,Scynexis Inc,Healthcare,low,2026-06-18
 SITC,SITE Centers Corp,Real Estate,low,2026-06-18
 SMFG,Sumitomo Mitsui Financial Group Inc ADR,Financial,high,2026-06-18
-SNBR,Sleep Number Corp,Consumer Cyclical,low,2026-06-17
-SPCX,Space Exploration Technologies Corp,Industrials,high,2026-06-17
 STKH,Steakholder Foods Ltd ADR,Consumer Defensive,low,2026-06-18
-STX,Seagate Technology Holdings Plc,Technology,high,2026-06-17
+STX,Seagate Technology Holdings Plc,Technology,high,2026-06-18
 TER,Teradyne Inc,Technology,high,2026-06-18
 TKR,Timken Co,Industrials,high,2026-06-18
-TTMI,TTM Technologies Inc,Technology,high,2026-06-17
+TTMI,TTM Technologies Inc,Technology,high,2026-06-18
 TWST,Twist Bioscience Corp,Healthcare,high,2026-06-18
 UBS,UBS Group AG,Financial,high,2026-06-18
 VMI,Valmont Industries Inc,Industrials,high,2026-06-18
@@ -220,108 +114,63 @@ VVOS,Vivos Therapeutics Inc,Healthcare,low,2026-06-18
 WBS,Webster Financial Corp,Financial,high,2026-06-18
 WDC,Western Digital Corp,Technology,high,2026-06-18
 WEX,WEX Inc,Technology,low,2026-06-18
-WULF,TeraWulf Inc,Financial,high,2026-06-17
+WULF,TeraWulf Inc,Financial,high,2026-06-18
 ZBAO,Zhibao Technology Inc,Financial,low,2026-06-18
-AACP,Apogee Acquisition Corp,Financial,high,2026-06-17
 AIT,Applied Industrial Technologies Inc,Industrials,high,2026-06-18
 APLE,Apple Hospitality REIT Inc,Real Estate,high,2026-06-18
 ARM,Arm Holdings Plc ADR,Technology,high,2026-06-18
-ARW,Arrow Electronics Inc,Technology,high,2026-06-17
-ATCX,Atlas Critical Minerals Corp,Basic Materials,low,2026-06-17
-AVEX,AEVEX Corp,Industrials,low,2026-06-17
-BDL,Flanigan's Enterprises Inc,Consumer Cyclical,high,2026-06-17
+AVEX,AEVEX Corp,Industrials,low,2026-06-18
 BHC,Bausch Health Companies Inc,Healthcare,low,2026-06-18
-BHP,BHP Group Limited ADR,Basic Materials,high,2026-06-17
 BHR,Braemar Hotels & Resorts Inc,Real Estate,low,2026-06-18
 BWEN,Broadwind Inc,Industrials,high,2026-06-18
 CACC,Credit Acceptance Corp,Financial,high,2026-06-18
 CAT,Caterpillar Inc,Industrials,high,2026-06-18
 CBT,Cabot Corp,Basic Materials,high,2026-06-18
-CDNA,Caredx Inc,Healthcare,high,2026-06-17
-CDRO,Codere Online Luxembourg S.A,Consumer Cyclical,high,2026-06-17
+CDNA,Caredx Inc,Healthcare,high,2026-06-18
+CDRO,Codere Online Luxembourg S.A,Consumer Cyclical,high,2026-06-18
 CDTG,CDT Environmental Technology Investment Holdings Ltd,Industrials,low,2026-06-18
-CIIT,Tianci International Inc,Industrials,low,2026-06-17
 CRDF,Cardiff Oncology Inc,Healthcare,low,2026-06-18
-CRIS,Curis Inc,Healthcare,low,2026-06-17
 CROX,Crocs Inc,Consumer Cyclical,high,2026-06-18
-CTRN,Citi Trends Inc,Consumer Cyclical,high,2026-06-17
-CUB,Lionheart Holdings,Financial,high,2026-06-17
-CVBF,CVB Financial Corp,Financial,high,2026-06-17
+CTRN,Citi Trends Inc,Consumer Cyclical,high,2026-06-18
 CW,Curtiss-Wright Corp,Industrials,high,2026-06-18
-D,Dominion Energy Inc,Utilities,high,2026-06-17
-DBRG,DigitalBridge Group Inc,Financial,high,2026-06-17
 DOMO,Domo Inc,Technology,low,2026-06-18
 DRH,Diamondrock Hospitality Co,Real Estate,high,2026-06-18
-DSAC,Daedalus Special Acquisition Corp,Financial,high,2026-06-17
-EVI,EVI Industries Inc,Industrials,low,2026-06-17
-EW,Edwards Lifesciences Corp,Healthcare,high,2026-06-17
-EZGO,EZGO Technologies Ltd,Consumer Cyclical,low,2026-06-17
 FBLA,FB Bancorp Inc,Financial,high,2026-06-18
-FDSB,Fifth District Bancorp Inc,Financial,high,2026-06-17
-FENG,Phoenix New Media Ltd ADR,Communication Services,low,2026-06-17
-FMAC,Future Money Acquisition Corp,Financial,high,2026-06-17
 FOXA,Fox Corp,Communication Services,low,2026-06-18
-FRO,Frontline Plc,Energy,high,2026-06-17
-FVN,Future Vision II Acquisition Corp,Financial,high,2026-06-17
-FXACU,FortuneX Acquisition Corp,Financial,high,2026-06-17
+FRO,Frontline Plc,Energy,high,2026-06-18
 GE,GE Aerospace,Industrials,high,2026-06-18
 GHM,Graham Corp,Industrials,high,2026-06-18
-GTX,Garrett Motion Inc,Consumer Cyclical,high,2026-06-17
 GVA,Granite Construction Inc,Industrials,high,2026-06-18
-HRTX,Heron Therapeutics Inc,Healthcare,low,2026-06-17
 HYNE,Hoyne Bancorp Inc,Financial,high,2026-06-18
 IEX,Idex Corp,Industrials,high,2026-06-18
 IMAX,Imax Corp,Communication Services,high,2026-06-18
-IVT,InvenTrust Properties Corp,Real Estate,high,2026-06-17
 JZ,Jianzhi Education Technology Group Co Ltd ADR,Technology,low,2026-06-18
 KIDZ,KIDZ AI Inc,Consumer Defensive,low,2026-06-18
 KITT,Nauticus Robotics Inc,Industrials,low,2026-06-18
-KOYN,CSLM Digital Asset Acquisition Corp III Ltd,Financial,high,2026-06-17
-LION,Lionsgate Studios Corp,Financial,high,2026-06-17
-LNTH,Lantheus Holdings Inc,Healthcare,high,2026-06-17
-LPRO,Open Lending Corp,Financial,high,2026-06-17
 LPSN,Liveperson Inc,Technology,low,2026-06-18
-LQDA,Liquidia Corp,Healthcare,high,2026-06-17
 MCS,Marcus Corp,Communication Services,high,2026-06-18
 MKZR,Mackenzie Realty Capital Inc,Real Estate,low,2026-06-18
-MLI,Mueller Industries Inc,Industrials,high,2026-06-17
 MNSO,MINISO Group Holding Ltd ADR,Consumer Cyclical,low,2026-06-18
-MNST,Monster Beverage Corp,Consumer Defensive,high,2026-06-17
-MRX,Marex Group Plc,Financial,high,2026-06-17
+MRX,Marex Group Plc,Financial,high,2026-06-18
 MS,Morgan Stanley,Financial,high,2026-06-18
-MSGE,Madison Square Garden Entertainment Corp,Communication Services,high,2026-06-17
 NINE,Nine Energy Service Inc,Energy,high,2026-06-18
-NODK,NI Holdings Inc,Financial,high,2026-06-17
-NTB,Bank of N T Butterfield & Son Ltd,Financial,high,2026-06-17
 NTCL,NetClass Technology Inc,Technology,low,2026-06-18
-NTRP,NextTrip Inc,Consumer Cyclical,low,2026-06-17
+NTRP,NextTrip Inc,Consumer Cyclical,low,2026-06-18
 NTRS,Northern Trust Corp,Financial,high,2026-06-18
-NUWE,Nuwellis Inc,Healthcare,low,2026-06-17
-OPLN,Openlane Inc,Consumer Cyclical,high,2026-06-17
-OSCR,Oscar Health Inc,Healthcare,high,2026-06-17
 OSUR,Orasure Technologies Inc,Healthcare,high,2026-06-18
-OTLY,Oatly Group AB ADR,Consumer Defensive,low,2026-06-17
 PAYP,PayPay Corp ADR,Technology,low,2026-06-18
 PEW,GrabAGun Digital Holdings Inc,Industrials,low,2026-06-18
 PK,Park Hotels & Resorts Inc,Real Estate,high,2026-06-18
-PNW,Pinnacle West Capital Corp,Utilities,high,2026-06-17
 PONY,Pony AI Inc ADR,Technology,low,2026-06-18
-RACC,Research Alliance Corp III,Financial,high,2026-06-17
 RHP,Ryman Hospitality Properties Inc,Real Estate,high,2026-06-18
-RKDA,Arcadia Biosciences Inc,Consumer Defensive,low,2026-06-17
 RLX,RLX Technology Inc ADR,Consumer Defensive,low,2026-06-18
 SAMG,Silvercrest Asset Management Group Inc,Financial,low,2026-06-18
 SAN,Banco Santander SA ADR,Financial,high,2026-06-18
 SATA,Strive Inc - VR PRF PERPETUAL USD 100 - Ser A,Financial,high,2026-06-18
-SBSI,Southside Bancshares Inc,Financial,high,2026-06-17
-SERV,Serve Robotics Inc,Industrials,low,2026-06-17
 SGP,SpyGlass Pharma Inc,Healthcare,low,2026-06-18
 SHO,Sunstone Hotel Investors Inc,Real Estate,high,2026-06-18
 SIF,SIFCO Industries Inc,Industrials,high,2026-06-18
-SIGI,Selective Insurance Group Inc,Financial,high,2026-06-17
 SLF,Sun Life Financial Inc,Financial,high,2026-06-18
-SMXT,SolarMax Technology Inc,Technology,low,2026-06-17
-SNWV,Sanuwave Health Inc,Healthcare,low,2026-06-17
 SNX,TD Synnex Corp,Technology,high,2026-06-18
 SPH,Suburban Propane Partners LP,Utilities,low,2026-06-18
 SPWR,SunPower Inc,Technology,low,2026-06-18
@@ -329,31 +178,25 @@ STG,Sunlands Technology Group ADR,Consumer Defensive,low,2026-06-18
 STN,Stantec Inc,Industrials,low,2026-06-18
 SVAQ,Silicon Valley Acquisition Corp,Financial,high,2026-06-18
 TASK,TaskUs Inc,Technology,low,2026-06-18
-TCOM,Trip.com Group Ltd ADR,Consumer Cyclical,low,2026-06-17
-TCRX,Tscan Therapeutics Inc,Healthcare,low,2026-06-17
+TCOM,Trip.com Group Ltd ADR,Consumer Cyclical,low,2026-06-18
 TCX,Tucows Inc,Technology,low,2026-06-18
 TH,Target Hospitality Corp,Industrials,high,2026-06-18
-THG,Hanover Insurance Group Inc,Financial,high,2026-06-17
 TNGX,Tango Therapeutics Inc,Healthcare,high,2026-06-18
-TNMG,TNL Mediagene,Communication Services,low,2026-06-17
-TRUG,TruGolf Holdings Inc,Consumer Cyclical,low,2026-06-17
+TNMG,TNL Mediagene,Communication Services,low,2026-06-18
 TU,Telus Corp,Communication Services,low,2026-06-18
-TWG,Top Wealth Group Holding Ltd,Consumer Defensive,low,2026-06-17
 UWMC,UWM Holdings Corp,Financial,low,2026-06-18
 VCYT,Veracyte Inc,Healthcare,high,2026-06-18
 VNCE,Vince Holding Corp,Consumer Cyclical,high,2026-06-18
 VRXA,Veraxa Biotech AG,Healthcare,low,2026-06-18
-WAB,Westinghouse Air Brake Technologies Corp,Industrials,high,2026-06-17
-WDH,Waterdrop Inc ADR,Financial,low,2026-06-17
+WAB,Westinghouse Air Brake Technologies Corp,Industrials,high,2026-06-18
+WDH,Waterdrop Inc ADR,Financial,low,2026-06-18
 WKSP,Worksport Ltd,Consumer Cyclical,low,2026-06-18
 WOK,Work Medical Technology Group Ltd,Healthcare,low,2026-06-18
 WU,Western Union Company,Financial,low,2026-06-18
 WWD,Woodward Inc,Industrials,high,2026-06-18
-XAIR,Beyond Air Inc,Healthcare,low,2026-06-17
 XPEV,XPeng Inc ADR,Consumer Cyclical,low,2026-06-18
-YDES,YD Bio Ltd,Healthcare,low,2026-06-17
+YDES,YD Bio Ltd,Healthcare,low,2026-06-18
 YMM,Full Truck Alliance Co Ltd ADR,Technology,low,2026-06-18
-ZOOZ,Zooz Strategy Ltd,Consumer Cyclical,low,2026-06-17
 ABR,Arbor Realty Trust Inc,Real Estate,low,2026-06-18
 ACA,Arcosa Inc,Industrials,high,2026-06-18
 ADBE,Adobe Inc,Technology,low,2026-06-18
@@ -499,3 +342,160 @@ WLY,John Wiley & Sons Inc,Communication Services,high,2026-06-18
 WTS,Watts Water Technologies Inc,Industrials,high,2026-06-18
 YRD,Yiren Digital Ltd ADR,Financial,low,2026-06-18
 YYAI,AiRWA Inc,Technology,low,2026-06-18
+ACN,Accenture plc,Technology,low,2026-06-18
+ADGM,Adagio Medical Holdings Inc,Healthcare,low,2026-06-18
+AIR,AAR Corp,Industrials,high,2026-06-18
+ALAB,Astera Labs Inc,Technology,high,2026-06-18
+AMBQ,Ambiq Micro Inc,Technology,high,2026-06-18
+AMTM,Amentum Holdings Inc,Industrials,low,2026-06-18
+APUS,Apimeds Pharmaceuticals US Inc,Healthcare,low,2026-06-18
+ASH,Ashland Inc,Basic Materials,high,2026-06-18
+ATRO,Astronics Corp,Industrials,high,2026-06-18
+AVAL,Grupo Aval Acciones y Valores SA ADR,Financial,high,2026-06-18
+AXSM,Axsome Therapeutics Inc,Healthcare,high,2026-06-18
+BAH,Booz Allen Hamilton Holding Corp,Industrials,low,2026-06-18
+BE,Bloom Energy Corp,Industrials,high,2026-06-18
+BELFB,Bel Fuse Inc,Technology,high,2026-06-18
+BGIN,Bgin Blockchain Ltd,Technology,low,2026-06-18
+BILL,BILL Holdings Inc,Technology,low,2026-06-18
+BMRA,Biomerica Inc,Healthcare,low,2026-06-18
+BOXL,Boxlight Corp,Technology,low,2026-06-18
+BPRN,Princeton Bancorp Inc,Financial,high,2026-06-18
+BRFH,Barfresh Food Group Inc,Consumer Defensive,low,2026-06-18
+BRLT,Brilliant Earth Group Inc,Consumer Cyclical,low,2026-06-18
+BRR,ProCap Financial Inc,Financial,low,2026-06-18
+BTCS,BTCS Inc,Financial,low,2026-06-18
+CALY,Callaway Golf Co,Consumer Cyclical,high,2026-06-18
+CANG,Cango Inc,Financial,low,2026-06-18
+CBFV,CB Financial Services Inc,Financial,high,2026-06-18
+CBNA,Chain Bridge Bancorp Inc,Financial,high,2026-06-18
+CCOI,Cogent Communications Holdings Inc,Communication Services,low,2026-06-18
+CENN,Cenntro Inc,Consumer Cyclical,low,2026-06-18
+CHTR,Charter Communications Inc,Communication Services,low,2026-06-18
+CIFR,Cipher Digital Inc,Technology,high,2026-06-18
+CIGI,Colliers International Group Inc,Real Estate,low,2026-06-18
+COSM,Cosmos Health Inc,Healthcare,low,2026-06-18
+CR,Crane Co,Industrials,high,2026-06-18
+CRDO,Credo Technology Group Holding Ltd,Technology,high,2026-06-18
+CTNT,Cheetah Net Supply Chain Service Inc,Industrials,low,2026-06-18
+CTOS,Custom Truck One Source Inc,Industrials,high,2026-06-18
+CTSH,Cognizant Technology Solutions Corp,Technology,low,2026-06-18
+CYN,Cyngn Inc,Technology,low,2026-06-18
+DAVA,Endava plc ADR,Technology,low,2026-06-18
+DIOD,Diodes Inc,Technology,high,2026-06-18
+ECBK,ECB Bancorp Inc,Financial,high,2026-06-18
+ENTG,Entegris Inc,Technology,high,2026-06-18
+EVGN,Evogene Ltd,Healthcare,low,2026-06-18
+EXE,Expand Energy Corp,Energy,low,2026-06-18
+EXLS,ExlService Holdings Inc,Technology,low,2026-06-18
+FTDR,Frontdoor Inc,Consumer Cyclical,high,2026-06-18
+G,Genpact Ltd,Technology,low,2026-06-18
+GEOS,Geospace Technologies Corp,Energy,low,2026-06-18
+GIB,CGI Inc,Technology,low,2026-06-18
+GLBS,Globus Maritime Ltd,Industrials,high,2026-06-18
+GLOB,Globant SA,Technology,low,2026-06-18
+GMEX,GMEX Robotics Corp,Technology,low,2026-06-18
+GOGO,Gogo Inc,Communication Services,low,2026-06-18
+GOLF,Acushnet Holdings Corp,Consumer Cyclical,high,2026-06-18
+GRI,GRI Bio Inc,Healthcare,low,2026-06-18
+GWW,W.W. Grainger Inc,Industrials,high,2026-06-18
+HAWK,HawkEye 360 Inc,Industrials,low,2026-06-18
+HLIO,Helios Technologies Inc,Industrials,high,2026-06-18
+HST,Host Hotels & Resorts Inc,Real Estate,high,2026-06-18
+HTB,HomeTrust Bancshares Inc,Financial,high,2026-06-18
+HUBS,HubSpot Inc,Technology,low,2026-06-18
+HURN,Huron Consulting Group Inc,Industrials,low,2026-06-18
+HYLN,Hyliion Holdings Corp,Consumer Cyclical,high,2026-06-18
+IACQU,Irenic Acquisition Corp,Financial,high,2026-06-18
+IART,Integra Lifesciences Holdings Corp,Healthcare,high,2026-06-18
+INFY,Infosys Ltd ADR,Technology,low,2026-06-18
+INTC,Intel Corp,Technology,high,2026-06-18
+INTR,Inter & Co Inc,Financial,low,2026-06-18
+INTU,Intuit Inc,Technology,low,2026-06-18
+ISTR,Investar Holding Corp,Financial,high,2026-06-18
+KC,Kingsoft Cloud Holdings Ltd ADR,Technology,low,2026-06-18
+KFFB,Kentucky First Federal Bancorp,Financial,high,2026-06-18
+KR,Kroger Co,Consumer Defensive,low,2026-06-18
+KSCP,Knightscope Inc,Industrials,low,2026-06-18
+LBRDA,Liberty Broadband Corp,Communication Services,low,2026-06-18
+LENZ,LENZ Therapeutics Inc,Healthcare,low,2026-06-18
+LFST,LifeStance Health Group Inc,Healthcare,high,2026-06-18
+LGO,Largo Inc,Basic Materials,low,2026-06-18
+LI,Li Auto Inc ADR,Consumer Cyclical,low,2026-06-18
+LIXT,Lixte Biotechnology Holdings Inc,Healthcare,high,2026-06-18
+LSH,Lakeside Holding Ltd,Industrials,low,2026-06-18
+LU,Lufax Holding Ltd ADR,Financial,low,2026-06-18
+LUCY,Innovative Eyewear Inc,Healthcare,low,2026-06-18
+LVWR,LiveWire Group Inc,Consumer Cyclical,low,2026-06-18
+LXFR,Luxfer Holdings PLC,Industrials,high,2026-06-18
+LYTS,LSI Industries Inc,Technology,high,2026-06-18
+MAMA,Mama's Creations Inc,Consumer Defensive,high,2026-06-18
+MKDW,MKDWELL Tech Inc,Consumer Cyclical,high,2026-06-18
+MLR,Miller Industries Inc,Consumer Cyclical,high,2026-06-18
+MMS,Maximus Inc,Industrials,low,2026-06-18
+MNDR,Mobile health Network Solutions,Healthcare,low,2026-06-18
+MRVL,Marvell Technology Inc,Technology,high,2026-06-18
+MXC,Mexco Energy Corp,Energy,low,2026-06-18
+MYE,Myers Industries Inc,Consumer Cyclical,high,2026-06-18
+NHC,National Healthcare Corp,Healthcare,high,2026-06-18
+NTRB,Nutriband Inc,Healthcare,low,2026-06-18
+NVCT,Nuvectis Pharma Inc,Healthcare,high,2026-06-18
+NVRI,Enviri Corp,Industrials,high,2026-06-18
+NVT,nVent Electric plc,Industrials,high,2026-06-18
+ONCO,Onconetix Inc,Healthcare,low,2026-06-18
+ORN,Orion Group Holdings Inc,Industrials,high,2026-06-18
+PAVS,Paranovus Entertainment Technology Ltd,Consumer Defensive,low,2026-06-18
+PCB,PCB Bancorp,Financial,high,2026-06-18
+PDD,PDD Holdings Inc ADR,Consumer Cyclical,low,2026-06-18
+PGAC,Pantages Capital Acquisition Corp,Financial,high,2026-06-18
+PLUN-U,Plutonian Acquisition Corp II,Financial,high,2026-06-18
+PLUR,Pluri Inc,Healthcare,low,2026-06-18
+PLXS,Plexus Corp,Technology,high,2026-06-18
+PMEC,Primech Holdings Ltd,Industrials,low,2026-06-18
+PNNT,PennantPark Investment Corp,Financial,low,2026-06-18
+PTRN,Pattern Group Inc,Technology,high,2026-06-18
+QNT,Quantinuum Inc,Technology,high,2026-06-18
+QXL,Quantum X Labs Inc,Technology,high,2026-06-18
+RAYA,Erayak Power Solution Group Inc,Industrials,low,2026-06-18
+RBC,RBC Bearings Inc,Industrials,high,2026-06-18
+SAP,Sap SE ADR,Technology,low,2026-06-18
+SCKT,Socket Mobile Inc,Technology,low,2026-06-18
+SCM,Stellus Capital Investment Corp,Financial,low,2026-06-18
+SEPN,Septerna Inc,Healthcare,high,2026-06-18
+SGA,Saga Communications Inc,Communication Services,low,2026-06-18
+SHFS,SHF Holdings Inc,Financial,low,2026-06-18
+SHOTU,RMG ML Sports Holdings,Financial,low,2026-06-18
+SID,Companhia Siderurgica Nacional ADR,Basic Materials,low,2026-06-18
+SMBC,Southern Missouri Bancorp Inc,Financial,high,2026-06-18
+SNY,Sanofi ADR,Healthcare,low,2026-06-18
+SSMR,Sunshine Silver Mining & Refining Co,Basic Materials,low,2026-06-18
+SSTK,Shutterstock Inc,Communication Services,low,2026-06-18
+SUNB,Sunbelt Rentals Holdings Inc,Industrials,high,2026-06-18
+SWBI,Smith & Wesson Brands Inc,Industrials,high,2026-06-18
+THH,TryHard Holdings Ltd,Industrials,low,2026-06-18
+TMCR,Metals Royalty Co Inc,Basic Materials,low,2026-06-18
+TNC,Tennant Co,Industrials,high,2026-06-18
+TNON,Tenon Medical Inc,Healthcare,low,2026-06-18
+TPST,Tempest Therapeutics Inc,Healthcare,low,2026-06-18
+TRI,Thomson-Reuters Corp,Industrials,low,2026-06-18
+TRS,Trimas Corp,Consumer Cyclical,high,2026-06-18
+TSM,Taiwan Semiconductor Manufacturing ADR,Technology,high,2026-06-18
+TUYA,Tuya Inc ADR,Technology,low,2026-06-18
+TWIN,Twin Disc Incorporated,Industrials,high,2026-06-18
+TYL,Tyler Technologies Inc,Technology,low,2026-06-18
+UMC,United Micro Electronics ADR,Technology,high,2026-06-18
+UPLD,Upland Software Inc,Technology,low,2026-06-18
+VATE,Innovate Corp,Industrials,high,2026-06-18
+VICI,VICI Properties Inc,Real Estate,low,2026-06-18
+VIOT,Viomi Technology Co Ltd ADR,Consumer Cyclical,low,2026-06-18
+VIVS,VivoSim Labs Inc,Healthcare,low,2026-06-18
+VSH,Vishay Intertechnology Inc,Technology,high,2026-06-18
+WEYS,Weyco Group Inc,Consumer Cyclical,high,2026-06-18
+WHR,Whirlpool Corp,Consumer Cyclical,low,2026-06-18
+WLDS,Wearable Devices Ltd,Technology,low,2026-06-18
+WTO,UTime Ltd,Technology,low,2026-06-18
+XXII,22nd Century Group Inc,Consumer Defensive,low,2026-06-18
+YICCU,Yorkville International Capital Corp,Financial,high,2026-06-18
+YSWY,Yesway Inc,Consumer Defensive,low,2026-06-18
+YYGH,YY Group Holding Ltd,Consumer Cyclical,low,2026-06-18
+ZG,Zillow Group Inc,Communication Services,low,2026-06-18
