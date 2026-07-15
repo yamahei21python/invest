@@ -1,5 +1,4 @@
 code,name,sector,source,added_at
-BLZE,Backblaze Inc,Technology,high,2026-07-10
 CABO,Cable One Inc,Communication Services,low,2026-07-10
 CPBI,Central Plains Bancshares Inc,Financial,high,2026-07-10
 CVLG,Covenant Logistics Group Inc,Industrials,high,2026-07-10
@@ -86,7 +85,6 @@ CPOP,Pop Culture Group Co Ltd,Communication Services,low,2026-07-13
 HNGE,Hinge Health Inc,Healthcare,high,2026-07-13
 CURX,Curanex Pharmaceuticals Inc,Healthcare,low,2026-07-13
 LAUR,Laureate Education Inc,Consumer Defensive,high,2026-07-13
-VIVK,Vivakor Inc,Energy,low,2026-07-13
 BNL,Broadstone Net Lease Inc,Real Estate,high,2026-07-13
 CCHH,CCH Holdings Ltd,Consumer Cyclical,low,2026-07-13
 CNI,Canadian National Railway Co,Industrials,high,2026-07-13
@@ -137,7 +135,6 @@ JEM,707 Cayman Holdings Ltd,Consumer Cyclical,low,2026-07-13
 EOSE,Eos Energy Enterprises Inc,Industrials,low,2026-07-13
 HAO,Haoxi Health Technology Ltd,Communication Services,low,2026-07-13
 JOBY,Joby Aviation Inc,Industrials,low,2026-07-13
-LGHL,Lion Group Holding Ltd ADR,Financial,low,2026-07-13
 RR,Richtech Robotics Inc,Industrials,low,2026-07-13
 BNZI,Banzai International Inc,Technology,low,2026-07-13
 ONCO,Onconetix Inc,Healthcare,low,2026-07-13
@@ -319,14 +316,12 @@ FTK,Flotek Industries Inc,Energy,high,2026-07-14
 GRI,GRI Bio Inc,Healthcare,low,2026-07-14
 IIPR,Innovative Industrial Properties Inc,Real Estate,high,2026-07-14
 LMFA,LM Funding America Inc,Financial,low,2026-07-14
-NEXR,Nexera Technologies Ltd,Consumer Cyclical,low,2026-07-14
 NSC,Norfolk Southern Corp,Industrials,high,2026-07-14
 PAYS,PaySign Inc,Technology,high,2026-07-14
 PSQH,PSQ Holdings Inc,Technology,low,2026-07-14
 QNST,QuinStreet Inc,Communication Services,high,2026-07-14
 RAMP,LiveRamp Holdings Inc,Technology,high,2026-07-14
 RY,Royal Bank Of Canada,Financial,high,2026-07-14
-PHGE,BiomX Inc,Industrials,low,2026-07-14
 SES,SES AI Corp,Consumer Cyclical,low,2026-07-14
 SPCX,Space Exploration Technologies Corp,Industrials,low,2026-07-14
 BYRN,Byrna Technologies Inc,Industrials,low,2026-07-14
@@ -392,7 +387,6 @@ SLDP,Solid Power Inc,Consumer Cyclical,low,2026-07-14
 MTNB,Matinas Biopharma Holdings Inc,Healthcare,low,2026-07-14
 MVO,MV Oil Trust,Energy,low,2026-07-14
 SBEV,Splash Beverage Group Inc,Consumer Defensive,low,2026-07-14
-VSEE,VSee Health Inc,Healthcare,low,2026-07-14
 EVO,Evotec SE ADR,Healthcare,low,2026-07-14
 FTFT,Future FinTech Group Inc,Technology,low,2026-07-14
 KIDZ,KIDZ AI Inc,Consumer Defensive,low,2026-07-14
@@ -418,7 +412,6 @@ CMCT,Creative Media & Community Trust,Real Estate,low,2026-07-14
 CMDB,Costamare Bulkers Holdings Ltd,Industrials,high,2026-07-14
 CNC,Centene Corp,Healthcare,high,2026-07-14
 CPRI,Capri Holdings Ltd,Consumer Cyclical,low,2026-07-14
-CRWD,Crowdstrike Holdings Inc,Technology,high,2026-07-14
 DAVE,Dave Inc,Technology,high,2026-07-14
 DETX,Liberty Defense Holdings Ltd,Industrials,low,2026-07-14
 DLB,Dolby Laboratories Inc,Industrials,low,2026-07-14
@@ -457,7 +450,6 @@ LSH,Lakeside Holding Ltd,Industrials,low,2026-07-14
 MCRB,Seres Therapeutics Inc,Healthcare,low,2026-07-14
 MI,NFT Ltd,Consumer Cyclical,low,2026-07-14
 MRVI,Maravai LifeSciences Holdings Inc,Healthcare,high,2026-07-14
-MS,Morgan Stanley,Financial,high,2026-07-14
 MSBI,Midland States Bancorp Inc,Financial,high,2026-07-14
 NHP,National Healthcare Properties Inc,Real Estate,high,2026-07-14
 NMIH,NMI Holdings Inc,Financial,high,2026-07-14
@@ -485,7 +477,6 @@ SAMO-U,Samos Energy Acquisition Corp,Financial,high,2026-07-14
 SHOE,Shoe Station Group Inc,Consumer Cyclical,low,2026-07-14
 SMHI,SEACOR Marine Holdings Inc,Industrials,high,2026-07-14
 SORA,AsiaStrategy,Consumer Cyclical,low,2026-07-14
-SPRO,Spero Therapeutics Inc,Healthcare,low,2026-07-14
 SUNC,SunocoCorp LLC,Energy,high,2026-07-14
 SYRE,Spyre Therapeutics Inc,Healthcare,high,2026-07-14
 TD,Toronto Dominion Bank,Financial,high,2026-07-14
@@ -499,3 +490,12 @@ TRUG,TruGolf Holdings Inc,Consumer Cyclical,low,2026-07-14
 XAIR,Beyond Air Inc,Healthcare,low,2026-07-14
 XMTR,Xometry Inc,Industrials,high,2026-07-14
 YAAS,Youxin Technology Ltd,Technology,low,2026-07-14
+VIVK,Vivakor Inc,Energy,low,2026-07-15
+LGHL,Lion Group Holding Ltd ADR,Financial,low,2026-07-15
+NEXR,Nexera Technologies Ltd,Consumer Cyclical,low,2026-07-15
+PHGE,BiomX Inc,Industrials,low,2026-07-15
+VSEE,VSee Health Inc,Healthcare,low,2026-07-15
+CRWD,Crowdstrike Holdings Inc,Technology,high,2026-07-15
+MS,Morgan Stanley,Financial,high,2026-07-15
+SPRO,Spero Therapeutics Inc,Healthcare,low,2026-07-15
+RUBI,Rubico Inc,Industrials,low,2026-07-15
