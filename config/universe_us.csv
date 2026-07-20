@@ -1,11 +1,4 @@
 code,name,sector,source,added_at
-CCFG,Citizens Financial Group Inc,Financial,high,2026-07-16
-CCHCO,City Holding Co,Financial,high,2026-07-16
-CCHMG,Chemung Financial Corp,Financial,high,2026-07-16
-CCHRW,C.H. Robinson Worldwide Inc,Industrials,high,2026-07-16
-CCIIT,Tianci International Inc,Industrials,low,2026-07-16
-CCLDI,Calidi Biotherapeutics Inc,Healthcare,low,2026-07-16
-CCOLB,Columbia Banking System Inc,Financial,high,2026-07-16
 CCPF,Central Pacific Financial Corp,Financial,high,2026-07-16
 CCWBC,Community West Bancshares,Financial,high,2026-07-16
 DDSGR,Distribution Solutions Group Inc,Industrials,high,2026-07-16
@@ -146,7 +139,6 @@ EEU,enCore Energy Corp,Energy,low,2026-07-17
 EEVTL,Vertical Aerospace Ltd,Industrials,low,2026-07-17
 EEXPD,Expeditors International Of Washington Inc,Industrials,high,2026-07-17
 FFA,First Advantage Corp,Industrials,high,2026-07-17
-FFLYX,flyExclusive Inc,Industrials,low,2026-07-17
 FFR,First Industrial Realty Trust Inc,Real Estate,high,2026-07-17
 GGTY,Getty Realty Corp,Real Estate,high,2026-07-17
 HHIW,Highwoods Properties Inc,Real Estate,high,2026-07-17
@@ -174,7 +166,6 @@ PPBA,Pembina Pipeline Corp,Energy,high,2026-07-17
 PPCB,PCB Bancorp,Financial,high,2026-07-17
 PPECO,Phillips Edison & Company Inc,Real Estate,high,2026-07-17
 RRPGL,Republic Power Group Ltd,Technology,low,2026-07-17
-RRUBI,Rubico Inc,Industrials,low,2026-07-17
 RRUSHA,Rush Enterprises Inc,Consumer Cyclical,high,2026-07-17
 SSBFM,Sunshine Biopharma Inc,Healthcare,low,2026-07-17
 SSEIC,SEI Investments Co,Financial,high,2026-07-17
@@ -191,8 +182,6 @@ VVNRX,VolitionRX Ltd,Healthcare,low,2026-07-17
 YYHC,LQR House Inc,Consumer Defensive,low,2026-07-17
 YYYGH,YY Group Holding Ltd,Industrials,low,2026-07-17
 ZZNB,Zeta Network Group,Communication Services,low,2026-07-17
-CCHAI,Core AI Holdings Inc,Communication Services,low,2026-07-17
-VVIVK,Vivakor Inc,Energy,low,2026-07-17
 AAADX,Applied Aerospace & Defense Inc,Industrials,low,2026-07-17
 AACIW,ACI Worldwide Inc,Technology,high,2026-07-17
 AAHR,American Healthcare REIT Inc,Real Estate,high,2026-07-17
@@ -221,8 +210,6 @@ CCP,Canadian Pacific Kansas City Limited,Industrials,high,2026-07-17
 CCREG,Smart Powerr Corp,Utilities,low,2026-07-17
 CCSX,CSX Corp,Industrials,high,2026-07-17
 CCTO,CTO Realty Growth Inc,Real Estate,high,2026-07-17
-DDAIC,CID Holdco Inc,Technology,low,2026-07-17
-DDDC,DDC Enterprise Ltd,Consumer Defensive,low,2026-07-17
 DDK,Delek US Holdings Inc,Energy,high,2026-07-17
 DDKL,Delek Logistics Partners LP,Energy,high,2026-07-17
 DDOC,Healthpeak Properties Inc,Real Estate,high,2026-07-17
@@ -286,7 +273,6 @@ UUSB,U.S. Bancorp,Financial,high,2026-07-17
 WWABC,Westamerica Bancorporation,Financial,high,2026-07-17
 WWELL,Welltower Inc,Real Estate,high,2026-07-17
 WWLDS,Wearable Devices Ltd,Technology,low,2026-07-17
-KKAPA,Kairos Pharma Ltd,Healthcare,low,2026-07-17
 OOFAL,OFA Group,Industrials,low,2026-07-17
 AAMSS,AMASS Brands Inc,Consumer Defensive,low,2026-07-17
 DDFNS,T3 Defense Inc,Industrials,low,2026-07-17
@@ -297,7 +283,6 @@ SSMR,NuScale Power Corp,Industrials,low,2026-07-17
 SSPCX,Space Exploration Technologies Corp,Industrials,low,2026-07-17
 AAAPL,Apple Inc,Technology,high,2026-07-17
 FFEED,ENvue Medical Inc,Healthcare,low,2026-07-17
-HHAO,Haoxi Health Technology Ltd,Communication Services,low,2026-07-17
 SSRFM,Surf Air Mobility Inc,Industrials,low,2026-07-17
 VVIVS,VivoSim Labs Inc,Healthcare,low,2026-07-17
 AACHR,Archer Aviation Inc,Industrials,low,2026-07-17
@@ -308,7 +293,6 @@ FFRVO,Fervo Energy Co,Utilities,low,2026-07-17
 HHPAI,Helport AI Ltd,Technology,low,2026-07-17
 JJOBY,Joby Aviation Inc,Industrials,low,2026-07-17
 MMVST,Microvast Holdings Inc,Consumer Cyclical,low,2026-07-17
-OORBS,Eightco Holdings Inc,Consumer Cyclical,low,2026-07-17
 OORCL,Oracle Corp,Technology,low,2026-07-17
 QQS,QuantumScape Corp,Consumer Cyclical,low,2026-07-17
 RRR,Richtech Robotics Inc,Industrials,low,2026-07-17
@@ -432,7 +416,6 @@ NNTST,Netstreit Corp,Real Estate,high,2026-07-17
 OOGE,Oge Energy Corp,Utilities,high,2026-07-17
 OOHI,Omega Healthcare Investors Inc,Real Estate,high,2026-07-17
 OOLP,One Liberty Properties Inc,Real Estate,high,2026-07-17
-OONFO,Onfolio Holdings Inc,Communication Services,low,2026-07-17
 OOPTT,Ocean Power Technologies,Industrials,low,2026-07-17
 OORIO,Orion Digital Corp,Technology,low,2026-07-17
 PPANW,Palo Alto Networks Inc,Technology,high,2026-07-17
@@ -490,12 +473,29 @@ VVALN,Valneva SE ADR,Healthcare,low,2026-07-17
 VVLO,Valero Energy Corp,Energy,high,2026-07-17
 VVNET,VNET Group Inc ADR,Technology,low,2026-07-17
 VVSTD,Vestand Inc,Consumer Cyclical,low,2026-07-17
-VVTAK,Catheter Precision Inc,Healthcare,low,2026-07-17
 VVTRS,Viatris Inc,Healthcare,high,2026-07-17
 WWIMI,Wimi Hologram Cloud Inc,Communication Services,low,2026-07-17
 WWSHP,WeShop Holdings Ltd,Communication Services,low,2026-07-17
 XXMTR,Xometry Inc,Industrials,high,2026-07-17
 XXPON,Expion360 Inc,Industrials,low,2026-07-17
 YYETI,YETI Holdings Inc,Consumer Cyclical,high,2026-07-17
-ZZBAO,Zhibao Technology Inc,Financial,low,2026-07-17
 ZZSTK,ZeroStack Corp,Financial,low,2026-07-17
+FFLYX,flyExclusive Inc,Industrials,low,2026-07-20
+RRUBI,Rubico Inc,Industrials,low,2026-07-20
+CCHAI,Core AI Holdings Inc,Communication Services,low,2026-07-20
+VVIVK,Vivakor Inc,Energy,low,2026-07-20
+DDAIC,CID Holdco Inc,Technology,low,2026-07-20
+DDDC,DDC Enterprise Ltd,Consumer Defensive,low,2026-07-20
+KKAPA,Kairos Pharma Ltd,Healthcare,low,2026-07-20
+HHAO,Haoxi Health Technology Ltd,Communication Services,low,2026-07-20
+OORBS,Eightco Holdings Inc,Consumer Cyclical,low,2026-07-20
+OONFO,Onfolio Holdings Inc,Communication Services,low,2026-07-20
+VVTAK,Catheter Precision Inc,Healthcare,low,2026-07-20
+ZZBAO,Zhibao Technology Inc,Financial,low,2026-07-20
+AARAI,Arrive AI Inc,Technology,low,2026-07-20
+BBXBL,BOXABL Inc,Financial,high,2026-07-20
+CCSAI,Cloudastructure Inc,Technology,low,2026-07-20
+GGIGM,Gigamedia,Communication Services,high,2026-07-20
+IINLF,INLIF Ltd,Industrials,low,2026-07-20
+KKNDI,Kandi Technologies Group Inc,Consumer Cyclical,low,2026-07-20
+WWBUY,Webuy Global Ltd,Consumer Cyclical,low,2026-07-20
