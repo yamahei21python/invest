@@ -1,7 +1,4 @@
 code,name,sector,source,added_at
-DDEA,Easterly Government Properties Inc,Real Estate,high,2026-07-17
-EECBK,ECB Bancorp Inc,Financial,high,2026-07-17
-EEDBL,Edible Garden AG Inc,Consumer Defensive,low,2026-07-17
 EEG,Everest Group Ltd,Financial,high,2026-07-17
 EEIX,Edison International,Utilities,high,2026-07-17
 EEPR,EPR Properties,Real Estate,high,2026-07-17
@@ -112,7 +109,6 @@ AAWR,American States Water Co,Utilities,high,2026-07-20
 BBYRN,Byrna Technologies Inc,Industrials,low,2026-07-20
 CCREG,Smart Powerr Corp,Utilities,low,2026-07-20
 DDOC,Healthpeak Properties Inc,Real Estate,high,2026-07-20
-DDUO,Fangdd Network Group Ltd,Real Estate,low,2026-07-20
 FFEAM,5E Advanced Materials Inc,Basic Materials,low,2026-07-20
 FFJET,Starfighters Space Inc,Industrials,low,2026-07-20
 GGNPX,Genprex Inc,Healthcare,low,2026-07-20
@@ -267,11 +263,9 @@ CCCK,Crown Holdings Inc,Consumer Cyclical,high,2026-07-21
 CCPOP,Pop Culture Group Co Ltd,Communication Services,low,2026-07-21
 CCSQR,Csquare Inc,Technology,high,2026-07-21
 CCVS,CVS Health Corp,Healthcare,high,2026-07-21
-GGIPR,Generation Income Properties Inc,Real Estate,low,2026-07-21
 OOPTT,Ocean Power Technologies,Industrials,low,2026-07-21
 SSURG,Surgepays Inc,Communication Services,low,2026-07-21
 TTRAX,First Tracks Biotherapeutics Inc,Healthcare,high,2026-07-21
-VVTRS,Viatris Inc,Healthcare,high,2026-07-21
 XXMTR,Xometry Inc,Industrials,high,2026-07-21
 FFLUX,Flux Power Holdings inc,Industrials,low,2026-07-21
 HHAWK,HawkEye 360 Inc,Industrials,low,2026-07-21
@@ -345,7 +339,6 @@ CCSV,Carriage Services Inc,Consumer Cyclical,low,2026-07-21
 CCVLG,Covenant Logistics Group Inc,Industrials,high,2026-07-21
 EEPOW,E-Power Inc,Industrials,low,2026-07-21
 EESTA,Establishment Labs Holdings Inc,Healthcare,high,2026-07-21
-GGSUN,Golden Sun Technology Group Ltd,Consumer Defensive,low,2026-07-21
 HHONA,Honeywell Aerospace Inc,Industrials,low,2026-07-21
 HHTZ,Hertz Global Holdings Inc,Industrials,low,2026-07-21
 IINBS,Intelligent Bio Solutions Inc,Healthcare,low,2026-07-21
@@ -376,7 +369,6 @@ SSOPH,SOPHiA Genetics SA,Healthcare,high,2026-07-21
 SSPRY,ARS Pharmaceuticals Inc,Healthcare,low,2026-07-21
 TTLSA,Tiziana Life Sciences Ltd,Healthcare,low,2026-07-21
 UUWMC,UWM Holdings Corp,Financial,low,2026-07-21
-VVSEE,VSee Health Inc,Healthcare,low,2026-07-21
 WWT,WisdomTree Inc,Financial,high,2026-07-21
 WWTTR,Select Water Solutions Inc,Energy,high,2026-07-21
 XXNCR,Xencor Inc,Healthcare,high,2026-07-21
@@ -384,17 +376,10 @@ ZZD,Ziff Davis Inc,Communication Services,high,2026-07-21
 RRITR,Reitar Logtech Holdings Ltd,Industrials,low,2026-07-21
 KKSCP,Knightscope Inc,Industrials,low,2026-07-21
 VVIVS,VivoSim Labs Inc,Healthcare,low,2026-07-21
-AAIXI,Xiao-I Corp ADR,Technology,low,2026-07-21
-FFLYX,flyExclusive Inc,Industrials,low,2026-07-21
 HHAO,Haoxi Health Technology Ltd,Communication Services,low,2026-07-21
-ZZBAO,Zhibao Technology Inc,Financial,low,2026-07-21
-BBXBL,BOXABL Inc,Financial,low,2026-07-21
 CCDTG,CDT Environmental Technology Investment Holdings Ltd,Industrials,low,2026-07-21
-FFFAI,Faraday Future Intelligent Electric Inc,Consumer Cyclical,low,2026-07-21
-LLBGJ,Li Bang International Corp Inc,Industrials,low,2026-07-21
 VVBIO,Valion Bio Inc,Healthcare,low,2026-07-21
 VVCIG,VCI Global Ltd,Industrials,low,2026-07-21
-CCLDI,Calidi Biotherapeutics Inc,Healthcare,low,2026-07-21
 FFFBC,First Financial Bancorp,Financial,high,2026-07-21
 RRCON,Recon Technology Ltd,Energy,low,2026-07-21
 TTRSG,Tungray Technologies Inc,Industrials,high,2026-07-21
@@ -439,7 +424,6 @@ GGAUZ,Gauzy Ltd,Technology,low,2026-07-21
 GGETY,Getty Images Holdings Inc,Communication Services,low,2026-07-21
 GGPAC,General Purpose Acquisition Corp,Financial,high,2026-07-21
 GGREE,Greenidge Generation Holdings Inc,Financial,high,2026-07-21
-HHSBC,HSBC Holdings plc ADR,Financial,high,2026-07-21
 IIMNN,Imunon Inc,Healthcare,low,2026-07-21
 IINSW,International Seaways Inc,Energy,high,2026-07-21
 IIPCX,Inflection Point Acquisition Corp III,Financial,high,2026-07-21
@@ -447,7 +431,6 @@ IIPEX,Inflection Point Acquisition Corp V,Financial,high,2026-07-21
 IIPW,iPower Inc,Consumer Cyclical,low,2026-07-21
 IITOC,iTonic Holdings Ltd,Healthcare,low,2026-07-21
 JJAZZ,Jazz Pharmaceuticals plc,Healthcare,high,2026-07-21
-JJUNS,Jupiter Neurosciences Inc,Healthcare,low,2026-07-21
 KKNTK,Kinetik Holdings Inc,Energy,high,2026-07-21
 KKRMN,Karman Holdings Inc,Industrials,low,2026-07-21
 LLBTYK,Liberty Global Ltd,Communication Services,low,2026-07-21
@@ -472,7 +455,6 @@ PPBYI,Puma Biotechnology Inc,Healthcare,high,2026-07-21
 PPEB,Pebblebrook Hotel Trust,Real Estate,high,2026-07-21
 PPEBO,"Peoples Bancorp Inc (Marietta, OH)",Financial,high,2026-07-21
 PPKOH,Park-Ohio Holdings Corp,Industrials,high,2026-07-21
-PPMI,Picard Medical Inc,Healthcare,low,2026-07-21
 RREBN,Reborn Coffee Inc,Consumer Cyclical,low,2026-07-21
 RRPGL,Republic Power Group Ltd,Technology,low,2026-07-21
 RRRBI,Red River Bancshares Inc,Financial,high,2026-07-21
@@ -499,3 +481,21 @@ WWCT,Wellchange Holdings Co Ltd,Technology,low,2026-07-21
 WWIT,Wipro Ltd ADR,Technology,low,2026-07-21
 XXXI,Twenty One Capital Inc,Financial,low,2026-07-21
 ZZSQR,Z Squared Inc,Technology,low,2026-07-21
+DDUO,Fangdd Network Group Ltd,Real Estate,low,2026-07-22
+GGIPR,Generation Income Properties Inc,Real Estate,low,2026-07-22
+VVTRS,Viatris Inc,Healthcare,high,2026-07-22
+GGSUN,Golden Sun Technology Group Ltd,Consumer Defensive,low,2026-07-22
+VVSEE,VSee Health Inc,Healthcare,low,2026-07-22
+AAIXI,Xiao-I Corp ADR,Technology,low,2026-07-22
+FFLYX,flyExclusive Inc,Industrials,low,2026-07-22
+ZZBAO,Zhibao Technology Inc,Financial,low,2026-07-22
+BBXBL,BOXABL Inc,Financial,low,2026-07-22
+FFFAI,Faraday Future Intelligent Electric Inc,Consumer Cyclical,low,2026-07-22
+LLBGJ,Li Bang International Corp Inc,Industrials,low,2026-07-22
+CCLDI,Calidi Biotherapeutics Inc,Healthcare,low,2026-07-22
+HHSBC,HSBC Holdings plc ADR,Financial,high,2026-07-22
+JJUNS,Jupiter Neurosciences Inc,Healthcare,low,2026-07-22
+PPMI,Picard Medical Inc,Healthcare,low,2026-07-22
+PPEGA,Pegasystems Inc,Technology,low,2026-07-22
+RRCT,RedCloud Holdings PLC,Technology,low,2026-07-22
+ZZNB,Zeta Network Group,Communication Services,low,2026-07-22
