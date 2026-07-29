@@ -1,10 +1,4 @@
 code,name,sector,source,added_at
-LLOAN,Manhattan Bridge Capital Inc,Real Estate,low,2026-07-27
-MMSS,Maison Solutions Inc,Consumer Defensive,low,2026-07-27
-MMVIS,Microvision Inc,Technology,low,2026-07-27
-NNPWR,NET Power Inc,Industrials,low,2026-07-27
-PPACS,PACS Group Inc,Healthcare,high,2026-07-27
-RRHP,Ryman Hospitality Properties Inc,Real Estate,high,2026-07-27
 RRTX,RTX Corp,Industrials,high,2026-07-27
 RRUBI,Rubico Inc,Industrials,low,2026-07-27
 SSAFT,Safety Insurance Group Inc,Financial,high,2026-07-27
@@ -14,11 +8,9 @@ TTMP,Tompkins Financial Corp,Financial,high,2026-07-27
 UUBER,Uber Technologies Inc,Technology,low,2026-07-27
 WWSBC,Wesbanco Inc,Financial,high,2026-07-27
 FFBRX,Forte Biosciences Inc,Healthcare,high,2026-07-27
-VVIVS,VivoSim Labs Inc,Healthcare,low,2026-07-27
 EELAB,PMGC Holdings Inc,Healthcare,low,2026-07-27
 YYMT,Yimutian Inc ADR,Technology,low,2026-07-27
 NNEXR,Nexera Technologies Ltd,Consumer Cyclical,low,2026-07-27
-BBAC,Bank Of America Corp,Financial,high,2026-07-27
 IIMCC,IM Cannabis Corp,Healthcare,low,2026-07-27
 VVTAK,Catheter Precision Inc,Healthcare,low,2026-07-27
 BBCS,Barclays plc ADR,Financial,high,2026-07-27
@@ -102,7 +94,6 @@ IINO,Inovio Pharmaceuticals Inc,Healthcare,low,2026-07-28
 SSLDP,Solid Power Inc,Consumer Cyclical,low,2026-07-28
 TTAOP,Taoping Inc,Technology,low,2026-07-28
 UUTL,Unitil Corp,Utilities,high,2026-07-28
-SSXTC,China SXT Pharmaceuticals Inc,Healthcare,low,2026-07-28
 AARRY,Array Technologies Inc,Technology,low,2026-07-28
 BBBAI,BigBear.ai Holdings Inc,Technology,low,2026-07-28
 BBOTJ,Bank of the James Financial Group Inc,Financial,high,2026-07-28
@@ -184,7 +175,6 @@ CCASS,Cass Information Systems Inc,Industrials,high,2026-07-28
 CCDT,CDT Equity Inc,Healthcare,low,2026-07-28
 CCIB,Grupo Cibest SA ADR,Financial,high,2026-07-28
 CCNA,CNA Financial Corp,Financial,high,2026-07-28
-CCWD,CaliberCos Inc,Financial,low,2026-07-28
 DDFLI,Dragonfly Energy Holdings Corp,Industrials,low,2026-07-28
 EEG,Everest Group Ltd,Financial,high,2026-07-28
 EENLV,Enlivex Ltd,Healthcare,low,2026-07-28
@@ -331,13 +321,9 @@ AAMIX,Autonomix Medical Inc,Healthcare,low,2026-07-28
 AATER,Aterian Inc,Consumer Cyclical,low,2026-07-28
 BBJDX,Bluejay Diagnostics Inc,Healthcare,low,2026-07-28
 AAIXI,Xiao-I Corp ADR,Technology,low,2026-07-28
-BBIOT,Instinct Bio Technical Company Holdings Inc,Healthcare,low,2026-07-28
-EEDBL,Edible Garden AG Inc,Consumer Defensive,low,2026-07-28
 EEGG,Enigmatig Ltd,Industrials,low,2026-07-28
 MMPLT,MapLight Therapeutics Inc,Healthcare,low,2026-07-28
 PPHG,Koninklijke Philips NV ADR,Healthcare,low,2026-07-28
-SSKHY,SK Hynix Inc ADR,Technology,low,2026-07-28
-YYYAI,AiRWA Inc,Technology,low,2026-07-28
 JJNJ,Johnson & Johnson,Healthcare,high,2026-07-28
 LLEVI,Levi Strauss & Co,Consumer Cyclical,high,2026-07-28
 NNRSN,NeuroSense Therapeutics Ltd,Healthcare,low,2026-07-28
@@ -345,7 +331,6 @@ VVSEE,VSee Health Inc,Healthcare,low,2026-07-28
 AABNB,Airbnb Inc,Consumer Cyclical,high,2026-07-28
 AACGL,Arch Capital Group Ltd,Financial,high,2026-07-28
 AADGM,Adagio Medical Holdings Inc,Healthcare,low,2026-07-28
-AAGMH,AGM Group Holdings Inc,Technology,low,2026-07-28
 AAGRZ,Agroz Inc,Consumer Defensive,low,2026-07-28
 AAHR,American Healthcare REIT Inc,Real Estate,high,2026-07-28
 AAMGN,AMGEN Inc,Healthcare,high,2026-07-28
@@ -464,7 +449,6 @@ PPRZO,ParaZero Technologies Ltd,Industrials,low,2026-07-28
 PPSA,Public Storage,Real Estate,high,2026-07-28
 PPSQH,PSQ Holdings Inc,Technology,low,2026-07-28
 QQNT,Quantinuum Inc,Technology,low,2026-07-28
-RRDGT,Ridgetech Inc,Healthcare,low,2026-07-28
 RRIME,Algorhythm Holdings Inc,Technology,low,2026-07-28
 RRLI,RLI Corp,Financial,high,2026-07-28
 RRMNI,Rimini Street Inc,Technology,high,2026-07-28
@@ -499,3 +483,19 @@ VVWAV,VisionWave Holdings Inc,Industrials,low,2026-07-28
 WWLY,John Wiley & Sons Inc,Communication Services,high,2026-07-28
 XXXI,Twenty One Capital Inc,Financial,low,2026-07-28
 YYAAS,Youxin Technology Ltd,Technology,low,2026-07-28
+MMSS,Maison Solutions Inc,Consumer Defensive,low,2026-07-29
+VVIVS,VivoSim Labs Inc,Healthcare,low,2026-07-29
+BBAC,Bank Of America Corp,Financial,high,2026-07-29
+SSXTC,China SXT Pharmaceuticals Inc,Healthcare,low,2026-07-29
+CCWD,CaliberCos Inc,Financial,low,2026-07-29
+BBIOT,Instinct Bio Technical Company Holdings Inc,Healthcare,low,2026-07-29
+EEDBL,Edible Garden AG Inc,Consumer Defensive,low,2026-07-29
+SSKHY,SK Hynix Inc ADR,Technology,low,2026-07-29
+YYYAI,AiRWA Inc,Technology,low,2026-07-29
+AAGMH,AGM Group Holdings Inc,Technology,low,2026-07-29
+RRDGT,Ridgetech Inc,Healthcare,low,2026-07-29
+CCSAI,Cloudastructure Inc,Technology,low,2026-07-29
+CCSGP,Costar Group Inc,Real Estate,low,2026-07-29
+FFVRR,Fiverr International Ltd,Communication Services,low,2026-07-29
+HHSBC,HSBC Holdings plc ADR,Financial,high,2026-07-29
+RRPRX,Royalty Pharma plc,Healthcare,high,2026-07-29
