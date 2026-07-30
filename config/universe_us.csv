@@ -1,11 +1,4 @@
 code,name,sector,source,added_at
-MMRK,Merck & Co Inc,Healthcare,high,2026-07-28
-PPEBO,"Peoples Bancorp Inc (Marietta, OH)",Financial,high,2026-07-28
-PPII,Polaris Inc,Consumer Cyclical,high,2026-07-28
-PPLYX,Polaryx Therapeutics Inc,Healthcare,low,2026-07-28
-PPRU,Prudential Financial Inc,Financial,high,2026-07-28
-RRC,Ready Capital Corp,Real Estate,low,2026-07-28
-SSKT,Tanger Inc,Real Estate,high,2026-07-28
 TTHC,Tenet Healthcare Corp,Healthcare,high,2026-07-28
 UUHAL-B,U-Haul Holding Company,Industrials,high,2026-07-28
 UUSGO,U.S. GoldMining Inc,Basic Materials,low,2026-07-28
@@ -13,10 +6,8 @@ VVEEA,Veea Inc,Technology,low,2026-07-28
 WWTBA,West Bancorporation,Financial,high,2026-07-28
 YYHC,LQR House Inc,Consumer Defensive,low,2026-07-28
 OOPTT,Ocean Power Technologies,Industrials,low,2026-07-28
-WWETO,Wetour Robotics Ltd,Technology,low,2026-07-28
 AAMIX,Autonomix Medical Inc,Healthcare,low,2026-07-28
 AATER,Aterian Inc,Consumer Cyclical,low,2026-07-28
-AAIXI,Xiao-I Corp ADR,Technology,low,2026-07-28
 EEGG,Enigmatig Ltd,Industrials,low,2026-07-28
 MMPLT,MapLight Therapeutics Inc,Healthcare,low,2026-07-28
 PPHG,Koninklijke Philips NV ADR,Healthcare,low,2026-07-28
@@ -135,7 +126,6 @@ NNMTC,NeuroOne Medical Technologies Corp,Healthcare,low,2026-07-29
 RRITR,Reitar Logtech Holdings Ltd,Industrials,low,2026-07-29
 AAIFC,AI Financial Corp,Technology,low,2026-07-29
 SSPWR,SunPower Inc,Technology,low,2026-07-29
-MMVST,Microvast Holdings Inc,Consumer Cyclical,low,2026-07-29
 AACU,Acme United Corp,Consumer Defensive,high,2026-07-29
 BBWFG,Bankwell Financial Group Inc,Financial,high,2026-07-29
 BBZAI,Blaize Holdings Inc,Technology,low,2026-07-29
@@ -190,7 +180,6 @@ DDOMH,Dominari Holdings Inc,Financial,low,2026-07-29
 EEAT,Brinker International Inc,Consumer Cyclical,high,2026-07-29
 EEROC,ERock Inc,Industrials,low,2026-07-29
 EEVTL,Vertical Aerospace Ltd,Industrials,low,2026-07-29
-FFMFC,Kandal M Venture Ltd,Consumer Cyclical,low,2026-07-29
 FFVN,Future Vision II Acquisition Corp,Financial,low,2026-07-29
 HHBT,HBT Financial Inc,Financial,high,2026-07-29
 HHNRG,Hallador Energy Co,Utilities,low,2026-07-29
@@ -221,8 +210,6 @@ UUNF,Unifirst Corp,Industrials,high,2026-07-29
 VVNET,VNET Group Inc ADR,Technology,low,2026-07-29
 VVTRS,Viatris Inc,Healthcare,high,2026-07-29
 EELPW,Elong Power Holding Ltd,Industrials,low,2026-07-29
-JJUNS,Jupiter Neurosciences Inc,Healthcare,low,2026-07-29
-BBJDX,Bluejay Diagnostics Inc,Healthcare,low,2026-07-29
 NNRSN,NeuroSense Therapeutics Ltd,Healthcare,low,2026-07-29
 VVSEE,VSee Health Inc,Healthcare,low,2026-07-29
 AABNB,Airbnb Inc,Consumer Cyclical,high,2026-07-29
@@ -290,7 +277,6 @@ OOKLO,Oklo Inc,Utilities,low,2026-07-29
 PPFIS,Peoples Financial Services Corp,Financial,high,2026-07-29
 PPLSE,Pulse Biosciences Inc,Healthcare,high,2026-07-29
 PPRK,Park National Corp,Financial,high,2026-07-29
-PPRZO,ParaZero Technologies Ltd,Industrials,low,2026-07-29
 RRMNI,Rimini Street Inc,Technology,high,2026-07-29
 SSAH,Sonic Automotive Inc,Consumer Cyclical,high,2026-07-29
 SSEIC,SEI Investments Co,Financial,high,2026-07-29
@@ -298,7 +284,6 @@ SSI,Shoulder Innovations Inc,Healthcare,high,2026-07-29
 SSLI,Standard Lithium Ltd,Basic Materials,low,2026-07-29
 SSN,SharkNinja Inc,Consumer Cyclical,high,2026-07-29
 SSNDL,SNDL Inc,Consumer Defensive,low,2026-07-29
-SSTEM,Stem Inc,Utilities,low,2026-07-29
 SSYBT,Stock Yards Bancorp Inc,Financial,high,2026-07-29
 TTGT,Target Corp,Consumer Defensive,high,2026-07-29
 TTHFF,First Financial Corp,Financial,high,2026-07-29
@@ -307,21 +292,17 @@ VV,Visa Inc,Financial,high,2026-07-29
 VVWAV,VisionWave Holdings Inc,Industrials,low,2026-07-29
 WWLY,John Wiley & Sons Inc,Communication Services,high,2026-07-29
 YYAAS,Youxin Technology Ltd,Technology,low,2026-07-29
-MMSS,Maison Solutions Inc,Consumer Defensive,low,2026-07-29
 VVIVS,VivoSim Labs Inc,Healthcare,low,2026-07-29
 BBAC,Bank Of America Corp,Financial,high,2026-07-29
 SSXTC,China SXT Pharmaceuticals Inc,Healthcare,low,2026-07-29
 CCWD,CaliberCos Inc,Financial,low,2026-07-29
 BBIOT,Instinct Bio Technical Company Holdings Inc,Healthcare,low,2026-07-29
 EEDBL,Edible Garden AG Inc,Consumer Defensive,low,2026-07-29
-SSKHY,SK Hynix Inc ADR,Technology,low,2026-07-29
-YYYAI,AiRWA Inc,Technology,low,2026-07-29
 AAGMH,AGM Group Holdings Inc,Technology,low,2026-07-29
 RRDGT,Ridgetech Inc,Healthcare,low,2026-07-29
 CCSAI,Cloudastructure Inc,Technology,low,2026-07-29
 CCSGP,Costar Group Inc,Real Estate,low,2026-07-29
 FFVRR,Fiverr International Ltd,Communication Services,low,2026-07-29
-HHSBC,HSBC Holdings plc ADR,Financial,high,2026-07-29
 RRPRX,Royalty Pharma plc,Healthcare,high,2026-07-29
 AACCO,Acco Brands Corp,Industrials,high,2026-07-29
 AACIW,ACI Worldwide Inc,Technology,high,2026-07-29
@@ -416,7 +397,6 @@ JJATT,Jatt II Acquisition Corp,Financial,high,2026-07-29
 JJILL,J.Jill Inc,Consumer Cyclical,high,2026-07-29
 JJOBY,Joby Aviation Inc,Industrials,low,2026-07-29
 KKFRC,Kforce Inc,Industrials,high,2026-07-29
-KKTOS,Kratos Defense & Security Solutions Inc,Industrials,low,2026-07-29
 LLAD,Lithia Motors Inc,Consumer Cyclical,high,2026-07-29
 LLAMR,Lamar Advertising Co,Real Estate,high,2026-07-29
 LLFT,Lument Finance Trust Inc,Real Estate,low,2026-07-29
@@ -469,7 +449,6 @@ SSLDE,Slide Insurance Holdings Inc,Financial,high,2026-07-29
 SSLMT,Solmate Infrastructure Public Ltd,Technology,low,2026-07-29
 SSLXN,Silexion Therapeutics Corp,Healthcare,low,2026-07-29
 SSMBC,Southern Missouri Bancorp Inc,Financial,high,2026-07-29
-SSNOW,Snowflake Inc,Technology,high,2026-07-29
 SSOLV,Solventum Corp,Healthcare,high,2026-07-29
 SSOUN,SoundHound AI Inc,Technology,low,2026-07-29
 SSPRY,ARS Pharmaceuticals Inc,Healthcare,low,2026-07-29
@@ -493,9 +472,30 @@ VVSXY,Victoria's Secret & Co,Consumer Cyclical,high,2026-07-29
 VVTSI,VirTra Inc,Technology,low,2026-07-29
 WWCT,Wellchange Holdings Co Ltd,Technology,low,2026-07-29
 WWEX,WEX Inc,Technology,high,2026-07-29
-WWHLR,Wheeler Real Estate Investment Trust Inc,Real Estate,low,2026-07-29
 WWSO,Watsco Inc,Industrials,low,2026-07-29
 XXCH,XCHG Ltd ADR,Industrials,low,2026-07-29
 XXHR,Xenia Hotels & Resorts Inc,Real Estate,high,2026-07-29
 YYSS,York Space Systems Inc,Industrials,low,2026-07-29
 ZZWS,Zurn Elkay Water Solutions Corp,Industrials,high,2026-07-29
+WWETO,Wetour Robotics Ltd,Technology,low,2026-07-30
+AAIXI,Xiao-I Corp ADR,Technology,low,2026-07-30
+MMVST,Microvast Holdings Inc,Consumer Cyclical,low,2026-07-30
+FFMFC,Kandal M Venture Ltd,Consumer Cyclical,low,2026-07-30
+JJUNS,Jupiter Neurosciences Inc,Healthcare,low,2026-07-30
+BBJDX,Bluejay Diagnostics Inc,Healthcare,low,2026-07-30
+PPRZO,ParaZero Technologies Ltd,Industrials,low,2026-07-30
+SSTEM,Stem Inc,Utilities,low,2026-07-30
+MMSS,Maison Solutions Inc,Consumer Defensive,low,2026-07-30
+SSKHY,SK Hynix Inc ADR,Technology,low,2026-07-30
+YYYAI,AiRWA Inc,Technology,low,2026-07-30
+HHSBC,HSBC Holdings plc ADR,Financial,high,2026-07-30
+KKTOS,Kratos Defense & Security Solutions Inc,Industrials,low,2026-07-30
+SSNOW,Snowflake Inc,Technology,high,2026-07-30
+WWHLR,Wheeler Real Estate Investment Trust Inc,Real Estate,low,2026-07-30
+AAXTA,Axalta Coating Systems Ltd,Basic Materials,high,2026-07-30
+IIMCC,IM Cannabis Corp,Healthcare,low,2026-07-30
+IING,ING Groep NV ADR,Financial,high,2026-07-30
+IINO,Inovio Pharmaceuticals Inc,Healthcare,low,2026-07-30
+LLBGJ,Li Bang International Corp Inc,Industrials,low,2026-07-30
+SSBUX,Starbucks Corp,Consumer Cyclical,high,2026-07-30
+TTSLA,Tesla Inc,Consumer Cyclical,low,2026-07-30
