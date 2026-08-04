@@ -1,9 +1,4 @@
 code,name,sector,source,added_at
-FFBRX,Forte Biosciences Inc,Healthcare,high,2026-07-30
-FFCBM,First Carolina Financial Services Inc,Financial,low,2026-07-30
-FFLUX,Flux Power Holdings inc,Industrials,low,2026-07-30
-GGAUZ,Gauzy Ltd,Technology,low,2026-07-30
-GGV,Visionary Holdings Inc,Consumer Defensive,low,2026-07-30
 HHDRN,Hadron Energy Inc,Industrials,low,2026-07-30
 HHLI,Houlihan Lokey Inc,Financial,low,2026-07-30
 IIPEX,Inflection Point Acquisition Corp V,Financial,high,2026-07-30
@@ -250,13 +245,11 @@ SSEGG,Sports Entertainment Gaming Global Corp,Consumer Cyclical,low,2026-08-03
 SSMBK,SmartFinancial Inc,Financial,high,2026-08-03
 VVTIX,Virtuix Holdings Inc,Technology,low,2026-08-03
 EELPW,Elong Power Holding Ltd,Industrials,low,2026-08-03
-EEDBL,Edible Garden AG Inc,Consumer Defensive,low,2026-08-03
 CCSAI,Cloudastructure Inc,Technology,low,2026-08-03
 DDRH,Diamondrock Hospitality Co,Real Estate,high,2026-08-03
 FFIP,FTAI Infrastructure Inc,Industrials,low,2026-08-03
 HHTZ,Hertz Global Holdings Inc,Industrials,low,2026-08-03
 IINSW,International Seaways Inc,Energy,high,2026-08-03
-IIPW,iPower Inc,Consumer Cyclical,low,2026-08-03
 SSPRY,ARS Pharmaceuticals Inc,Healthcare,low,2026-08-03
 AAGM,Federal Agricultural Mortgage Corp,Financial,high,2026-08-03
 TTAOP,Taoping Inc,Technology,low,2026-08-03
@@ -275,7 +268,6 @@ EECO,Okeanis Eco Tankers Corp,Industrials,high,2026-08-03
 FFXNC,"First National Corp (Strasburg, VA)",Financial,high,2026-08-03
 MMBRX,Moleculin Biotech Inc,Healthcare,low,2026-08-03
 QQUAD,Quad/Graphics Inc,Industrials,high,2026-08-03
-YYYAI,AiRWA Inc,Technology,low,2026-08-03
 WWHLR,Wheeler Real Estate Investment Trust Inc,Real Estate,low,2026-08-03
 AAAMI,Acadian Asset Management Inc,Financial,high,2026-08-03
 AAEG,Aegon Ltd,Financial,high,2026-08-03
@@ -286,7 +278,6 @@ BBPOP,Popular Inc,Financial,high,2026-08-03
 DDAC,Danaos Corp,Industrials,high,2026-08-03
 EEA,Electronic Arts Inc,Communication Services,high,2026-08-03
 EENVA,Enova International Inc,Financial,high,2026-08-03
-GGNPX,Genprex Inc,Healthcare,low,2026-08-03
 HHBCP,Home Bancorp Inc,Financial,high,2026-08-03
 HHCTI,Healthcare Triangle Inc,Healthcare,low,2026-08-03
 IILMN,Illumina Inc,Healthcare,high,2026-08-03
@@ -298,7 +289,6 @@ NNEOG,Neogen Corp,Healthcare,high,2026-08-03
 PPKOH,Park-Ohio Holdings Corp,Industrials,high,2026-08-03
 SSHIP,Seanergy Maritime Holdings Corp,Industrials,high,2026-08-03
 SSTWD,Starwood Property Trust Inc,Real Estate,low,2026-08-03
-SSURG,Surgepays Inc,Communication Services,low,2026-08-03
 YYARW,Yarrow Bioscience Inc,Healthcare,high,2026-08-03
 SSNOW,Snowflake Inc,Technology,high,2026-08-03
 IING,ING Groep NV ADR,Financial,high,2026-08-03
@@ -353,13 +343,11 @@ HHAO,Haoxi Health Technology Ltd,Communication Services,low,2026-08-03
 VVEEA,Veea Inc,Technology,low,2026-08-03
 IITGR,Integer Holdings Corp,Healthcare,high,2026-08-03
 MMSGY,Masonglory Ltd,Industrials,low,2026-08-03
-UUTZ,Utz Brands Inc,Consumer Defensive,high,2026-08-03
 VVCIG,VCI Global Ltd,Industrials,low,2026-08-03
 AATKR,Atkore Inc,Industrials,high,2026-08-03
 CCYN,Cyngn Inc,Technology,low,2026-08-03
 DDOGZ,Dogness (International) Corp,Consumer Cyclical,low,2026-08-03
 GGME,Gamestop Corp,Consumer Cyclical,low,2026-08-03
-NNWG,NatWest Group Plc ADR,Financial,high,2026-08-03
 PPPBT,Purple Biotech Ltd ADR,Healthcare,low,2026-08-03
 PPWCM,PowerCompute Inc,Financial,low,2026-08-03
 AAAME,Atlantic American Corp,Financial,low,2026-08-03
@@ -499,3 +487,15 @@ WWT,WisdomTree Inc,Financial,high,2026-08-03
 WWTBA,West Bancorporation,Financial,high,2026-08-03
 XXIIIU,Churchill Capital Corp XIII,Financial,high,2026-08-03
 ZZD,Ziff Davis Inc,Communication Services,high,2026-08-03
+EEDBL,Edible Garden AG Inc,Consumer Defensive,low,2026-08-04
+IIPW,iPower Inc,Consumer Cyclical,low,2026-08-04
+YYYAI,AiRWA Inc,Technology,low,2026-08-04
+GGNPX,Genprex Inc,Healthcare,low,2026-08-04
+SSURG,Surgepays Inc,Communication Services,low,2026-08-04
+UUTZ,Utz Brands Inc,Consumer Defensive,high,2026-08-04
+NNWG,NatWest Group Plc ADR,Financial,high,2026-08-04
+BBLZE,Backblaze Inc,Technology,high,2026-08-04
+CCISS,C3is Inc,Industrials,low,2026-08-04
+QQNME,Quanome Technologies Inc,Industrials,high,2026-08-04
+SSUGP,SU Group Holdings Ltd,Industrials,low,2026-08-04
+TTNON,Tenon Medical Inc,Healthcare,low,2026-08-04
