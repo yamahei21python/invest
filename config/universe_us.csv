@@ -1,9 +1,4 @@
 code,name,sector,source,added_at
-EENVA,Enova International Inc,Financial,high,2026-08-05
-RRNTX,Rein Therapeutics Inc,Healthcare,low,2026-08-05
-XXHLD,TEN Holdings Inc,Communication Services,low,2026-08-05
-AATKR,Atkore Inc,Industrials,high,2026-08-05
-BBVS,Bioventus Inc,Healthcare,high,2026-08-05
 FFKWL,Franklin Wireless Corp,Technology,low,2026-08-05
 FFOSL,Fossil Group Inc,Consumer Cyclical,high,2026-08-05
 IIMAX,Imax Corp,Communication Services,high,2026-08-05
@@ -13,7 +8,6 @@ AADPT,Adaptive Biotechnologies Corp,Healthcare,high,2026-08-05
 BBLLN,Billiontoone Inc,Healthcare,high,2026-08-05
 AAME,Ametek Inc,Industrials,high,2026-08-05
 MMBX,MBX Biosciences Inc,Healthcare,high,2026-08-05
-NNET,Cloudflare Inc,Technology,high,2026-08-05
 SSLE,Super League Enterprise Inc,Communication Services,low,2026-08-05
 TTDAY,USA TODAY Co Inc,Communication Services,high,2026-08-05
 CCAC,Camden National Corp,Financial,high,2026-08-05
@@ -190,6 +184,7 @@ LLYG,Lloyds Banking Group plc ADR,Financial,high,2026-08-06
 NNVX,Novonix Limited ADR,Industrials,low,2026-08-06
 OOSCR,Oscar Health Inc,Healthcare,high,2026-08-06
 SSCNI,Scinai Immunotherapeutics Ltd ADR,Healthcare,low,2026-08-06
+NNET,Cloudflare Inc,Technology,high,2026-08-07
 BBRK-B,Berkshire Hathaway Inc,Financial,high,2026-08-07
 CCASS,Cass Information Systems Inc,Industrials,high,2026-08-07
 EECPG,Encore Capital Group Inc,Financial,high,2026-08-07
@@ -499,3 +494,8 @@ XXCH,XCHG Ltd ADR,Industrials,low,2026-08-07
 XXNCR,Xencor Inc,Healthcare,high,2026-08-07
 ZZGN,Ermenegildo Zegna NV,Consumer Cyclical,high,2026-08-07
 ZZJYL,Jin Medical International Ltd,Healthcare,low,2026-08-07
+AABNB,Airbnb Inc,Consumer Cyclical,high,2026-08-07
+BBAER,Bridger Aerospace Group Holdings Inc,Industrials,low,2026-08-07
+CCVRX,CVRx Inc,Healthcare,low,2026-08-07
+OORGO,Organogenesis Holdings Inc,Healthcare,low,2026-08-07
+TTTD,Trade Desk Inc,Communication Services,low,2026-08-07
