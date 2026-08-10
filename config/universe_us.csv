@@ -1,8 +1,4 @@
 code,name,sector,source,added_at
-NNOAH,Noah Holdings Ltd ADR,Financial,low,2026-08-05
-NNTB,Bank of N T Butterfield & Son Ltd,Financial,high,2026-08-05
-OOCAC,Ocean Capital Acquisition Corp,Financial,high,2026-08-05
-OOSPN,OneSpan Inc,Technology,high,2026-08-05
 PPDLB,Ponce Financial Group Inc,Financial,high,2026-08-05
 PPODD,Insulet Corp,Healthcare,low,2026-08-05
 PPROV,Provident Financial Holdings Inc,Financial,high,2026-08-05
@@ -61,9 +57,7 @@ NNAVN,Navan Inc,Technology,high,2026-08-07
 OORKA,Oruka Therapeutics Inc,Healthcare,high,2026-08-07
 TTX,Ternium SA ADR,Basic Materials,high,2026-08-07
 WWAFU,Wah Fu Education Group Ltd,Consumer Defensive,low,2026-08-07
-BBIAF,BioAffinity Technologies Inc,Healthcare,low,2026-08-07
 NNET,Cloudflare Inc,Technology,high,2026-08-07
-BBRK-B,Berkshire Hathaway Inc,Financial,high,2026-08-07
 CCASS,Cass Information Systems Inc,Industrials,high,2026-08-07
 EECPG,Encore Capital Group Inc,Financial,high,2026-08-07
 LLRHC,La Rosa Holdings Corp,Real Estate,low,2026-08-07
@@ -196,7 +190,6 @@ XXPEV,XPeng Inc ADR,Consumer Cyclical,low,2026-08-07
 YYYAI,AiRWA Inc,Technology,low,2026-08-07
 NNXTT,Next Technology Holding Inc,Technology,low,2026-08-07
 AAEG,Aegon Ltd,Financial,high,2026-08-07
-RRCON,Recon Technology Ltd,Energy,low,2026-08-07
 TTPET,Trio Petroleum Corp,Energy,low,2026-08-07
 VVIVK,Vivakor Inc,Energy,low,2026-08-07
 AAPP,Applovin Corp,Communication Services,low,2026-08-07
@@ -499,3 +492,10 @@ WWFF,WF Holding Ltd,Industrials,high,2026-08-07
 WWPP,WPP Plc ADR,Communication Services,high,2026-08-07
 YYJ,Yunji Inc ADR,Consumer Cyclical,high,2026-08-07
 ZZD,Ziff Davis Inc,Communication Services,high,2026-08-07
+BBIAF,BioAffinity Technologies Inc,Healthcare,low,2026-08-10
+BBRK-B,Berkshire Hathaway Inc,Financial,high,2026-08-10
+RRCON,Recon Technology Ltd,Energy,low,2026-08-10
+BBRFH,Barfresh Food Group Inc,Consumer Defensive,low,2026-08-10
+FFKWL,Franklin Wireless Corp,Technology,low,2026-08-10
+IIPHA,Innate Pharma ADR,Healthcare,high,2026-08-10
+JJWEL,Jowell Global Ltd,Consumer Cyclical,high,2026-08-10
