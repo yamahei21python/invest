@@ -1,6 +1,4 @@
 code,name,sector,source,added_at
-WWBS,Webster Financial Corp,Financial,high,2026-08-07
-AAIR,AAR Corp,Industrials,high,2026-08-07
 AANDG,Andersen Group Inc,Consumer Cyclical,high,2026-08-07
 BBNRG,Brenmiller Energy Ltd,Utilities,low,2026-08-07
 EEQBK,Equity Bancshares Inc,Financial,high,2026-08-07
@@ -91,7 +89,6 @@ EET,Energy Transfer LP,Energy,high,2026-08-07
 EEXYN,Exyn Technologies Inc,Technology,low,2026-08-07
 FFA,First Advantage Corp,Industrials,high,2026-08-07
 FFCBC,First Community Bankshares Inc,Financial,high,2026-08-07
-FFF,Futurefuel Corp,Basic Materials,high,2026-08-07
 FFTDR,Frontdoor Inc,Consumer Cyclical,high,2026-08-07
 FFVN,Future Vision II Acquisition Corp,Financial,high,2026-08-07
 GGCT,GigaCloud Technology Inc,Technology,high,2026-08-07
@@ -278,11 +275,9 @@ TTX,Ternium SA ADR,Basic Materials,high,2026-08-10
 LLRHC,La Rosa Holdings Corp,Real Estate,low,2026-08-10
 HHNVR,Hanover Bancorp Inc,Financial,high,2026-08-10
 RREPL,Replimune Group Inc,Healthcare,high,2026-08-10
-TTOPP,Toppoint Holdings Inc,Industrials,low,2026-08-10
 VVCTR,Victory Capital Holdings Inc,Financial,high,2026-08-10
 AADIG,ADI Global Distribution Inc,Technology,high,2026-08-10
 AAHCO,AdaptHealth Corp,Healthcare,low,2026-08-10
-BBAC,Bank Of America Corp,Financial,high,2026-08-10
 HHVT,Haverty Furniture Cos. Inc,Consumer Cyclical,high,2026-08-10
 YYSS,York Space Systems Inc,Industrials,low,2026-08-10
 WWHD,Cactus Inc,Energy,high,2026-08-10
@@ -404,7 +399,6 @@ TTWLO,Twilio Inc,Technology,high,2026-08-10
 TTXG,10x Genomics Inc,Healthcare,high,2026-08-10
 BBIAF,BioAffinity Technologies Inc,Healthcare,low,2026-08-10
 BBRK-B,Berkshire Hathaway Inc,Financial,high,2026-08-10
-RRCON,Recon Technology Ltd,Energy,low,2026-08-10
 BBRFH,Barfresh Food Group Inc,Consumer Defensive,low,2026-08-10
 FFKWL,Franklin Wireless Corp,Technology,low,2026-08-10
 IIPHA,Innate Pharma ADR,Healthcare,high,2026-08-10
@@ -471,7 +465,6 @@ NNTAP,Netapp Inc,Technology,high,2026-08-10
 NNTB,Bank of N T Butterfield & Son Ltd,Financial,high,2026-08-10
 OOI,O-I Glass Inc,Consumer Cyclical,low,2026-08-10
 PP,Everpure Inc,Technology,high,2026-08-10
-PPANW,Palo Alto Networks Inc,Technology,high,2026-08-10
 PPARA,Banzai International Inc,Technology,low,2026-08-10
 PPBLS,Parabilis Medicines Inc,Healthcare,high,2026-08-10
 PPCLA,PicoCELA Inc ADR,Communication Services,high,2026-08-10
@@ -499,3 +492,10 @@ VVREX,Varex Imaging Corp,Healthcare,high,2026-08-10
 VVRTX,Vertex Pharmaceuticals Inc,Healthcare,high,2026-08-10
 YYMT,Yimutian Inc ADR,Technology,low,2026-08-10
 ZZTS,Zoetis Inc,Healthcare,low,2026-08-10
+FFF,Futurefuel Corp,Basic Materials,high,2026-08-11
+TTOPP,Toppoint Holdings Inc,Industrials,low,2026-08-11
+BBAC,Bank Of America Corp,Financial,high,2026-08-11
+RRCON,Recon Technology Ltd,Energy,low,2026-08-11
+PPANW,Palo Alto Networks Inc,Technology,high,2026-08-11
+GGETY,Getty Images Holdings Inc,Communication Services,low,2026-08-11
+VVEEA,Veea Inc,Technology,low,2026-08-11
