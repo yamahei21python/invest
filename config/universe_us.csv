@@ -1,8 +1,4 @@
 code,name,sector,source,added_at
-PPH,Parker-Hannifin Corp,Industrials,high,2026-08-07
-PPHGE,BiomX Inc,Industrials,low,2026-08-07
-PPNC,PNC Financial Services Group Inc,Financial,high,2026-08-07
-PPPBT,Purple Biotech Ltd ADR,Healthcare,low,2026-08-07
 PPRAX,Praxis Precision Medicines Inc,Healthcare,high,2026-08-07
 PPRI,Primerica Inc,Financial,high,2026-08-07
 RRBCAA,Republic Bancorp Inc (KY),Financial,high,2026-08-07
@@ -112,7 +108,6 @@ TTWST,Twist Bioscience Corp,Healthcare,high,2026-08-10
 PPGEN,Precigen Inc,Healthcare,high,2026-08-10
 CCRD-B,Crawford & Co,Financial,high,2026-08-10
 NNAVN,Navan Inc,Technology,high,2026-08-10
-LLRHC,La Rosa Holdings Corp,Real Estate,low,2026-08-10
 HHNVR,Hanover Bancorp Inc,Financial,high,2026-08-10
 AAHCO,AdaptHealth Corp,Healthcare,low,2026-08-10
 HHVT,Haverty Furniture Cos. Inc,Consumer Cyclical,high,2026-08-10
@@ -237,7 +232,6 @@ AALNT,Allient Inc,Technology,high,2026-08-11
 CCAH,Cardinal Health Inc,Healthcare,high,2026-08-11
 DDFSC,DEFSEC Technologies Inc,Industrials,low,2026-08-11
 EET,Energy Transfer LP,Energy,high,2026-08-11
-KKIDZ,KIDZ AI Inc,Consumer Defensive,low,2026-08-11
 OOLOX,Olenox Industries Inc,Industrials,low,2026-08-11
 RRAPP,Rapport Therapeutics Inc,Healthcare,high,2026-08-11
 RRBA,RB Global Inc,Industrials,low,2026-08-11
@@ -261,7 +255,6 @@ SSMHI,SEACOR Marine Holdings Inc,Industrials,high,2026-08-11
 SSSAC,SPACSphere Acquisition Corp,Financial,high,2026-08-11
 TTRNS,Transcat Inc,Industrials,high,2026-08-11
 RRS,Reliance Inc,Basic Materials,high,2026-08-11
-SS,SentinelOne Inc,Technology,high,2026-08-11
 BBIO,Bio-Rad Laboratories Inc,Healthcare,high,2026-08-11
 OORKA,Oruka Therapeutics Inc,Healthcare,high,2026-08-11
 TTX,Ternium SA ADR,Basic Materials,high,2026-08-11
@@ -362,7 +355,6 @@ PP,Everpure Inc,Technology,high,2026-08-11
 PPARA,Banzai International Inc,Technology,low,2026-08-11
 PPBLS,Parabilis Medicines Inc,Healthcare,high,2026-08-11
 PPMCB,PharmaCyte Biotech Inc,Healthcare,low,2026-08-11
-SSLXN,Silexion Therapeutics Corp,Healthcare,low,2026-08-11
 SSMTK,SmartKem Inc,Technology,low,2026-08-11
 TTGT,Target Corp,Consumer Defensive,high,2026-08-11
 TTKNO,Alpha Teknova Inc,Healthcare,high,2026-08-11
@@ -370,11 +362,9 @@ TTP,Ticketplus Ltd,Technology,high,2026-08-11
 TTRIN,Trinity Capital Inc,Financial,high,2026-08-11
 UUVV,Universal Corp,Consumer Defensive,low,2026-08-11
 VVREX,Varex Imaging Corp,Healthcare,high,2026-08-11
-YYMT,Yimutian Inc ADR,Technology,low,2026-08-11
 FFF,Futurefuel Corp,Basic Materials,high,2026-08-11
 TTOPP,Toppoint Holdings Inc,Industrials,low,2026-08-11
 BBAC,Bank Of America Corp,Financial,high,2026-08-11
-RRCON,Recon Technology Ltd,Energy,low,2026-08-11
 PPANW,Palo Alto Networks Inc,Technology,high,2026-08-11
 GGETY,Getty Images Holdings Inc,Communication Services,low,2026-08-11
 VVEEA,Veea Inc,Technology,low,2026-08-11
@@ -424,7 +414,6 @@ GGEO,Geo Group Inc,Industrials,high,2026-08-11
 GGHG,GreenTree Hospitality Group Ltd ADR,Consumer Cyclical,low,2026-08-11
 GGIC,Global Industrial Co,Industrials,high,2026-08-11
 GGIW,GigCapital8 Corp,Financial,high,2026-08-11
-GGLND,Greenland Energy Co,Energy,low,2026-08-11
 GGOGO,Gogo Inc,Communication Services,low,2026-08-11
 GGYGY,Game Your Game Inc,Technology,low,2026-08-11
 HHAE,Haemonetics Corp,Healthcare,high,2026-08-11
@@ -481,7 +470,6 @@ TTIMB,TIM SA ADR,Communication Services,low,2026-08-11
 TTISI,Team Inc,Industrials,high,2026-08-11
 TTRAX,First Tracks Biotherapeutics Inc,Healthcare,high,2026-08-11
 TTTEC,TTEC Holdings Inc,Technology,low,2026-08-11
-UUZX,Linkage Global Inc,Consumer Cyclical,low,2026-08-11
 VVLO,Valero Energy Corp,Energy,high,2026-08-11
 VVNME,Vendome Acquisition Corp I,Financial,high,2026-08-11
 VVNRX,VolitionRX Ltd,Healthcare,low,2026-08-11
@@ -499,3 +487,15 @@ XXTNT,Xtant Medical Holdings Inc,Healthcare,low,2026-08-11
 ZZBRA,Zebra Technologies Corp,Technology,high,2026-08-11
 ZZETA,Zeta Global Holdings Corp,Technology,high,2026-08-11
 ZZONE,CleanCore Solutions Inc,Industrials,low,2026-08-11
+LLRHC,La Rosa Holdings Corp,Real Estate,low,2026-08-12
+KKIDZ,KIDZ AI Inc,Consumer Defensive,low,2026-08-12
+SS,SentinelOne Inc,Technology,high,2026-08-12
+SSLXN,Silexion Therapeutics Corp,Healthcare,low,2026-08-12
+YYMT,Yimutian Inc ADR,Technology,low,2026-08-12
+RRCON,Recon Technology Ltd,Energy,low,2026-08-12
+GGLND,Greenland Energy Co,Energy,low,2026-08-12
+UUZX,Linkage Global Inc,Consumer Cyclical,low,2026-08-12
+CCCEL,Cryo-Cell International Inc,Healthcare,high,2026-08-12
+CCTW,CTW,Communication Services,high,2026-08-12
+PPETZ,TDH Holdings Inc,Real Estate,high,2026-08-12
+SSILO,SILO Pharma Inc,Healthcare,low,2026-08-12
