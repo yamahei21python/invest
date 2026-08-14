@@ -1,10 +1,4 @@
 code,name,sector,source,added_at
-FFF,Futurefuel Corp,Basic Materials,high,2026-08-11
-TTOPP,Toppoint Holdings Inc,Industrials,low,2026-08-11
-GGETY,Getty Images Holdings Inc,Communication Services,low,2026-08-11
-AAACB,Artius II Acquisition Inc,Financial,high,2026-08-11
-AABEO,Abeona Therapeutics Inc,Healthcare,high,2026-08-11
-AAIXC,AIxCrypto Holdings Inc,Technology,low,2026-08-11
 AALMR,Alamar Biosciences Inc,Healthcare,high,2026-08-11
 AARKR,Ark Restaurants Corp,Consumer Cyclical,low,2026-08-11
 AARMK,Aramark,Industrials,high,2026-08-11
@@ -238,7 +232,6 @@ MMLR,Miller Industries Inc,Consumer Cyclical,high,2026-08-13
 BBTCT,BTC Digital Ltd,Technology,low,2026-08-13
 SSXTC,China SXT Pharmaceuticals Inc,Healthcare,low,2026-08-13
 IIPHA,Innate Pharma ADR,Healthcare,high,2026-08-13
-FFRGT,Freight Technologies Inc,Technology,low,2026-08-13
 LLOOP,Loop Industries Inc,Basic Materials,low,2026-08-13
 NNTAP,Netapp Inc,Technology,high,2026-08-13
 OOI,O-I Glass Inc,Consumer Cyclical,low,2026-08-13
@@ -364,8 +357,6 @@ TTHC,Tenet Healthcare Corp,Healthcare,high,2026-08-13
 TTWG,Top Wealth Group Holding Ltd,Consumer Defensive,low,2026-08-13
 TTXRH,Texas Roadhouse Inc,Consumer Cyclical,high,2026-08-13
 UUNTY,Unity Bancorp Inc,Financial,high,2026-08-13
-YYYAI,AiRWA Inc,Technology,low,2026-08-13
-FFGL,Founder Group Ltd,Industrials,low,2026-08-13
 MMAKO,Mako Mining Corp,Basic Materials,high,2026-08-13
 AABCL,AbCellera Biologics Inc,Healthcare,high,2026-08-13
 BBAC,Bank Of America Corp,Financial,high,2026-08-13
@@ -400,7 +391,6 @@ BBNS,Bank Of Nova Scotia,Financial,high,2026-08-13
 BBRN,Barnwell Industries Inc,Energy,low,2026-08-13
 BBSEM,BioStem Technologies Inc,Healthcare,low,2026-08-13
 BBTGO,BitGo Holdings Inc,Financial,low,2026-08-13
-BBTTC,Black Titan Corp,Technology,low,2026-08-13
 CCADL,Candel Therapeutics Inc,Healthcare,high,2026-08-13
 CCASS,Cass Information Systems Inc,Industrials,high,2026-08-13
 CCATY,Cathay General Bancorp,Financial,high,2026-08-13
@@ -429,7 +419,6 @@ FFRD,Friedman Industries Inc,Basic Materials,high,2026-08-13
 FFRST,Primis Financial Corp,Financial,high,2026-08-13
 GGPI,Group 1 Automotive Inc,Consumer Cyclical,low,2026-08-13
 GGPN,Global Payments Inc,Technology,high,2026-08-13
-GGPUS,Hyperscale Data Inc,Industrials,low,2026-08-13
 HHBCP,Home Bancorp Inc,Financial,high,2026-08-13
 HHBT,HBT Financial Inc,Financial,high,2026-08-13
 HHELP,Helus Pharma Inc,Healthcare,high,2026-08-13
@@ -499,3 +488,14 @@ XXCUR,Exicure Inc,Healthcare,low,2026-08-13
 XXHG,XChange Tec.Inc ADR,Financial,high,2026-08-13
 XXIIIU,Churchill Capital Corp XIII,Financial,high,2026-08-13
 XXPEV,XPeng Inc ADR,Consumer Cyclical,low,2026-08-13
+FFRGT,Freight Technologies Inc,Technology,low,2026-08-14
+YYYAI,AiRWA Inc,Technology,low,2026-08-14
+FFGL,Founder Group Ltd,Industrials,low,2026-08-14
+BBTTC,Black Titan Corp,Technology,low,2026-08-14
+GGPUS,Hyperscale Data Inc,Industrials,low,2026-08-14
+CCLDI,Calidi Biotherapeutics Inc,Healthcare,low,2026-08-14
+DDAAQ,Digital Asset Acquisition Corp,Financial,high,2026-08-14
+IINV,Innventure Inc,Financial,low,2026-08-14
+MMVIS,Microvision Inc,Technology,low,2026-08-14
+WWVVI,Willamette Valley Vineyard Inc,Consumer Defensive,low,2026-08-14
+YYSS,York Space Systems Inc,Industrials,low,2026-08-14
