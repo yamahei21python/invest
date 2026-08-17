@@ -1,5 +1,4 @@
 code,name,sector,source,added_at
-XXTNT,Xtant Medical Holdings Inc,Healthcare,low,2026-08-12
 ZZBRA,Zebra Technologies Corp,Technology,high,2026-08-12
 ZZETA,Zeta Global Holdings Corp,Technology,high,2026-08-12
 ZZONE,CleanCore Solutions Inc,Industrials,low,2026-08-12
@@ -385,7 +384,6 @@ WWSBF,Waterstone Financial Inc,Financial,high,2026-08-14
 FFRGT,Freight Technologies Inc,Technology,low,2026-08-14
 YYYAI,AiRWA Inc,Technology,low,2026-08-14
 FFGL,Founder Group Ltd,Industrials,low,2026-08-14
-BBTTC,Black Titan Corp,Technology,low,2026-08-14
 GGPUS,Hyperscale Data Inc,Industrials,low,2026-08-14
 CCLDI,Calidi Biotherapeutics Inc,Healthcare,low,2026-08-14
 DDAAQ,Digital Asset Acquisition Corp,Financial,high,2026-08-14
@@ -434,7 +432,6 @@ FFBNC,First Bancorp,Financial,high,2026-08-14
 FFDSB,Fifth District Bancorp Inc,Financial,high,2026-08-14
 FFMST,Foremost Clean Energy Ltd,Basic Materials,low,2026-08-14
 FFTI,TechnipFMC plc,Energy,high,2026-08-14
-GGIPR,Generation Income Properties Inc,Real Estate,low,2026-08-14
 GGPMT,Granite Point Mortgage Trust Inc,Real Estate,low,2026-08-14
 HHHS,Harte-Hanks Inc,Industrials,high,2026-08-14
 HHOPE,Hope Bancorp Inc,Financial,high,2026-08-14
@@ -499,3 +496,6 @@ WWASH,Washington Trust Bancorp Inc,Financial,high,2026-08-14
 WWHLR,Wheeler Real Estate Investment Trust Inc,Real Estate,low,2026-08-14
 XXPRO,Expro Ltd,Energy,high,2026-08-14
 ZZNB,Zeta Network Group,Communication Services,low,2026-08-14
+BBTTC,Black Titan Corp,Technology,low,2026-08-17
+GGIPR,Generation Income Properties Inc,Real Estate,low,2026-08-17
+MMNSO,MINISO Group Holding Ltd ADR,Consumer Cyclical,low,2026-08-17
