@@ -1,6 +1,4 @@
 code,name,sector,source,added_at
-PPLCIU,Pelican Acquisition II Corp,Financial,high,2026-08-13
-SSBFG,SB Financial Group Inc,Financial,high,2026-08-13
 SSNYR,Synergy CHC Corp,Healthcare,low,2026-08-13
 SSPHR,Sphere Entertainment Co,Communication Services,high,2026-08-13
 TTHC,Tenet Healthcare Corp,Healthcare,high,2026-08-13
@@ -144,7 +142,6 @@ SSFBS,ServisFirst Bancshares Inc,Financial,high,2026-08-14
 SSNWV,Sanuwave Health Inc,Healthcare,low,2026-08-14
 SSRG,Seritage Growth Properties,Real Estate,low,2026-08-14
 TTBBB,BBB Foods Inc,Consumer Defensive,high,2026-08-14
-VVOGX,Vogenx Inc,Healthcare,high,2026-08-14
 WWSBC,Wesbanco Inc,Financial,high,2026-08-14
 WWSBF,Waterstone Financial Inc,Financial,high,2026-08-14
 YYYAI,AiRWA Inc,Technology,low,2026-08-14
@@ -298,7 +295,6 @@ SSSB,SouthState Bank Corp,Financial,high,2026-08-17
 TTWG,Top Wealth Group Holding Ltd,Consumer Defensive,low,2026-08-17
 AABCL,AbCellera Biologics Inc,Healthcare,high,2026-08-17
 BBIOT,Instinct Bio Technical Company Holdings Inc,Consumer Defensive,low,2026-08-17
-CCISS,C3is Inc,Industrials,low,2026-08-17
 LLESL,Leslies Inc,Consumer Cyclical,low,2026-08-17
 AAVAH,Aveanna Healthcare Holdings Inc,Healthcare,high,2026-08-17
 BBDL,Flanigan's Enterprises Inc,Consumer Cyclical,high,2026-08-17
@@ -499,3 +495,7 @@ WWD,Walker & Dunlop Inc,Financial,low,2026-08-17
 WWFF,WF Holding Ltd,Industrials,high,2026-08-17
 XXCH,XCHG Ltd ADR,Industrials,low,2026-08-17
 ZZTS,Zoetis Inc,Healthcare,low,2026-08-17
+VVOGX,Vogenx Inc,Healthcare,high,2026-08-18
+CCISS,C3is Inc,Industrials,low,2026-08-18
+AAMLX,Amylyx Pharmaceuticals Inc,Healthcare,high,2026-08-18
+NNOMA,Nomadar Corp,Consumer Cyclical,low,2026-08-18
