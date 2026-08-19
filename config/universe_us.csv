@@ -1,7 +1,4 @@
 code,name,sector,source,added_at
-PPROK,ProKidney Corp,Healthcare,low,2026-08-14
-RRSKD,Riskified Ltd,Technology,high,2026-08-14
-UUNTY,Unity Bancorp Inc,Financial,high,2026-08-14
 CCAPS,Capstone Holding Corp,Basic Materials,low,2026-08-14
 AACHV,Achieve Life Sciences Inc,Healthcare,high,2026-08-14
 AARTNA,Artesian Resources Corp,Utilities,high,2026-08-14
@@ -450,7 +447,6 @@ IIPW,iPower Inc,Consumer Cyclical,low,2026-08-18
 IIZEA,IZEA Worldwide Inc,Communication Services,low,2026-08-18
 JJILL,J.Jill Inc,Consumer Cyclical,high,2026-08-18
 KKURA,Kura Oncology Inc,Healthcare,high,2026-08-18
-LLGCL,Lucas GC Ltd,Technology,low,2026-08-18
 LLII,Lennox International Inc,Industrials,low,2026-08-18
 LLOOP,Loop Industries Inc,Basic Materials,low,2026-08-18
 LLVO,LiveOne Inc,Communication Services,low,2026-08-18
@@ -499,3 +495,7 @@ WWATR,Air Water Ventures Ltd,Consumer Defensive,low,2026-08-18
 YYMT,Yimutian Inc ADR,Technology,low,2026-08-18
 ZZKIN,ZK International Group Co Ltd,Basic Materials,low,2026-08-18
 ZZSQR,Z Squared Inc,Technology,low,2026-08-18
+LLGCL,Lucas GC Ltd,Technology,low,2026-08-19
+CCOSM,Cosmos Health Inc,Healthcare,low,2026-08-19
+DDAIC,CID Holdco Inc,Technology,low,2026-08-19
+TTPET,Trio Petroleum Corp,Energy,low,2026-08-19
