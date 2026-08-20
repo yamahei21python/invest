@@ -1,6 +1,4 @@
 code,name,sector,source,added_at
-BBZAI,Blaize Holdings Inc,Technology,low,2026-08-17
-CCFG,Citizens Financial Group Inc,Financial,high,2026-08-17
 CCFR,Cullen Frost Bankers Inc,Financial,high,2026-08-17
 CCM,Canadian Imperial Bank Of Commerce,Financial,high,2026-08-17
 EECPG,Encore Capital Group Inc,Financial,high,2026-08-17
@@ -240,7 +238,6 @@ LLFTO,Liftoff Mobile Inc,Communication Services,low,2026-08-19
 MMTA,Metalla Royalty and Streaming Ltd,Basic Materials,high,2026-08-19
 NNRDY,Nerdy Inc,Technology,low,2026-08-19
 SSMTK,SmartKem Inc,Technology,low,2026-08-19
-AABCL,AbCellera Biologics Inc,Healthcare,high,2026-08-19
 CCADL,Candel Therapeutics Inc,Healthcare,high,2026-08-19
 CCRDL,Cardiol Therapeutics Inc,Healthcare,high,2026-08-19
 FFGL,Founder Group Ltd,Industrials,low,2026-08-19
@@ -320,7 +317,6 @@ DDAR,Darling Ingredients Inc,Consumer Defensive,high,2026-08-19
 EETON,Eton Pharmaceuticals Inc,Healthcare,high,2026-08-19
 GGPMT,Granite Point Mortgage Trust Inc,Real Estate,low,2026-08-19
 HHTFL,Heartflow Inc,Healthcare,high,2026-08-19
-IIOVA,Iovance Biotherapeutics Inc,Healthcare,high,2026-08-19
 LLFT,Lument Finance Trust Inc,Real Estate,low,2026-08-19
 NNAT,Nordic American Tankers Ltd,Energy,high,2026-08-19
 OOBAI,Our Bond Inc,Technology,low,2026-08-19
@@ -361,7 +357,6 @@ CCLMT,Calumet Inc,Basic Materials,high,2026-08-19
 CCSPI,CSP Inc,Technology,low,2026-08-19
 CCZFS,Citizens Financial Services Inc,Financial,high,2026-08-19
 EEC,Ecopetrol SA ADR,Energy,high,2026-08-19
-EELAB,PMGC Holdings Inc,Healthcare,low,2026-08-19
 EET,Energy Transfer LP,Energy,high,2026-08-19
 FFFAI,Faraday Future Intelligent Electric Inc,Consumer Cyclical,low,2026-08-19
 FFRO,Frontline Plc,Energy,high,2026-08-19
@@ -499,3 +494,8 @@ WWHD,Cactus Inc,Energy,high,2026-08-19
 WWT,WisdomTree Inc,Financial,high,2026-08-19
 XXELB,Xcel Brands Inc,Consumer Cyclical,low,2026-08-19
 XXTERU,Karman Line Acquisition Corp,Financial,low,2026-08-19
+AABCL,AbCellera Biologics Inc,Healthcare,high,2026-08-20
+IIOVA,Iovance Biotherapeutics Inc,Healthcare,high,2026-08-20
+EELAB,PMGC Holdings Inc,Healthcare,low,2026-08-20
+OONFO,Onfolio Holdings Inc,Communication Services,low,2026-08-20
+SSURG,Surgepays Inc,Communication Services,low,2026-08-20
