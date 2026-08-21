@@ -1,8 +1,4 @@
 code,name,sector,source,added_at
-CCSAN,Cosan S.A ADR,Energy,low,2026-08-18
-WWES,Western Midstream Partners LP,Energy,high,2026-08-18
-RROL,Rollins Inc,Consumer Cyclical,low,2026-08-18
-SSCHW,Charles Schwab Corp,Financial,high,2026-08-18
 FFET,Forum Energy Technologies Inc,Energy,high,2026-08-18
 UUSNA,Usana Health Sciences Inc,Consumer Defensive,low,2026-08-18
 HHP,Helmerich & Payne Inc,Energy,high,2026-08-18
@@ -107,7 +103,6 @@ LLGL,LGL Group Inc,Technology,high,2026-08-19
 SSPTX,Seaport Therapeutics Inc,Healthcare,high,2026-08-19
 XXCH,XCHG Ltd ADR,Industrials,low,2026-08-19
 TTHC,Tenet Healthcare Corp,Healthcare,high,2026-08-19
-VVBIO,Valion Bio Inc,Healthcare,low,2026-08-19
 BBFRI,Biofrontera Inc,Healthcare,high,2026-08-19
 TTSBK,Timberland Bancorp Inc,Financial,high,2026-08-19
 PPAYS,PaySign Inc,Technology,high,2026-08-19
@@ -166,7 +161,6 @@ HHALO,Halozyme Therapeutics Inc,Healthcare,high,2026-08-19
 IIMUX,Immunic Inc,Healthcare,high,2026-08-19
 JJILL,J.Jill Inc,Consumer Cyclical,high,2026-08-19
 KKURA,Kura Oncology Inc,Healthcare,high,2026-08-19
-LLOOP,Loop Industries Inc,Basic Materials,low,2026-08-19
 NNRSN,NeuroSense Therapeutics Ltd,Healthcare,low,2026-08-19
 OOBIO,Orchestra BioMed Holdings Inc,Healthcare,high,2026-08-19
 PPK,Park Hotels & Resorts Inc,Real Estate,high,2026-08-19
@@ -268,7 +262,6 @@ IINSG,Inseego Corp,Technology,low,2026-08-20
 LLX,LexinFintech Holdings Ltd ADR,Financial,low,2026-08-20
 BBRFH,Barfresh Food Group Inc,Consumer Defensive,low,2026-08-20
 BBRSP,BrightSpire Capital Inc,Real Estate,low,2026-08-20
-GGYGY,Game Your Game Inc,Technology,low,2026-08-20
 IINSE,Inspired Entertainment Inc,Consumer Cyclical,low,2026-08-20
 LLAB,Standard BioTools Inc,Healthcare,low,2026-08-20
 PPZZA,Papa John's International Inc,Consumer Cyclical,low,2026-08-20
@@ -330,7 +323,6 @@ PPBLS,Parabilis Medicines Inc,Healthcare,high,2026-08-20
 XXNCR,Xencor Inc,Healthcare,high,2026-08-20
 PPSX,Phillips 66,Energy,high,2026-08-20
 AATRC,Atricure Inc,Healthcare,high,2026-08-20
-TTWG,Top Wealth Group Holding Ltd,Consumer Defensive,low,2026-08-20
 AAVAH,Aveanna Healthcare Holdings Inc,Healthcare,high,2026-08-20
 BBETR,Better Home & Finance Holding Co,Financial,low,2026-08-20
 TTNK,Teekay Tankers Ltd,Energy,high,2026-08-20
@@ -364,7 +356,6 @@ SSCTX,Scribe Therapeutics Inc,Healthcare,high,2026-08-20
 SSEIC,SEI Investments Co,Financial,high,2026-08-20
 SSM,SM Energy Co,Energy,high,2026-08-20
 YYMT,Yimutian Inc ADR,Technology,low,2026-08-20
-LLGCL,Lucas GC Ltd,Technology,low,2026-08-20
 TTPET,Trio Petroleum Corp,Energy,low,2026-08-20
 AAEON,AEON Biopharma Inc,Healthcare,low,2026-08-20
 AAWR,American States Water Co,Utilities,high,2026-08-20
@@ -403,7 +394,6 @@ UUGP,Ultrapar Participacoes SA ADR,Energy,high,2026-08-20
 AABCL,AbCellera Biologics Inc,Healthcare,high,2026-08-20
 IIOVA,Iovance Biotherapeutics Inc,Healthcare,high,2026-08-20
 EELAB,PMGC Holdings Inc,Healthcare,low,2026-08-20
-OONFO,Onfolio Holdings Inc,Communication Services,low,2026-08-20
 SSURG,Surgepays Inc,Communication Services,low,2026-08-20
 AAADX,Applied Aerospace & Defense Inc,Industrials,low,2026-08-20
 AADXN,Addex Therapeutics Ltd ADR,Healthcare,low,2026-08-20
@@ -411,7 +401,6 @@ AAPAC,StoneBridge Acquisition II Corp,Financial,high,2026-08-20
 AASLE,AerSale Corp,Industrials,low,2026-08-20
 BBBUC,Brookfield Business Corp,Industrials,low,2026-08-20
 BBGS,B&G Foods Inc,Consumer Defensive,low,2026-08-20
-BBHP,BHP Group Limited ADR,Basic Materials,high,2026-08-20
 BBOLD,Boundless Bio Inc,Healthcare,high,2026-08-20
 BBWXT,BWX Technologies Inc,Industrials,low,2026-08-20
 CCART,Maplebear Inc,Consumer Cyclical,high,2026-08-20
@@ -477,7 +466,6 @@ QQMLS,QumulusAI Inc,Technology,low,2026-08-20
 QQXO,QXO Inc,Industrials,low,2026-08-20
 RRADX,Radiopharm Theranostics Ltd ADR,Healthcare,low,2026-08-20
 RREF,Reformation Inc,Consumer Cyclical,low,2026-08-20
-RRFAI,RF Acquisition Corp II,Financial,high,2026-08-20
 RRNAZ,TransCode Therapeutics Inc,Healthcare,low,2026-08-20
 SSABA,Saba Capital Income & Opportunities Fund II,Financial,low,2026-08-20
 SSACH,Sachem Capital Corp,Real Estate,low,2026-08-20
@@ -499,3 +487,15 @@ WWTG,Wintergreen Acquisition Corp,Financial,high,2026-08-20
 XXAIR,Beyond Air Inc,Healthcare,low,2026-08-20
 YYORW,York Water Co,Utilities,high,2026-08-20
 ZZTG,Zenta Group Co Ltd,Industrials,low,2026-08-20
+VVBIO,Valion Bio Inc,Healthcare,low,2026-08-21
+LLOOP,Loop Industries Inc,Basic Materials,low,2026-08-21
+GGYGY,Game Your Game Inc,Technology,low,2026-08-21
+TTWG,Top Wealth Group Holding Ltd,Consumer Defensive,low,2026-08-21
+LLGCL,Lucas GC Ltd,Technology,low,2026-08-21
+OONFO,Onfolio Holdings Inc,Communication Services,low,2026-08-21
+BBHP,BHP Group Limited ADR,Basic Materials,high,2026-08-21
+RRFAI,RF Acquisition Corp II,Financial,high,2026-08-21
+BBCCQ,Bleichroeder Acquisition Corp III,Financial,high,2026-08-21
+FFCX,Freeport-McMoRan Inc,Basic Materials,high,2026-08-21
+IISPC,iSpecimen Inc,Healthcare,low,2026-08-21
+MMGN,Megan Holdings Ltd,Industrials,low,2026-08-21
