@@ -1,7 +1,4 @@
 code,name,sector,source,added_at
-MMYO,Myomo Inc,Healthcare,high,2026-08-19
-NNTRP,NextTrip Inc,Consumer Cyclical,low,2026-08-19
-GGETY,Getty Images Holdings Inc,Communication Services,low,2026-08-19
 HHNVR,Hanover Bancorp Inc,Financial,high,2026-08-19
 IIZM,Iczoom Group Inc,Technology,low,2026-08-19
 LLGL,LGL Group Inc,Technology,high,2026-08-19
@@ -170,7 +167,6 @@ CCRL,Charles River Laboratories International Inc,Healthcare,high,2026-08-20
 CCVE,Cenovus Energy Inc,Energy,high,2026-08-20
 EESAB,ESAB Corp,Industrials,low,2026-08-20
 IIEP,Icahn Enterprises L P,Energy,low,2026-08-20
-UUCL,Ucloudlink Group Inc ADR,Communication Services,low,2026-08-20
 EEC,Ecopetrol SA ADR,Energy,high,2026-08-20
 FFFAI,Faraday Future Intelligent Electric Inc,Consumer Cyclical,low,2026-08-20
 FFRSX,Foresight Autonomous Holdings Ltd ADR,Consumer Cyclical,low,2026-08-20
@@ -334,7 +330,6 @@ AAIXI,Xiao-I Corp ADR,Technology,low,2026-08-21
 EENLV,Enlivex Ltd,Healthcare,low,2026-08-21
 TTDW,Tidewater Inc,Energy,high,2026-08-21
 CCABO,Cable One Inc,Communication Services,low,2026-08-21
-CCHAI,Core AI Holdings Inc,Communication Services,low,2026-08-21
 CCVKD,Cadrenal Therapeutics Inc,Healthcare,low,2026-08-21
 NNUWE,Nuwellis Inc,Healthcare,low,2026-08-21
 XXNCR,Xencor Inc,Healthcare,high,2026-08-21
@@ -357,7 +352,6 @@ TTPET,Trio Petroleum Corp,Energy,low,2026-08-21
 BBDX,Becton Dickinson & Co,Healthcare,high,2026-08-21
 BBIO,Bio-Rad Laboratories Inc,Healthcare,high,2026-08-21
 CCGAU,Centerra Gold Inc,Basic Materials,high,2026-08-21
-FFLZH,Flash Sports & Media Holdings Inc,Communication Services,low,2026-08-21
 HHCTI,Healthcare Triangle Inc,Healthcare,low,2026-08-21
 IIMMX,Immix Biopharma Inc,Healthcare,high,2026-08-21
 KKSPI,Kaspi.kz JSC ADR,Technology,high,2026-08-21
@@ -401,7 +395,6 @@ SSSRM,SSR Mining Inc,Basic Materials,high,2026-08-21
 TTP,Ticketplus Ltd,Technology,high,2026-08-21
 VVIVK,Vivakor Inc,Energy,low,2026-08-21
 VVTIX,Virtuix Holdings Inc,Technology,low,2026-08-21
-WWB,Weibo Corp ADR,Communication Services,low,2026-08-21
 WWEX,WEX Inc,Technology,high,2026-08-21
 WWTG,Wintergreen Acquisition Corp,Financial,high,2026-08-21
 XXAIR,Beyond Air Inc,Healthcare,low,2026-08-21
@@ -410,9 +403,7 @@ VVBIO,Valion Bio Inc,Healthcare,low,2026-08-21
 LLOOP,Loop Industries Inc,Basic Materials,low,2026-08-21
 GGYGY,Game Your Game Inc,Technology,low,2026-08-21
 TTWG,Top Wealth Group Holding Ltd,Consumer Defensive,low,2026-08-21
-LLGCL,Lucas GC Ltd,Technology,low,2026-08-21
 OONFO,Onfolio Holdings Inc,Communication Services,low,2026-08-21
-BBHP,BHP Group Limited ADR,Basic Materials,high,2026-08-21
 RRFAI,RF Acquisition Corp II,Financial,high,2026-08-21
 BBCCQ,Bleichroeder Acquisition Corp III,Financial,low,2026-08-21
 FFCX,Freeport-McMoRan Inc,Basic Materials,high,2026-08-21
@@ -426,7 +417,6 @@ AAII,American Integrity Insurance Group Inc,Financial,high,2026-08-21
 AAPP,Applovin Corp,Communication Services,low,2026-08-21
 AARTL,Artelo Biosciences Inc,Healthcare,low,2026-08-21
 AASIC,Ategrity Specialty Insurance Company Holdings,Financial,high,2026-08-21
-BBBCQ,Bleichroeder Acquisition Corp II,Financial,low,2026-08-21
 BBGSI,Boyd Group Services Inc,Consumer Cyclical,low,2026-08-21
 CCAII,Collective Acquisition Corp II,Financial,high,2026-08-21
 CCARL,Carlsmed Inc,Healthcare,high,2026-08-21
@@ -499,3 +489,13 @@ TTVTX,Travere Therapeutics Inc,Healthcare,high,2026-08-21
 TTX,Ternium SA ADR,Basic Materials,high,2026-08-21
 VVIRT,Virtu Financial Inc,Financial,high,2026-08-21
 XXCUR,Exicure Inc,Healthcare,low,2026-08-21
+UUCL,Ucloudlink Group Inc ADR,Communication Services,low,2026-08-24
+CCHAI,Core AI Holdings Inc,Communication Services,low,2026-08-24
+FFLZH,Flash Sports & Media Holdings Inc,Communication Services,low,2026-08-24
+WWB,Weibo Corp ADR,Communication Services,low,2026-08-24
+LLGCL,Lucas GC Ltd,Technology,low,2026-08-24
+BBHP,BHP Group Limited ADR,Basic Materials,high,2026-08-24
+BBBCQ,Bleichroeder Acquisition Corp II,Financial,high,2026-08-24
+OOSPR,Osprey Acquisition Corp III,Financial,high,2026-08-24
+SSLXN,Silexion Therapeutics Corp,Healthcare,low,2026-08-24
+SSTRC,Strategy Inc - VR PRF PERPETUAL USD 100 - Ser A,Technology,high,2026-08-24
