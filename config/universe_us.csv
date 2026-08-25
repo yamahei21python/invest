@@ -1,8 +1,4 @@
 code,name,sector,source,added_at
-TTEVA,Teva- Pharmaceutical Industries Ltd ADR,Healthcare,high,2026-08-19
-TTHEO,BOA Acquisition Corp II,Financial,high,2026-08-19
-TTKLF,Tokyo Lifestyle Co Ltd ADR,Consumer Cyclical,low,2026-08-19
-TTOYO,TOYO Co Ltd,Technology,low,2026-08-19
 UURGN,UroGen Pharma Ltd,Healthcare,high,2026-08-19
 VVVOS,Vivos Therapeutics Inc,Healthcare,low,2026-08-19
 WWHD,Cactus Inc,Energy,high,2026-08-19
@@ -115,7 +111,6 @@ TTHCH,TH International Ltd,Consumer Cyclical,low,2026-08-20
 UUMH,UMH Properties Inc,Real Estate,high,2026-08-20
 WWAT,Waters Corp,Healthcare,high,2026-08-20
 ZZTG,Zenta Group Co Ltd,Industrials,low,2026-08-20
-WWHLR,Wheeler Real Estate Investment Trust Inc,Real Estate,low,2026-08-21
 AAXGN,Axogen Inc,Healthcare,high,2026-08-21
 CCHGA,Change Agents Corp,Real Estate,low,2026-08-21
 EEROK,EagleRock Land LLC,Energy,high,2026-08-21
@@ -150,7 +145,6 @@ MMTA,Metalla Royalty and Streaming Ltd,Basic Materials,high,2026-08-21
 CCP,Canadian Pacific Kansas City Limited,Industrials,high,2026-08-21
 AACIC,American Coastal Insurance Corp,Financial,low,2026-08-21
 LLPG,Dorian LPG Ltd,Energy,high,2026-08-21
-OOLOX,Olenox Industries Inc,Industrials,low,2026-08-21
 AAIXI,Xiao-I Corp ADR,Technology,low,2026-08-21
 EENLV,Enlivex Ltd,Healthcare,low,2026-08-21
 TTDW,Tidewater Inc,Energy,high,2026-08-21
@@ -362,7 +356,6 @@ PPAGP,Plains GP Holdings LP,Energy,high,2026-08-24
 PPRLD,Prelude Therapeutics Inc,Healthcare,high,2026-08-24
 RREF,Reformation Inc,Consumer Cyclical,low,2026-08-24
 SSSRM,SSR Mining Inc,Basic Materials,high,2026-08-24
-VVIVK,Vivakor Inc,Energy,low,2026-08-24
 WWEX,WEX Inc,Technology,high,2026-08-24
 XXAIR,Beyond Air Inc,Healthcare,low,2026-08-24
 YYORW,York Water Co,Utilities,high,2026-08-24
@@ -402,12 +395,9 @@ SSNWV,Sanuwave Health Inc,Healthcare,low,2026-08-24
 TTGB,Trekor Metals Ltd,Basic Materials,high,2026-08-24
 UUCL,Ucloudlink Group Inc ADR,Communication Services,low,2026-08-24
 CCHAI,Core AI Holdings Inc,Communication Services,low,2026-08-24
-FFLZH,Flash Sports & Media Holdings Inc,Communication Services,low,2026-08-24
 WWB,Weibo Corp ADR,Communication Services,low,2026-08-24
-LLGCL,Lucas GC Ltd,Technology,low,2026-08-24
 BBHP,BHP Group Limited ADR,Basic Materials,high,2026-08-24
 BBBCQ,Bleichroeder Acquisition Corp II,Financial,high,2026-08-24
-OOSPR,Osprey Acquisition Corp III,Financial,high,2026-08-24
 SSLXN,Silexion Therapeutics Corp,Healthcare,low,2026-08-24
 SSTRC,Strategy Inc - VR PRF PERPETUAL USD 100 - Ser A,Technology,high,2026-08-24
 AAEMD,Aethlon Medical Inc,Healthcare,low,2026-08-24
@@ -464,7 +454,6 @@ NNYC,American Strategic Investment Co,Real Estate,low,2026-08-24
 OOESX,Orion Energy Systems Inc,Industrials,high,2026-08-24
 OOLN,Olin Corp,Basic Materials,low,2026-08-24
 OOMC,Omnicom Group Inc,Communication Services,high,2026-08-24
-OOSRH,OSR Health Inc,Healthcare,low,2026-08-24
 PPAA,Plains All American Pipeline LP,Energy,high,2026-08-24
 PPFX,PhenixFIN Corp,Financial,high,2026-08-24
 PPLYX,Polaryx Therapeutics Inc,Healthcare,low,2026-08-24
@@ -498,4 +487,15 @@ VVHI,Valhi Inc,Basic Materials,high,2026-08-24
 VVWAV,VisionWave Holdings Inc,Industrials,low,2026-08-24
 WWDI,Western Asset Diversified Income Fund,Financial,low,2026-08-24
 WWKSP,Worksport Ltd,Consumer Cyclical,low,2026-08-24
-XXPEV,XPeng Inc ADR,Consumer Cyclical,low,2026-08-24
+WWHLR,Wheeler Real Estate Investment Trust Inc,Real Estate,low,2026-08-25
+OOLOX,Olenox Industries Inc,Industrials,low,2026-08-25
+VVIVK,Vivakor Inc,Energy,low,2026-08-25
+FFLZH,Flash Sports & Media Holdings Inc,Communication Services,low,2026-08-25
+LLGCL,Lucas GC Ltd,Technology,low,2026-08-25
+OOSPR,Osprey Acquisition Corp III,Financial,low,2026-08-25
+OOSRH,OSR Health Inc,Healthcare,low,2026-08-25
+XXPEV,XPeng Inc ADR,Consumer Cyclical,low,2026-08-25
+IISNR,Snow Rothschild Acquisition Corp,Financial,high,2026-08-25
+MMIAC,Meridian3 Industrials Acquisition Corp,Financial,high,2026-08-25
+OOTAI,Starlink AI Acquisition Corp,Financial,high,2026-08-25
+SSHFS,SHF Holdings Inc,Financial,low,2026-08-25
