@@ -1,9 +1,4 @@
 code,name,sector,source,added_at
-SSABA,Saba Capital Income & Opportunities Fund II,Financial,low,2026-08-20
-SSACH,Sachem Capital Corp,Real Estate,low,2026-08-20
-SSAGT,Sagtec Global Ltd,Technology,low,2026-08-20
-SSCSC,Scansource Inc,Technology,high,2026-08-20
-SSSM,Sono Group NV,Consumer Cyclical,low,2026-08-20
 SSTKS,ONE Group Hospitality Inc,Consumer Cyclical,low,2026-08-20
 TTHCH,TH International Ltd,Consumer Cyclical,low,2026-08-20
 WWAT,Waters Corp,Healthcare,high,2026-08-20
@@ -124,7 +119,6 @@ KKO,Coca-Cola Co,Consumer Defensive,high,2026-08-24
 MMASS,908 Devices Inc,Healthcare,high,2026-08-24
 OOSCR,Oscar Health Inc,Healthcare,high,2026-08-24
 PPBT,Permian Basin Royalty Trust,Energy,high,2026-08-24
-QQFIN,Qfin Holdings Inc ADR,Financial,low,2026-08-24
 NNFE,New Fortress Energy Inc,Energy,low,2026-08-24
 BBBVA,Banco Bilbao Vizcaya Argentaria SA ADR,Financial,high,2026-08-24
 DDUKU,Duke Energy Corp,Utilities,low,2026-08-24
@@ -232,7 +226,6 @@ TTMCR,Metals Royalty Co Inc,Basic Materials,low,2026-08-24
 TTRIN,Trinity Capital Inc,Financial,high,2026-08-24
 WWDI,Western Asset Diversified Income Fund,Financial,low,2026-08-24
 VVVOS,Vivos Therapeutics Inc,Healthcare,low,2026-08-25
-RRCON,Recon Technology Ltd,Energy,low,2026-08-25
 CCRDL,Cardiol Therapeutics Inc,Healthcare,high,2026-08-25
 FFGL,Founder Group Ltd,Industrials,low,2026-08-25
 CCRL,Charles River Laboratories International Inc,Healthcare,high,2026-08-25
@@ -499,3 +492,10 @@ XXXII,22nd Century Group Inc,Consumer Defensive,low,2026-08-25
 ZZCMD,Zhongchao Inc,Healthcare,low,2026-08-25
 ZZEO,Zeo Energy Corp,Technology,low,2026-08-25
 ZZYME,Zymeworks BC Inc,Healthcare,high,2026-08-25
+QQFIN,Qfin Holdings Inc ADR,Financial,low,2026-08-26
+RRCON,Recon Technology Ltd,Energy,low,2026-08-26
+BBDRX,Biodexa Pharmaceuticals Plc ADR,Healthcare,low,2026-08-26
+GGRML,Greenland Mines Ltd,Basic Materials,low,2026-08-26
+QQADR,QDRO Acquisition Corp,Financial,high,2026-08-26
+TTRGS,TRG Latin America Acquisitions Corp,Financial,high,2026-08-26
+YYYAI,AiRWA Inc,Technology,low,2026-08-26
