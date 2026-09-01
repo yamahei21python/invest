@@ -1,13 +1,4 @@
 code,name,sector,source,added_at
-LLIFE,Ethos Technologies Inc,Financial,high,2026-08-27
-SSOLV,Solventum Corp,Healthcare,high,2026-08-27
-SSRRK,Scholar Rock Holding Corp,Healthcare,high,2026-08-27
-SSXT,Sensient Technologies Corp,Basic Materials,high,2026-08-27
-TTREO,Tactical Resources Corp,Basic Materials,low,2026-08-27
-UUSIO,Usio Inc,Technology,high,2026-08-27
-VV,Visa Inc,Financial,high,2026-08-27
-AABVC,ABVC BioPharma Inc,Healthcare,low,2026-08-27
-AAESP,Aeon Acquisition I Corp,Financial,high,2026-08-27
 BBAK,Braskem SA ADR,Basic Materials,low,2026-08-27
 BBLZR,Trailblazer Acquisition Corp,Financial,high,2026-08-27
 BBNS,Bank Of Nova Scotia,Financial,high,2026-08-27
@@ -122,12 +113,10 @@ LLUCK,Lucky Strike Entertainment Corp,Consumer Cyclical,low,2026-08-28
 MMANH,Manhattan Associates Inc,Technology,high,2026-08-28
 MMKLY,McKinley Acquisition Corp,Financial,high,2026-08-28
 NNAVN,Navan Inc,Technology,high,2026-08-28
-OOKTA,Okta Inc,Technology,high,2026-08-28
 OOOMA,Ooma Inc,Technology,high,2026-08-28
 RRADX,Radiopharm Theranostics Ltd ADR,Healthcare,low,2026-08-28
 RRBRK,Rubrik Inc,Technology,high,2026-08-28
 RROL,Rollins Inc,Consumer Cyclical,low,2026-08-28
-RRTO,Rentokil Initial Plc ADR,Industrials,low,2026-08-28
 RRVMD,Revolution Medicines Inc,Healthcare,high,2026-08-28
 SSCATU,Southern Cross Acquisition II Corp,Financial,high,2026-08-28
 SSTT,State Street Corp,Financial,high,2026-08-28
@@ -146,7 +135,6 @@ SSNT,Senstar Technologies Corp,Industrials,low,2026-08-28
 EECOR,ElectroCore Inc,Healthcare,high,2026-08-28
 AATS,ATS Corp,Industrials,low,2026-08-29
 NNIQ,NIQ Global Intelligence plc,Technology,high,2026-08-29
-TTRUG,TruGolf Holdings Inc,Consumer Cyclical,low,2026-08-29
 SSHFS,SHF Holdings Inc,Financial,low,2026-08-29
 EEH,EHang Holdings Ltd ADR,Industrials,low,2026-08-29
 IIDT,IDT Corp,Communication Services,high,2026-08-29
@@ -173,7 +161,6 @@ NNEWP,New Pacific Metals Corp,Basic Materials,high,2026-08-29
 FFFAI,Faraday Future Intelligent Electric Inc,Consumer Cyclical,low,2026-08-29
 WWT,WisdomTree Inc,Financial,high,2026-08-29
 IIPW,iPower Inc,Consumer Cyclical,low,2026-08-29
-AANDG,Andersen Group Inc,Consumer Cyclical,high,2026-08-29
 FFBDT,First Breach Inc,Industrials,low,2026-08-29
 FFISN,Deep Fission Inc,Industrials,low,2026-08-29
 OOESX,Orion Energy Systems Inc,Industrials,high,2026-08-29
@@ -235,7 +222,6 @@ GGBFH,GBank Financial Holdings Inc,Financial,low,2026-08-29
 GGEN,Gen Digital Inc,Technology,high,2026-08-29
 HHTOO,Fusion Fuel Green Plc,Utilities,low,2026-08-29
 IIA,Innovative Solutions And Support Inc,Industrials,low,2026-08-29
-KKALA,Kala Bio Inc,Healthcare,low,2026-08-29
 KKFY,Korn Ferry,Industrials,high,2026-08-29
 KKNDI,Kandi Technologies Group Inc,Consumer Cyclical,low,2026-08-29
 MMAN,ManpowerGroup,Industrials,high,2026-08-29
@@ -262,6 +248,11 @@ NNSTS,NSTS Bancorp Inc,Financial,high,2026-08-29
 SSNSC,SunScout Holding Ltd,Technology,low,2026-08-29
 SSSAC,SPACSphere Acquisition Corp,Financial,high,2026-08-29
 YYDDL,One and one Green Technologies. Inc,Industrials,low,2026-08-29
+OOKTA,Okta Inc,Technology,high,2026-09-01
+RRTO,Rentokil Initial Plc ADR,Industrials,low,2026-09-01
+TTRUG,TruGolf Holdings Inc,Consumer Cyclical,low,2026-09-01
+AANDG,Andersen Group Inc,Consumer Cyclical,high,2026-09-01
+KKALA,Kala Bio Inc,Healthcare,low,2026-09-01
 AAIAI,AIAI Holdings Corp,Industrials,low,2026-09-01
 DDLHC,DLH Holdings Corp,Industrials,low,2026-09-01
 IINSE,Inspired Entertainment Inc,Consumer Cyclical,low,2026-09-01
@@ -499,3 +490,12 @@ XXCBE,X3 Acquisition Corp Ltd,Financial,high,2026-09-01
 XXIIIU,Churchill Capital Corp XIII,Financial,high,2026-09-01
 YYAAS,Youxin Technology Ltd,Technology,low,2026-09-01
 ZZSQR,Z Squared Inc,Technology,low,2026-09-01
+CCPOP,Pop Culture Group Co Ltd,Communication Services,low,2026-09-01
+CCUB,Lionheart Holdings,Financial,low,2026-09-01
+EELOG,Eastern International Ltd,Industrials,low,2026-09-01
+EET,Energy Transfer LP,Energy,high,2026-09-01
+HHALO,Halozyme Therapeutics Inc,Healthcare,high,2026-09-01
+HHKPD,Cellyan Biotechnology Co Ltd,Healthcare,low,2026-09-01
+PPMVP,PMV Pharmaceuticals Inc,Healthcare,low,2026-09-01
+QQXO,QXO Inc,Industrials,low,2026-09-01
+TTECH,Bio-Techne Corp,Healthcare,high,2026-09-01
