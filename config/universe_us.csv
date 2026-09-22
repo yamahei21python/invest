@@ -1,22 +1,4 @@
 code,name,sector,source,added_at
-MMNOV,Medicinova Inc,Healthcare,high,2026-09-17
-SSCNI,Scinai Immunotherapeutics Ltd ADR,Healthcare,low,2026-09-17
-BBILI,Bilibili Inc ADR,Communication Services,low,2026-09-17
-CCMBT,CMB.Tech NV,Energy,high,2026-09-17
-FFLNC,Fluence Energy Inc,Utilities,low,2026-09-17
-LLEN,Lennar Corp,Consumer Cyclical,low,2026-09-17
-MMGNI,Magnite Inc,Communication Services,high,2026-09-17
-MMWA,Mueller Water Products Inc,Industrials,low,2026-09-17
-TTRAX,First Tracks Biotherapeutics Inc,Healthcare,high,2026-09-17
-AABCL,AbCellera Biologics Inc,Healthcare,high,2026-09-17
-AAFRI,Forafric Global PLC,Consumer Defensive,high,2026-09-17
-AAMAC,AMR Resources Acquisition Corp,Financial,low,2026-09-17
-AAVTR,Avantor Inc,Healthcare,high,2026-09-17
-BBAER,Bridger Aerospace Group Holdings Inc,Industrials,low,2026-09-17
-CCATLU,Catalyst Acquisition Corp,Financial,high,2026-09-17
-CCCOI,Cogent Communications Holdings Inc,Communication Services,low,2026-09-17
-CCIA,Citizens Inc,Financial,low,2026-09-17
-CCIGI,Colliers International Group Inc,Real Estate,low,2026-09-17
 CCPNG,Coupang Inc,Consumer Cyclical,low,2026-09-17
 CCRH,CRH Plc,Basic Materials,low,2026-09-17
 EEDRY,EuroDry Ltd,Industrials,high,2026-09-17
@@ -176,7 +158,6 @@ AAEC,Anfield Energy Inc,Energy,low,2026-09-18
 AAGO,Assured Guaranty Ltd,Financial,low,2026-09-18
 AAIIA,AI Infrastructure Acquisition Corp,Financial,high,2026-09-18
 BBBUC,Brookfield Business Corp,Industrials,low,2026-09-18
-BBENF,Beneficient,Financial,low,2026-09-18
 BBOLT,Bolt Biotherapeutics Inc,Healthcare,low,2026-09-18
 CCMTG,Claros Mortgage Trust Inc,Real Estate,low,2026-09-18
 CCODX,Co-Diagnostics Inc,Healthcare,low,2026-09-18
@@ -232,6 +213,8 @@ PPATK,Patrick Industries Inc,Consumer Cyclical,low,2026-09-21
 WWYNN,Wynn Resorts Ltd,Consumer Cyclical,low,2026-09-21
 GGLPI,Gaming and Leisure Properties Inc,Real Estate,low,2026-09-21
 FFVRR,Fiverr International Ltd,Communication Services,low,2026-09-21
+CCCOI,Cogent Communications Holdings Inc,Communication Services,low,2026-09-22
+BBENF,Beneficient,Financial,low,2026-09-22
 FFBLA,FB Bancorp Inc,Financial,high,2026-09-22
 CCNSY,Cerenome Inc,Healthcare,low,2026-09-22
 LLENZ,LENZ Therapeutics Inc,Healthcare,low,2026-09-22
@@ -499,3 +482,20 @@ VVRAX,Virax Biolabs Group Ltd,Healthcare,low,2026-09-22
 VVRME,VerifyMe Inc,Industrials,high,2026-09-22
 WWH,Wyndham Hotels & Resorts Inc,Consumer Cyclical,low,2026-09-22
 XXEL,Xcel Energy Inc,Utilities,low,2026-09-22
+CCLDX,Celldex Therapeutics Inc,Healthcare,high,2026-09-22
+CCMPX,Compass Therapeutics Inc,Healthcare,low,2026-09-22
+CCRWD,Crowdstrike Holdings Inc,Technology,high,2026-09-22
+DDAVA,Endava plc ADR,Technology,low,2026-09-22
+DDBRG,DigitalBridge Group Inc,Financial,high,2026-09-22
+EESYN,EnerSyn Global Inc,Consumer Cyclical,high,2026-09-22
+FFTNT,Fortinet Inc,Technology,high,2026-09-22
+LLXEO,Lexeo Therapeutics Inc,Healthcare,low,2026-09-22
+OOKTA,Okta Inc,Technology,high,2026-09-22
+QQNME,Quanome Technologies Inc,Industrials,high,2026-09-22
+SSECZ,Securitize Corp,Technology,high,2026-09-22
+SSLXN,Silexion Therapeutics Corp,Healthcare,low,2026-09-22
+TTEAM,Atlassian Corp,Technology,high,2026-09-22
+TTOMZ,TOMI Environmental Solutions Inc,Industrials,low,2026-09-22
+UUTSI,UTStarcom Holdings Corp,Technology,low,2026-09-22
+VVKTX,Viking Therapeutics Inc,Healthcare,high,2026-09-22
+XXNDU,Xanadu Quantum Technologies Ltd,Technology,low,2026-09-22
