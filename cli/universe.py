@@ -52,7 +52,11 @@ def _ensure_existing_fundamentals(store: Any, universe_path: str) -> None:
         return
 
     universe = pl.read_csv(
-        universe_path, schema_overrides={"code": pl.String, "added_at": pl.String}
+        universe_path,
+        schema_overrides={
+            "code": pl.String, "name": pl.String, "sector": pl.String,
+            "source": pl.String, "added_at": pl.String,
+        },
     )
     if universe.is_empty():
         return

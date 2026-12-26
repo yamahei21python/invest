@@ -190,7 +190,11 @@ def load_strategy_context(
         return None
 
     universe = pl.read_csv(
-        universe_path, schema_overrides={"code": pl.String, "added_at": pl.String}
+        universe_path,
+        schema_overrides={
+            "code": pl.String, "name": pl.String, "sector": pl.String,
+            "source": pl.String, "added_at": pl.String,
+        },
     )
     if universe.is_empty():
         logger.error("%s ERROR: universe file is empty.", label)

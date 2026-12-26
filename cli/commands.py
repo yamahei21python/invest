@@ -120,7 +120,13 @@ def _fetch_universe_ohlcv(store: DataStore, data_cfg: dict, market: str, start: 
         if not Path(universe_path).exists():
             logger.error("  ERROR: universe file not found: %s", universe_path)
             return
-        universe = pl.read_csv(universe_path, schema_overrides={"code": pl.String, "added_at": pl.String})
+        universe = pl.read_csv(
+            universe_path,
+            schema_overrides={
+                "code": pl.String, "name": pl.String, "sector": pl.String,
+                "source": pl.String, "added_at": pl.String,
+            },
+        )
         if universe.is_empty():
             logger.error("  ERROR: universe file is empty")
             return
