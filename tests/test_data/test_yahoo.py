@@ -225,6 +225,24 @@ class TestUpdateUniverseOHLCV:
         mock_ticker.assert_called_with("AAA")
 
 
+class TestHistToPl:
+    def test_int_columns_cast_to_float(self) -> None:
+        """yfinanceがInt64を返してもFloat64に揃う（concat型不一致防止）"""
+        import pandas as pd
+
+        idx = pd.DatetimeIndex(pd.date_range("2024-12-25", periods=3, freq="D"), name="Date")
+        pdf = pd.DataFrame({
+            "Open": [1000, 1001, 1002],
+            "High": [1010, 1011, 1012],
+            "Low": [990, 991, 992],
+            "Close": [1005, 1006, 1007],
+            "Volume": [1000000, 1100000, 1200000],
+        }, index=idx)
+        out = YahooFetcher._hist_to_pl(pdf, "AAPL")
+        for col in ("Open", "High", "Low", "Close", "Volume"):
+            assert out.schema[col] == pl.Float64
+
+
 class TestGetOHLCV:
     def test_fetch(self, fetcher: YahooFetcher) -> None:
         """実際に7203.Tを短期間取得"""

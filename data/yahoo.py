@@ -55,10 +55,14 @@ class YahooFetcher:
         """
         pdf = hist.reset_index()
         df = pl.from_pandas(pdf)
-        return df.with_columns([
+        df = df.with_columns([
             pl.col("Date").cast(pl.Date),
             pl.lit(symbol).alias("symbol"),
-        ]).select(["Date", "symbol", "Open", "High", "Low", "Close", "Volume"])
+        ])
+        # yfinanceは銘柄・日によってVolume等がInt64になるためFloat64に揃える
+        for col in ("Open", "High", "Low", "Close", "Volume"):
+            df = df.with_columns(pl.col(col).cast(pl.Float64))
+        return df.select(["Date", "symbol", "Open", "High", "Low", "Close", "Volume"])
 
     def _needs_backfill(self, symbol: str, start_dt: datetime.date) -> bool:
         """指定期間のbackfill要否判定。
