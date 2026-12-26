@@ -70,7 +70,8 @@ class DataStore:
         path = self._parquet_path(source)
         if path.exists():
             existing = pl.read_parquet(path)
-            df = pl.concat([existing, df], how="vertical")
+            # 既存parquetのInt64列と新規Float64列の混在を許容（Float64へ昇格）
+            df = pl.concat([existing, df], how="vertical_relaxed")
         # VI等は symbol 列なし。Date+symbol または Date 単独で dedup
         if "symbol" in df.columns:
             df = df.unique(subset=["Date", "symbol"], keep="last")

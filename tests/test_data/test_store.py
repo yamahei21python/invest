@@ -137,6 +137,28 @@ class TestGetOHLCVBatch:
         assert result.is_empty()
 
 
+class TestMixedNumericTypes:
+    def test_int_parquet_and_float_upsert(self, store: DataStore) -> None:
+        """既存Int64(Volume) + 新規Float64 をconcatしても壊れない"""
+        import datetime as dt
+
+        old = pl.DataFrame({
+            "Date": [dt.date(2024, 1, 15)],
+            "symbol": ["7203.T"],
+            "Open": [1000.0], "High": [1010.0], "Low": [990.0], "Close": [1005.0],
+            "Volume": [1_000_000],  # Int64
+        })
+        store.save("yahoo", old)
+        new = old.with_columns(
+            pl.lit(dt.date(2024, 1, 16)).alias("Date"),
+            pl.col("Volume").cast(pl.Float64),
+        )
+        store.save("yahoo", new)
+        out = store.get_ohlcv("yahoo", "7203.T", "2024-01-15", "2024-01-16")
+        assert out is not None and out.shape[0] == 2
+        assert out.schema["Volume"] == pl.Float64
+
+
 class TestFundamentals:
     def test_save_and_get(self, store: DataStore) -> None:
         df = pl.DataFrame({
