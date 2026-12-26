@@ -25,7 +25,12 @@ permissions:
 
 jobs:
   fetch-jp:
-    if: ${{ github.event.inputs.market == 'jp' || github.event.inputs.market == 'both' || github.event.inputs.market == '' }}
+    # schedule は 16:30 JST の cron のみ JP を実行（US用 cron では skip）
+    if: >-
+      ${{
+        (github.event_name != 'schedule' || github.event.schedule == '30 7 * * 1-5') &&
+        (github.event.inputs.market == 'jp' || github.event.inputs.market == 'both' || github.event.inputs.market == '')
+      }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -75,7 +80,13 @@ jobs:
 
   fetch-us:
     needs: fetch-jp
-    if: ${{ always() && (github.event.inputs.market == 'us' || github.event.inputs.market == 'both' || github.event.inputs.market == '') }}
+    # schedule は 06:00 JST の cron のみ US を実行（JP用 cron では skip）
+    if: >-
+      ${{
+        always() &&
+        (github.event_name != 'schedule' || github.event.schedule == '0 21 * * 1-5') &&
+        (github.event.inputs.market == 'us' || github.event.inputs.market == 'both' || github.event.inputs.market == '')
+      }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -116,9 +127,9 @@ jobs:
       # Release更新（US版Parquet）
       - name: Upload US data release
         run: |
-          # data-latest に既存JP版Parquetがあれば残す
-          gh release download data-latest \
-            --pattern '*.parquet' --dir data/store --clobber || true
+          # data/store は Restore previous US data でJP+USを復元済み。
+          # ここで再ダウンロードすると US データを JP 版で上書きしてしまうのでしない。
+          ls -la data/store/*.parquet
           gh release delete data-latest --yes --cleanup-tag || true
           gh release create data-latest \
             data/store/*.parquet \

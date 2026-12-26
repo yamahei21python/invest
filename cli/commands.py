@@ -129,31 +129,18 @@ def _fetch_universe_ohlcv(store: DataStore, data_cfg: dict, market: str, start: 
     from data.yahoo import YahooFetcher
     yf = YahooFetcher(store, data_cfg)
 
-    success = 0
-    api_count = 0
-    failed: list[str] = []
-    start_dt = datetime.date.fromisoformat(start)
-    for i, sym in enumerate(symbols):
-        logger.info("[%d/%d] %s...", i + 1, len(symbols), sym)
-        try:
-            needs_api = yf._needs_backfill(sym, start_dt)
-            df = yf.get_ohlcv(sym, start, end)
-            if df.is_empty():
-                logger.info("✗ empty")
-                failed.append(sym)
-            else:
-                if needs_api:
-                    api_count += 1
-                    logger.info("✓ API (%s rows)", len(df))
-                else:
-                    logger.info("✓ cache (%s rows)", len(df))
-                success += 1
-        except Exception as e:
-            logger.info("✗ %s", e)
-            failed.append(sym)
-        time.sleep(data_cfg.get("request_interval", 1.5))
+    logger.info("[universe] %d銘柄 差分更新開始 (period %s ~ %s)", len(symbols), start, end)
+    try:
+        api_count, up_to_date, failed = yf.update_universe_ohlcv(symbols, start, end)
+    except Exception as e:
+        logger.error("  ERROR: universe OHLCV update failed: %s", e)
+        return
 
-    logger.info("  結果: %d/%d 成功 (API: %d, cache: %d)", success, len(symbols), api_count, success - api_count)
+    success = len(symbols) - len(failed)
+    logger.info(
+        "  結果: %d/%d 成功 (更新: %d, cache: %d)",
+        success, len(symbols), api_count, up_to_date,
+    )
     if failed:
         logger.info("  失敗: %s", failed)
 

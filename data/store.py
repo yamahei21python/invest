@@ -41,6 +41,8 @@ class DataStore:
         """
         self._store_dir = Path(store_dir)
         self._store_dir.mkdir(parents=True, exist_ok=True)
+        # 同一Parquetの繰り返し読込を避ける（mtimeで陳腐化判定）
+        self._read_cache: dict[str, tuple[int, pl.DataFrame]] = {}
 
     def _parquet_path(self, source: str) -> Path:
         """source → ファイルパス解決。
@@ -76,13 +78,24 @@ class DataStore:
             df = df.unique(subset=["Date"], keep="last")
         df = df.sort("Date")
         df.write_parquet(path)
+        self._read_cache[source] = (path.stat().st_mtime_ns, df)
 
     def _read(self, source: str) -> pl.DataFrame:
-        """Parquet読込。ファイル不存在時は空DataFrameを返す。"""
+        """Parquet読込。ファイル不存在時は空DataFrameを返す。
+
+        mtime一致時はメモリキャッシュを返す（大量銘柄ループのI/O削減）。
+        """
         path = self._parquet_path(source)
         if not path.exists():
+            self._read_cache.pop(source, None)
             return pl.DataFrame()
-        return pl.read_parquet(path)
+        mtime = path.stat().st_mtime_ns
+        cached = self._read_cache.get(source)
+        if cached is not None and cached[0] == mtime:
+            return cached[1]
+        df = pl.read_parquet(path)
+        self._read_cache[source] = (mtime, df)
+        return df
 
     def get_ohlcv(
         self, source: str, symbol: str, start: str, end: str,

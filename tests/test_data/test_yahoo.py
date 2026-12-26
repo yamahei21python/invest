@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime
+from typing import TYPE_CHECKING
 
 import polars as pl
 import pytest
@@ -9,6 +10,9 @@ from pytest_mock import MockerFixture
 
 from data.store import DataStore
 from data.yahoo import YahooFetcher
+
+if TYPE_CHECKING:
+    import pandas as pd
 
 
 @pytest.fixture
@@ -131,6 +135,94 @@ class TestGetOHLCVBackfill:
         assert not result.is_empty()
         # APIは呼ばれない（cache hit）
         mock_hist.assert_not_called()
+
+
+class TestTailUpdate:
+    def test_tail_fetch_adds_new_dates(
+        self, fetcher: YahooFetcher, mocker: MockerFixture,
+    ) -> None:
+        """既存2020〜12/30 + end=12/31 → 末尾差分のみAPI取得して追加"""
+        existing = _make_ohlcv("7203.T", "2020-01-06", "2024-12-30")
+        fetcher.store.save("yahoo", existing)
+
+        import pandas as pd
+        idx = pd.DatetimeIndex(pd.date_range("2024-12-25", periods=7, freq="D"), name="Date")
+        mock_df = pd.DataFrame({
+            "Open": [1000.0] * 7, "High": [1010.0] * 7,
+            "Low": [990.0] * 7, "Close": [1005.0] * 7, "Volume": [1e6] * 7,
+        }, index=idx)
+        mock_ticker = mocker.patch("data.yahoo.yf.Ticker")
+        mock_ticker.return_value.history.return_value = mock_df
+
+        result = fetcher.get_ohlcv("7203.T", "2020-01-01", "2024-12-31")
+        assert result["Date"].max() == datetime.date(2024, 12, 31)
+        call_args = mock_ticker.return_value.history.call_args
+        # 全期間ではなく末尾差分のみ取得
+        assert call_args[1]["start"] > "2024-12-01"
+        assert call_args[1]["end"] == "2024-12-31"
+
+
+class TestUpdateUniverseOHLCV:
+    @staticmethod
+    def _mock_download_df(symbols: list[str], dates: list[str]) -> "pd.DataFrame":
+        import pandas as pd
+
+        idx = pd.DatetimeIndex(pd.date_range(dates[0], dates[-1], freq="D"), name="Date")
+        cols = pd.MultiIndex.from_product(
+            [symbols, ["Open", "High", "Low", "Close", "Volume"]],
+            names=["Ticker", "Price"],
+        )
+        n = len(idx)
+        data = [[1000.0] * n, [1010.0] * n, [990.0] * n, [1005.0] * n, [1e6] * n] * len(symbols)
+        return pd.DataFrame(list(zip(*data)), index=idx, columns=cols)
+
+    def test_tail_and_new_symbol_batch(
+        self, fetcher: YahooFetcher, mocker: MockerFixture,
+    ) -> None:
+        """既存銘柄は末尾差分、新規銘柄は全期間を一括取得し1回で保存"""
+        fetcher.store.save("yahoo", _make_ohlcv("AAA", "2020-01-06", "2024-12-30"))
+        fetcher.store.save("yahoo", _make_ohlcv("CCC", "2020-01-06", "2024-12-31"))
+
+        def fake_download(**kwargs: object) -> "pd.DataFrame":
+            return self._mock_download_df(
+                ["AAA", "BBB"], ["2024-12-25", "2024-12-31"],
+            )
+
+        mock_dl = mocker.patch("data.yahoo.yf.download", side_effect=fake_download)
+        api_count, up_to_date, failed = fetcher.update_universe_ohlcv(
+            ["AAA", "BBB", "CCC"], "2020-01-01", "2024-12-31",
+        )
+        assert api_count == 2
+        assert up_to_date == 1
+        assert failed == []
+        assert mock_dl.call_count == 2  # full_history(BBB) + tail(AAA)
+
+        saved = fetcher.store._read("yahoo")
+        assert set(saved["symbol"].unique().to_list()) == {"AAA", "BBB", "CCC"}
+        assert saved.filter(pl.col("symbol") == "AAA")["Date"].max() == datetime.date(2024, 12, 31)
+        assert saved.filter(pl.col("symbol") == "BBB")["Date"].min() == datetime.date(2024, 12, 25)
+
+    def test_batch_failure_falls_back_per_symbol(
+        self, fetcher: YahooFetcher, mocker: MockerFixture,
+    ) -> None:
+        """バッチ全体が例外 → per-symbol Ticker.history でフォールバック"""
+        mocker.patch("data.yahoo.yf.download", side_effect=Exception("network"))
+        import pandas as pd
+        idx = pd.DatetimeIndex(pd.date_range("2024-12-25", periods=7, freq="D"), name="Date")
+        mock_df = pd.DataFrame({
+            "Open": [1000.0] * 7, "High": [1010.0] * 7,
+            "Low": [990.0] * 7, "Close": [1005.0] * 7, "Volume": [1e6] * 7,
+        }, index=idx)
+        mock_ticker = mocker.patch("data.yahoo.yf.Ticker")
+        mock_ticker.return_value.history.return_value = mock_df
+
+        api_count, up_to_date, failed = fetcher.update_universe_ohlcv(
+            ["AAA"], "2020-01-01", "2024-12-31",
+        )
+        assert api_count == 1
+        assert up_to_date == 0
+        assert failed == []
+        mock_ticker.assert_called_with("AAA")
 
 
 class TestGetOHLCV:
